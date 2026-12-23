@@ -935,7 +935,20 @@ page(
     section("选读说明", study.notice) +
     '<a href="' +
     practice +
-    '#plan">打开网页计划，记录每日完成情况 ↗</a>',
+    '#plan">记录学习进度 ↗</a>　　 B 站选集　' +
+    ["li", "karpathy", "ng"]
+      .map(
+        (slug, i) =>
+          '<a href="' +
+          practice +
+          "#bili-" +
+          slug +
+          '">' +
+          ["李沐", "Karpathy", "吴恩达"][i] +
+          " ↗</a>",
+      )
+      .join("　") +
+    "",
   0,
   "点击天数进入当天练习　 /　 选读与工单实验为本书设计",
   "weekly",

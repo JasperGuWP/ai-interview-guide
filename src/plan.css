@@ -200,3 +200,34 @@
   flex-wrap: wrap;
   column-gap: 12px;
 }
+#teachers {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 12px 0 4px;
+}
+#teachers button {
+  padding: 3px 10px;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#teachers button[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+#clips section {
+  padding-top: 14px;
+}
+#clips strong {
+  font-size: 15px;
+}
+#clips small {
+  display: inline-block;
+}
+@media (max-width: 390px) {
+  #teachers button {
+    padding: 3px 6px;
+  }
+}

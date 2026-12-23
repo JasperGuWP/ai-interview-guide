@@ -10,7 +10,15 @@
 
 ## 14 天，做一套售后工单助手
 
-**[在线学习计划](https://jasperguwp.github.io/ai-interview-guide/#plan) · [吴恩达 B 站双语选集](https://jasperguwp.github.io/ai-interview-guide/#bili) · [每日任务和原课链接](STUDY.md)**
+**[在线学习计划](https://jasperguwp.github.io/ai-interview-guide/#plan) · [B 站课程选集 · 20 节](https://jasperguwp.github.io/ai-interview-guide/#bili) · [每日任务和原课链接](STUDY.md)**
+
+| 讲师 | B 站选集 | 建议从这里开始 |
+| --- | --- | --- |
+| [李沐 · 7 节](https://jasperguwp.github.io/ai-interview-guide/#bili-li) | 动手学深度学习 v2、论文精读 | [注意力分数](https://www.bilibili.com/video/BV1Tb4y167rb/?p=1) · [Codex 论文精读](https://www.bilibili.com/video/BV1iY41137Zi/) |
+| [Karpathy · 4 节](https://jasperguwp.github.io/ai-interview-guide/#bili-karpathy) | Zero to Hero、How I use LLMs | [我如何使用大模型](https://www.bilibili.com/video/BV1L2XSYgEoH/) · [从零写 GPT](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=7) |
+| [吴恩达 · 9 节](https://jasperguwp.github.io/ai-interview-guide/#bili-ng) | 提示词工程、机器学习、Agentic AI | [任务分解](https://www.bilibili.com/video/BV1LK47z4EHU/?p=6) · [错误分析](https://www.bilibili.com/video/BV1LK47z4EHU/?p=20) |
+
+李沐的视频来自「跟李沐学AI」。Karpathy 和吴恩达的选集采用社区字幕版，页面标注了上传者和原课。每天挑一段看，点击视频旁的练习按钮即可口述答题。
 
 先拿两笔同样超时的订单做实验。普通商品可以申请核查，定制商品必须转人工。AI 写出了“已经补发”，怎么让它找出哪句话缺证据？
 
@@ -78,7 +86,7 @@
 
 ## 维护和验证
 
-题库维护在 [data](data) 中。前 112 题每组含两道题、四步提示和资料索引。[学习计划](data/plan.json) 每天单独维护一道题、四步提示、资料和验收标准。网页、Markdown 和 PDF 共用一份题库。资料整理日期为 2026-12-23，版本相关内容请核对每题附带的官方文档。
+题库维护在 [data](data) 中。前 112 题每组含两道题、四步提示和资料索引。[学习计划](data/plan.json) 每天单独维护一道题、四步提示、资料和验收标准。讲师、上传者和原课链接维护在 [课程目录](data/courses.json)。网页、Markdown 和 PDF 共用一份题库。资料整理日期为 2026-12-23，版本相关内容请核对每题附带的官方文档。
 
 ```sh
 npm ci

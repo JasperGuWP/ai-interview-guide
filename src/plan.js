@@ -10,6 +10,27 @@ function resourceLinks(d) {
     )
     .join(" ");
 }
+function attribution(d) {
+  const courses = [...new Set(d.links.map((l) => l.course).filter(Boolean))];
+  if (!courses.length) return "";
+  return (
+    "<small>" +
+    courses
+      .map((id) => {
+        const c = DATA.courses[id];
+        return (
+          c.teacher +
+          " · " +
+          (c.group === "li" ? "发布频道" : "社区字幕") +
+          "「" +
+          c.up +
+          "」"
+        );
+      })
+      .join("　") +
+    "</small>"
+  );
+}
 function nextStudy() {
   return DATA.plan.find((d) => !completedDays.has(d.day));
 }
@@ -63,7 +84,7 @@ function showPlan(n) {
  <p>${study.intro}</p><p>${study.cases}</p><p>${study.review}</p></details>
  <h3>选读 <small>10 分钟</small></h3>
  <p>${d.read}</p><div class="readLinks">${resourceLinks(d)}</div>
- ${d.links.some((l) => l.up) ? "<small>社区中英字幕 · B 站上传者 " + d.links.find((l) => l.up).up + "</small>" : ""}
+ ${attribution(d)}
  <h3>动手做 <small>20 分钟</small></h3>
  <p>${d.task}</p><div class="pass"><strong>验收</strong>　${d.check}</div>
  <h3>闭卷口述 <small>10 分钟</small></h3>
@@ -100,18 +121,25 @@ function showPlan(n) {
   setStudyHash("#day" + n);
 }
 function routePlan(hash) {
-  if (hash === "#bili") {
-    showPlan(8);
+  const group = hash === "#bili" ? "all" : /^#bili-([a-z]+)$/.exec(hash)?.[1];
+  if (Object.hasOwn(teachers, group)) {
+    const start = DATA.plan.find((d) =>
+      d.links.some((l) => l.course && DATA.courses[l.course].group === group),
+    );
+    showPlan(start?.day || 1);
+    chooseTeacher(group);
     $("bili").open = true;
     setStudyHash(hash);
     return true;
   }
   if (hash === "#plan") {
+    $("bili").open = false;
     showPlan(nextStudy()?.day || 1);
     return true;
   }
   const id = Number(/^#day(\d+)$/.exec(hash)?.[1]);
   if (!DATA.plan[id - 1]) return false;
+  $("bili").open = false;
   showPlan(id);
   return true;
 }
@@ -130,53 +158,81 @@ $("studyPlan").addEventListener("click", (e) => {
   }
 });
 $("studyPlan").onclose = () => {
-  if (location.hash.startsWith("#day") || location.hash === "#bili")
+  if (
+    !$("studyPlan").open &&
+    (location.hash.startsWith("#day") || location.hash.startsWith("#bili"))
+  )
     setStudyHash("#q" + last);
 };
 $("closePlan").onclick = () => $("studyPlan").close();
 $("openPlan").onclick = () => showPlan(nextStudy()?.day || 1);
-$("clips").innerHTML = [1, 6, 8]
-  .map((first) => {
-    const group = DATA.plan.filter((d) =>
-      first === 8 ? d.day >= 8 : d.day === first,
-    );
-    const links = group.flatMap((d) => d.links.filter((l) => l.up));
-    const title =
-      first === 1 ? "提示词工程" : first === 6 ? "机器学习 2022" : "Agentic AI";
-    const original = group[0].links.find((l) =>
-      l.url.includes("deeplearning.ai"),
-    );
+const teachers = {
+  all: "全部",
+  ...Object.fromEntries(
+    Object.values(DATA.courses).map((c) => [c.group, c.teacher]),
+  ),
+};
+let selectedTeacher = "all";
+function videoHash() {
+  return selectedTeacher === "all" ? "#bili" : "#bili-" + selectedTeacher;
+}
+function chooseTeacher(group) {
+  selectedTeacher = group;
+  for (const b of $("teachers").children)
+    b.setAttribute("aria-pressed", String(b.dataset.group === group));
+  for (const sec of $("clips").children)
+    sec.hidden = group !== "all" && group !== sec.dataset.group;
+  if ($("bili").open) setStudyHash(videoHash());
+}
+for (const [group, name] of Object.entries(teachers)) {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.dataset.group = group;
+  button.onclick = () => chooseTeacher(group);
+  $("teachers").append(button);
+}
+$("clips").innerHTML = Object.entries(DATA.courses)
+  .map(([id, c]) => {
+    const rows = DATA.plan
+      .map((d) => {
+        const links = d.links.filter((l) => l.course === id);
+        if (!links.length) return "";
+        return (
+          "<div><span>" +
+          resourceLinks({ links }) +
+          '</span><button data-day="' +
+          d.day +
+          '">练第 ' +
+          d.day +
+          " 天</button></div>"
+        );
+      })
+      .join("");
     return (
-      "<section><strong>" +
-      title +
-      "</strong>　<small>" +
-      links[0].up +
+      '<section data-group="' +
+      c.group +
+      '"><strong>' +
+      c.teacher +
+      " · " +
+      c.title +
+      "</strong><br><small>" +
+      (c.group === "li" ? "发布频道" : "社区字幕") +
+      " · " +
+      c.up +
       '</small>　<a href="' +
-      original.url +
-      '" target="_blank" rel="noopener">查看原课 ↗</a>' +
-      group
-        .map((d) => {
-          const selections = d.links.filter((l) => l.up);
-          if (!selections.length) return "";
-          return (
-            "<div><span>" +
-            resourceLinks({ links: selections }) +
-            '</span><button data-day="' +
-            d.day +
-            '">练第 ' +
-            d.day +
-            " 天</button></div>"
-          );
-        })
-        .join("") +
+      c.url +
+      '" target="_blank" rel="noopener">原课 ↗</a>' +
+      rows +
       "</section>"
     );
   })
   .join("");
-$("bili").ontoggle = () => {
-  if (!$("studyPlan").open) return;
-  if ($("bili").open) setStudyHash("#bili");
-  else if (location.hash === "#bili")
+chooseTeacher("all");
+$("bili").querySelector("summary").onclick = (event) => {
+  event.preventDefault();
+  $("bili").open = !$("bili").open;
+  if ($("bili").open) setStudyHash(videoHash());
+  else if (location.hash.startsWith("#bili"))
     setStudyHash(
       "#day" + $("days").querySelector("[aria-current=step]").dataset.day,
     );

@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const study = require("./study.cjs");
 const {
   plan,
+  courses,
   groups,
   qs,
   refs,
@@ -14,6 +15,7 @@ const labs = require("../data/labs.json");
 const data = {
   labs,
   study,
+  courses,
   plan: plan.map(({ question, ...d }) => ({ ...d, id: question.id })),
   qs: qs.map((q) => ({ ...q, chapter: chapter(q.id), page: pageFor(q.id) })),
   topics,
@@ -141,21 +143,28 @@ let guide =
   study.cases +
   "\n\n" +
   study.review +
-  "\n\n## 吴恩达课程的 B 站选集\n\n" +
+  "\n\n## B 站课程选集\n\n" +
   study.notice +
+  "\n\n**按讲师打开**　" +
+  Object.entries(
+    Object.fromEntries(Object.values(courses).map((c) => [c.group, c.teacher])),
+  )
+    .map(([id, teacher]) => "[" + teacher + "](" + site + "#bili-" + id + ")")
+    .join(" · ") +
   "\n\n| 课程 | B 站上传者 | 选集 | 练习 |\n|---|---|---|---|\n";
-for (const d of plan) {
-  const clips = d.links.filter((l) => l.up);
-  if (clips.length)
+for (const [key, c] of Object.entries(courses)) {
+  for (const d of plan) {
+    const clips = d.links.filter((l) => l.course === key);
+    if (!clips.length) continue;
     guide +=
       "| " +
-      (d.day === 1
-        ? "提示词工程"
-        : d.day === 6
-          ? "机器学习 2022"
-          : "Agentic AI") +
-      " | " +
-      clips[0].up +
+      c.teacher +
+      " · [" +
+      c.title +
+      "](" +
+      c.url +
+      ") | " +
+      c.up +
       " | " +
       resources({ links: clips }) +
       " | [第 " +
@@ -165,6 +174,7 @@ for (const d of plan) {
       "#day" +
       d.day +
       ") |\n";
+  }
 }
 for (const d of plan) {
   if (d.day === 1 || d.day === 8)

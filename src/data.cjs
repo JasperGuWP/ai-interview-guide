@@ -8,11 +8,22 @@ const groups = [
   "fde",
 ].flatMap((key) => require("../data/" + key + ".json"));
 const plan = require("../data/plan.json");
+const courses = require("../data/courses.json");
+const videos = [];
 assert.equal(plan.length, 14);
 plan.forEach((d, i) => {
   assert.equal(d.day, i + 1);
   assert.equal(d.question.id, 113 + i);
   assert.equal(d.steps.length, 4);
+  for (const l of d.links) {
+    if (new URL(l.url).hostname === "www.bilibili.com") {
+      assert(
+        Object.hasOwn(courses, l.course),
+        "Unknown Bilibili course on day " + d.day,
+      );
+      videos.push(l);
+    } else assert(!l.course);
+  }
   assert(
     d.links.length >= 2 &&
       d.links.every((l) => new URL(l.url).protocol === "https:"),
@@ -22,6 +33,17 @@ plan.forEach((d, i) => {
       d.review.every((id) => Number.isInteger(id) && id > 0 && id <= 112),
   );
 });
+assert.equal(new Set(videos.map((l) => l.url)).size, videos.length);
+for (const [id, course] of Object.entries(courses)) {
+  assert(videos.some((l) => l.course === id));
+  assert(
+    course.teacher &&
+      course.up &&
+      course.title &&
+      /^[a-z]+$/.test(course.group) &&
+      new URL(course.url).protocol === "https:",
+  );
+}
 for (let i = 0; i < 14; i += 2) {
   const pair = plan.slice(i, i + 2);
   groups.push({
@@ -73,6 +95,7 @@ const pageFor = (id) =>
     ? id - 33
     : Math.floor((id - 1) / 2) + (id <= 20 ? 4 : id <= 32 ? 5 : 8);
 module.exports = {
+  courses,
   plan,
   chapter,
   pageFor,

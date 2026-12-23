@@ -1610,7 +1610,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 词表会变大，常见文本和新领域文本的收益也不同。用实际工单比较编码长度、速度和任务质量。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q114) · PDF 第 81 页 · [学习计划](STUDY.md) · [minbpe 源码](https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py) · [第 8 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q114) · PDF 第 81 页 · [学习计划](STUDY.md) · [B 站 · P9 GPT 分词器](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=9) · [minbpe 源码](https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py) · [原课第 8 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 ### Q115　模型回答错了，我纠正它一次，它真的学会了吗？
 
@@ -1624,7 +1624,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 它计算梯度。优化器根据梯度、学习率和其他状态决定怎么改参数。两步可以分开检查。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q115) · PDF 第 82 页 · [学习计划](STUDY.md) · [micrograd 源码](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py) · [第 1 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q115) · PDF 第 82 页 · [学习计划](STUDY.md) · [B 站 · 07 自动求导](https://www.bilibili.com/video/BV1KA411N7Px/?p=1) · [B 站 · P1 反向传播](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=1) · [micrograd 源码](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py) · [原课第 1 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 ### Q116　用大白话解释 Query、Key、Value 各干什么？
 
@@ -1638,7 +1638,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 权重描述模型怎样混合信息，不能证明来源可靠。判断补发资格还要核对有效政策和真实订单。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q116) · PDF 第 83 页 · [学习计划](STUDY.md) · [B 站 · 论文精读](https://www.bilibili.com/video/BV1pu411o7BE/) · [Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html) · [论文目录](https://github.com/mli/paper-reading/blob/main/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q116) · PDF 第 83 页 · [学习计划](STUDY.md) · [B 站 · 65 注意力分数](https://www.bilibili.com/video/BV1Tb4y167rb/?p=1) · [B 站 · Transformer 精读](https://www.bilibili.com/video/BV1pu411o7BE/) · [Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html) · [论文目录](https://github.com/mli/paper-reading/blob/main/README.md)
 
 ### Q117　模型为什么逐字显示？调低温度就更真实吗？
 
@@ -1652,7 +1652,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 未必。服务端或网络可能合并、拆分片段。统计用量要看模型侧数据，不能直接数推送次数。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q117) · PDF 第 84 页 · [学习计划](STUDY.md) · [nanoGPT 源码](https://github.com/karpathy/nanoGPT/blob/master/model.py) · [第 7 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q117) · PDF 第 84 页 · [学习计划](STUDY.md) · [B 站 · P7 从零写 GPT](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=7) · [B 站 · GPT 精读](https://www.bilibili.com/video/BV1AF411b7xQ/) · [nanoGPT 源码](https://github.com/karpathy/nanoGPT/blob/master/model.py) · [原课第 7 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 ### Q118　没训练模型，只改提示词，也会过拟合吗？
 
@@ -1666,7 +1666,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 那批题转入回归集。再找一批没参与选择的样本做下一轮盲测，并记录版本。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q118) · PDF 第 85 页 · [学习计划](STUDY.md) · [泛化](https://zh.d2l.ai/chapter_linear-regression/generalization.html) · [B 站 P37 · 过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) · [教材仓库](https://github.com/d2l-ai/d2l-zh/blob/master/README.md) · [机器学习原课](https://www.deeplearning.ai/specializations/machine-learning)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q118) · PDF 第 85 页 · [学习计划](STUDY.md) · [B 站 · 李沐 · 模型选择](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=1) · [B 站 · 李沐 · 过拟合](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=2) · [泛化](https://zh.d2l.ai/chapter_linear-regression/generalization.html) · [B 站 P37 · 吴恩达讲过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) · [教材仓库](https://github.com/d2l-ai/d2l-zh/blob/master/README.md) · [机器学习原课](https://www.deeplearning.ai/specializations/machine-learning)
 
 ### Q119　长任务换了一个 Agent，交接摘要最容易漏什么？
 
@@ -1680,7 +1680,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 先删重复日志、失败尝试的细节和能按需取回的大段原文。保留边界、异常样本和定位原文的指针。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q119) · PDF 第 86 页 · [学习计划](STUDY.md) · [上下文工程](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) · [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q119) · PDF 第 86 页 · [学习计划](STUDY.md) · [B 站 · 我如何使用大模型](https://www.bilibili.com/video/BV1L2XSYgEoH/) · [上下文工程](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) · [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
 
 ### Q120　一个客服 Agent 该有多少自主权？
 
@@ -1764,7 +1764,7 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 固定评价标准，多次运行，保留每轮结果。关心一次可用就报首轮通过率，关心稳定性就另报重复全部通过的比例。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q125) · PDF 第 92 页 · [学习计划](STUDY.md) · [难例与回归](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [评估基础](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [LLM Cookbook](https://github.com/datawhalechina/llm-cookbook/blob/main/README.md)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q125) · PDF 第 92 页 · [学习计划](STUDY.md) · [B 站 · Codex 论文精读](https://www.bilibili.com/video/BV1iY41137Zi/) · [难例与回归](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [评估基础](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [LLM Cookbook](https://github.com/datawhalechina/llm-cookbook/blob/main/README.md)
 
 ### Q126　你只有一个练习项目，如何证明自己能做 AI 交付？
 

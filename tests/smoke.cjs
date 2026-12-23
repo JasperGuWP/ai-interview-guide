@@ -97,7 +97,43 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
     await shot("phone-answer");
     await p.goto(open + "#bili");
     await p.waitForSelector("#bili[open]");
-    assert.equal(await p.locator('#clips a[href*="bilibili.com"]').count(), 9);
+    const visibleClips = p.locator('#clips a[href*="bilibili.com"]:visible');
+    assert.equal(await visibleClips.count(), 20);
+    for (const [teacher, total] of [
+      ["li", 7],
+      ["karpathy", 4],
+      ["ng", 9],
+    ]) {
+      await p.click('#teachers [data-group="' + teacher + '"]');
+      assert.equal(await visibleClips.count(), total);
+      assert.equal(new URL(p.url()).hash, "#bili-" + teacher);
+      await p.reload();
+      assert.equal(await visibleClips.count(), total);
+      assert(
+        await p
+          .locator("#studyPlan")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      );
+      await shot("bili-" + teacher);
+    }
+    await p.click('#teachers [data-group="all"]');
+    await p.click('#clips [data-group="karpathy"] button[data-day="2"]');
+    assert.equal(
+      await p.getAttribute("#practiceInterview", "data-practice"),
+      "114",
+    );
+    assert((await p.getAttribute(".readLinks a", "href")).endsWith("/?p=9"));
+    await p.goto(open + "#bili-li");
+    await p.waitForSelector('#clips [data-group="li"] button[data-day="6"]');
+    await p.click('#clips [data-group="li"] button[data-day="6"]');
+    assert.equal(
+      await p.locator('.readLinks a[href*="bilibili.com"]').count(),
+      3,
+    );
+    assert((await p.textContent("#lesson")).includes("Ch0s1nz"));
+    assert((await p.textContent("#lesson")).includes("跟李沐学AI"));
+    await p.goto(open + "#bili");
+    await p.waitForSelector("#bili[open]");
     assert(
       await p
         .locator("#studyPlan")

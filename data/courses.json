@@ -1,0 +1,51 @@
+{
+  "d2l": {
+    "teacher": "李沐",
+    "title": "动手学深度学习 v2",
+    "up": "跟李沐学AI",
+    "url": "https://courses.d2l.ai/zh-v2/",
+    "group": "li"
+  },
+  "paper": {
+    "teacher": "李沐",
+    "title": "论文精读",
+    "up": "跟李沐学AI",
+    "url": "https://github.com/mli/paper-reading/blob/main/README.md",
+    "group": "li"
+  },
+  "use": {
+    "teacher": "Karpathy",
+    "title": "How I use LLMs",
+    "up": "AlphaSu的科技频道",
+    "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+    "group": "karpathy"
+  },
+  "zero": {
+    "teacher": "Karpathy",
+    "title": "Neural Networks: Zero to Hero",
+    "up": "常青藤中英字幕课程",
+    "url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md",
+    "group": "karpathy"
+  },
+  "prompt": {
+    "teacher": "吴恩达",
+    "title": "提示词工程",
+    "up": "AI脉动",
+    "url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng",
+    "group": "ng"
+  },
+  "ml": {
+    "teacher": "吴恩达",
+    "title": "机器学习 2022",
+    "up": "Ch0s1nz",
+    "url": "https://www.deeplearning.ai/specializations/machine-learning",
+    "group": "ng"
+  },
+  "agent": {
+    "teacher": "吴恩达",
+    "title": "Agentic AI",
+    "up": "通用人工智障",
+    "url": "https://www.deeplearning.ai/courses/agentic-ai",
+    "group": "ng"
+  }
+}

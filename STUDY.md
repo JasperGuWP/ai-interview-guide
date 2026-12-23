@@ -8,19 +8,31 @@
 
 每天保留一份产物，闭卷说出结论、证据和限制。第 7 天用交接卡请人复现，第 14 天讲一次 90 秒项目。旧题选一道补弱即可，明天先复述昨天卡住的一句。
 
-## 吴恩达课程的 B 站选集
+## B 站课程选集
 
-每次只读指定片段，长课可分段看。B 站的吴恩达课程为社区字幕版，李沐论文精读来自本人频道。个别原课可能需要登录。题目和练习是本书自拟，未验证的结果要标成推演。
+每天选一段看，长课可分次学。李沐的视频来自「跟李沐学AI」，Karpathy 和吴恩达为社区字幕版。部分原课需登录。练习为本书自拟，未实测的结果标为推演。
+
+**按讲师打开**　[李沐](https://jasperguwp.github.io/ai-interview-guide/#bili-li) · [Karpathy](https://jasperguwp.github.io/ai-interview-guide/#bili-karpathy) · [吴恩达](https://jasperguwp.github.io/ai-interview-guide/#bili-ng)
 
 | 课程 | B 站上传者 | 选集 | 练习 |
 |---|---|---|---|
-| 提示词工程 | AI脉动 | [B 站 P2 · 提示指引](https://www.bilibili.com/video/BV1Hu4y1Q7B4/) · [B 站 P3 · 迭代](https://www.bilibili.com/video/BV1i14y1k7jr/) | [第 1 天](https://jasperguwp.github.io/ai-interview-guide/#day1) |
-| 机器学习 2022 | Ch0s1nz | [B 站 P37 · 过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) | [第 6 天](https://jasperguwp.github.io/ai-interview-guide/#day6) |
-| Agentic AI | 通用人工智障 | [B 站 P6 · 任务分解](https://www.bilibili.com/video/BV1LK47z4EHU/?p=6) | [第 8 天](https://jasperguwp.github.io/ai-interview-guide/#day8) |
-| Agentic AI | 通用人工智障 | [B 站 P13 · 外部反馈](https://www.bilibili.com/video/BV1LK47z4EHU/?p=13) | [第 9 天](https://jasperguwp.github.io/ai-interview-guide/#day9) |
-| Agentic AI | 通用人工智障 | [B 站 P15 · 创建工具](https://www.bilibili.com/video/BV1LK47z4EHU/?p=15) | [第 10 天](https://jasperguwp.github.io/ai-interview-guide/#day10) |
-| Agentic AI | 通用人工智障 | [B 站 P20 · 错误分析](https://www.bilibili.com/video/BV1LK47z4EHU/?p=20) · [B 站 P22 · 组件评估](https://www.bilibili.com/video/BV1LK47z4EHU/?p=22) | [第 12 天](https://jasperguwp.github.io/ai-interview-guide/#day12) |
-| Agentic AI | 通用人工智障 | [B 站 P24 · 成本与延迟](https://www.bilibili.com/video/BV1LK47z4EHU/?p=24) | [第 14 天](https://jasperguwp.github.io/ai-interview-guide/#day14) |
+| 李沐 · [动手学深度学习 v2](https://courses.d2l.ai/zh-v2/) | 跟李沐学AI | [B 站 · 07 自动求导](https://www.bilibili.com/video/BV1KA411N7Px/?p=1) | [第 3 天](https://jasperguwp.github.io/ai-interview-guide/#day3) |
+| 李沐 · [动手学深度学习 v2](https://courses.d2l.ai/zh-v2/) | 跟李沐学AI | [B 站 · 65 注意力分数](https://www.bilibili.com/video/BV1Tb4y167rb/?p=1) | [第 4 天](https://jasperguwp.github.io/ai-interview-guide/#day4) |
+| 李沐 · [动手学深度学习 v2](https://courses.d2l.ai/zh-v2/) | 跟李沐学AI | [B 站 · 李沐 · 模型选择](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=1) · [B 站 · 李沐 · 过拟合](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=2) | [第 6 天](https://jasperguwp.github.io/ai-interview-guide/#day6) |
+| 李沐 · [论文精读](https://github.com/mli/paper-reading/blob/main/README.md) | 跟李沐学AI | [B 站 · Transformer 精读](https://www.bilibili.com/video/BV1pu411o7BE/) | [第 4 天](https://jasperguwp.github.io/ai-interview-guide/#day4) |
+| 李沐 · [论文精读](https://github.com/mli/paper-reading/blob/main/README.md) | 跟李沐学AI | [B 站 · GPT 精读](https://www.bilibili.com/video/BV1AF411b7xQ/) | [第 5 天](https://jasperguwp.github.io/ai-interview-guide/#day5) |
+| 李沐 · [论文精读](https://github.com/mli/paper-reading/blob/main/README.md) | 跟李沐学AI | [B 站 · Codex 论文精读](https://www.bilibili.com/video/BV1iY41137Zi/) | [第 13 天](https://jasperguwp.github.io/ai-interview-guide/#day13) |
+| Karpathy · [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw) | AlphaSu的科技频道 | [B 站 · 我如何使用大模型](https://www.bilibili.com/video/BV1L2XSYgEoH/) | [第 7 天](https://jasperguwp.github.io/ai-interview-guide/#day7) |
+| Karpathy · [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md) | 常青藤中英字幕课程 | [B 站 · P9 GPT 分词器](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=9) | [第 2 天](https://jasperguwp.github.io/ai-interview-guide/#day2) |
+| Karpathy · [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md) | 常青藤中英字幕课程 | [B 站 · P1 反向传播](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=1) | [第 3 天](https://jasperguwp.github.io/ai-interview-guide/#day3) |
+| Karpathy · [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md) | 常青藤中英字幕课程 | [B 站 · P7 从零写 GPT](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=7) | [第 5 天](https://jasperguwp.github.io/ai-interview-guide/#day5) |
+| 吴恩达 · [提示词工程](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) | AI脉动 | [B 站 P2 · 提示指引](https://www.bilibili.com/video/BV1Hu4y1Q7B4/) · [B 站 P3 · 迭代](https://www.bilibili.com/video/BV1i14y1k7jr/) | [第 1 天](https://jasperguwp.github.io/ai-interview-guide/#day1) |
+| 吴恩达 · [机器学习 2022](https://www.deeplearning.ai/specializations/machine-learning) | Ch0s1nz | [B 站 P37 · 吴恩达讲过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) | [第 6 天](https://jasperguwp.github.io/ai-interview-guide/#day6) |
+| 吴恩达 · [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 通用人工智障 | [B 站 P6 · 任务分解](https://www.bilibili.com/video/BV1LK47z4EHU/?p=6) | [第 8 天](https://jasperguwp.github.io/ai-interview-guide/#day8) |
+| 吴恩达 · [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 通用人工智障 | [B 站 P13 · 外部反馈](https://www.bilibili.com/video/BV1LK47z4EHU/?p=13) | [第 9 天](https://jasperguwp.github.io/ai-interview-guide/#day9) |
+| 吴恩达 · [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 通用人工智障 | [B 站 P15 · 创建工具](https://www.bilibili.com/video/BV1LK47z4EHU/?p=15) | [第 10 天](https://jasperguwp.github.io/ai-interview-guide/#day10) |
+| 吴恩达 · [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 通用人工智障 | [B 站 P20 · 错误分析](https://www.bilibili.com/video/BV1LK47z4EHU/?p=20) · [B 站 P22 · 组件评估](https://www.bilibili.com/video/BV1LK47z4EHU/?p=22) | [第 12 天](https://jasperguwp.github.io/ai-interview-guide/#day12) |
+| 吴恩达 · [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) | 通用人工智障 | [B 站 P24 · 成本与延迟](https://www.bilibili.com/video/BV1LK47z4EHU/?p=24) | [第 14 天](https://jasperguwp.github.io/ai-interview-guide/#day14) |
 
 ## 第一周 · 模型与验证
 
@@ -50,9 +62,9 @@
 
 转成字节 → 找频繁对 → 合并 → 反向解码
 
-**选读 10 分钟**　Karpathy　读 BasicTokenizer 的 train、encode 和 decode。找出训练时怎么选合并对，以及编码时怎么复用已学到的规则。
+**选读 10 分钟**　Karpathy　原课第 8 讲对应 B 站 P9。先看 BPE 怎样合并常见字节对，再去 minbpe 对照 train 和 encode，找出训练和使用规则的区别。
 
-[minbpe 源码](https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py) · [第 8 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[B 站 · P9 GPT 分词器](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=9) · [minbpe 源码](https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py) · [原课第 8 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 **动手 20 分钟**　手算 abab 在只允许一次合并时会怎样。再让 AI 把一张工单分别写成短字段和冗长 JSON，标出哪些字段能删，哪些必须保留。
 
@@ -72,9 +84,9 @@
 
 算输出 → 算误差 → 反向传播 → 更新参数
 
-**选读 10 分钟**　Karpathy　读 micrograd 的乘法和 backward。重点看局部梯度怎样累加，以及谁负责真正修改参数。
+**选读 10 分钟**　李沐、Karpathy　先看李沐的自动求导，或选 micrograd 里乘法的例子。找到 backward 累加梯度的代码，想想算出梯度后谁来修改参数。
 
-[micrograd 源码](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py) · [第 1 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[B 站 · 07 自动求导](https://www.bilibili.com/video/BV1KA411N7Px/?p=1) · [B 站 · P1 反向传播](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=1) · [micrograd 源码](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py) · [原课第 1 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 **动手 20 分钟**　设预测等待时间为 2w，目标为 6，初始 w＝2，损失为 (2w−6)²。手算损失和梯度，用学习率 0.1 更新一次，再检查损失。
 
@@ -94,9 +106,9 @@
 
 提出查询 → 计算匹配 → 归一化 → 加权汇总
 
-**选读 10 分钟**　李沐与《动手学深度学习》作者团队　看李沐的 Transformer 精读，定位注意力公式和架构图。教材只读注意力子层和残差连接部分。
+**选读 10 分钟**　李沐与《动手学深度学习》作者团队　先看「注意力分数」的前 10 分钟，弄清匹配分数如何变成权重。想继续看再打开 Transformer 精读，对照论文中的注意力公式。
 
-[B 站 · 论文精读](https://www.bilibili.com/video/BV1pu411o7BE/) · [Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html) · [论文目录](https://github.com/mli/paper-reading/blob/main/README.md)
+[B 站 · 65 注意力分数](https://www.bilibili.com/video/BV1Tb4y167rb/?p=1) · [B 站 · Transformer 精读](https://www.bilibili.com/video/BV1pu411o7BE/) · [Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html) · [论文目录](https://github.com/mli/paper-reading/blob/main/README.md)
 
 **动手 20 分钟**　画三列，左边写“这笔订单能补发吗”，中间放订单、政策和无关广告，右边写每份资料提供的信息。再用两项分数 0 与 ln 3 算权重。
 
@@ -116,9 +128,9 @@
 
 读上下文 → 取末位分数 → 筛选候选 → 采样追加
 
-**选读 10 分钟**　Karpathy　在 Zero to Hero 找第 7 讲，再读 nanoGPT 的 generate。标出 logits 取最后位置、温度缩放、top-k 和追加 token 四行。
+**选读 10 分钟**　Karpathy、李沐　选看 P7 中逐步生成文本的演示，再读 nanoGPT 的 generate，圈出最后位置、温度、top-k 和追加 token。想了解模型演变可选看李沐的 GPT 精读。
 
-[nanoGPT 源码](https://github.com/karpathy/nanoGPT/blob/master/model.py) · [第 7 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+[B 站 · P7 从零写 GPT](https://www.bilibili.com/video/BV1mqrTBvEaf/?p=7) · [B 站 · GPT 精读](https://www.bilibili.com/video/BV1AF411b7xQ/) · [nanoGPT 源码](https://github.com/karpathy/nanoGPT/blob/master/model.py) · [原课第 7 讲](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
 
 **动手 20 分钟**　用三个候选词做一次纸上实验。令未归一化分数为 3、2、1，设 top-k 为 2。将温度从 1 调到 0.5，比较首位和次位的概率比。
 
@@ -138,9 +150,9 @@
 
 划分数据 → 开发调试 → 锁定版本 → 盲测
 
-**选读 10 分钟**　李沐等、吴恩达　读《动手学深度学习》的泛化部分，对照吴恩达的过拟合讲解。把训练、验证、测试的分工迁移到提示词开发。
+**选读 10 分钟**　李沐等、吴恩达　先看李沐的模型选择，画出验证集和测试集的分工。过拟合部分任选李沐或吴恩达的一节，想想反复改提示词会怎样影响成绩。
 
-[泛化](https://zh.d2l.ai/chapter_linear-regression/generalization.html) · [B 站 P37 · 过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) · [教材仓库](https://github.com/d2l-ai/d2l-zh/blob/master/README.md) · [机器学习原课](https://www.deeplearning.ai/specializations/machine-learning)
+[B 站 · 李沐 · 模型选择](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=1) · [B 站 · 李沐 · 过拟合](https://www.bilibili.com/video/BV1kX4y1g7jp/?p=2) · [泛化](https://zh.d2l.ai/chapter_linear-regression/generalization.html) · [B 站 P37 · 吴恩达讲过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) · [教材仓库](https://github.com/d2l-ai/d2l-zh/blob/master/README.md) · [机器学习原课](https://www.deeplearning.ai/specializations/machine-learning)
 
 **动手 20 分钟**　构造 12 张模拟工单。按原始订单分为 6 张开发、3 张选版、3 张保留题。若同一订单有改写，把它们放在同一组。
 
@@ -160,9 +172,9 @@
 
 保留约束 → 收集证据 → 压缩历史 → 回放任务
 
-**选读 10 分钟**　Datawhale　读 Hello Agents 第九章 ContextBuilder 和结构化笔记。标注哪些信息每次都要带，哪些能等用到时再查。
+**选读 10 分钟**　Karpathy、Datawhale　看 Karpathy 演示如何使用大模型，关注哪些资料需要放进当前会话。对照 Hello Agents 第九章 ContextBuilder 和结构化笔记，区分必带信息和按需查询的信息。
 
-[上下文工程](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) · [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
+[B 站 · 我如何使用大模型](https://www.bilibili.com/video/BV1L2XSYgEoH/) · [上下文工程](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) · [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
 
 **动手 20 分钟**　把前六天的产物压成一张交接卡。只留目标、禁止动作、证据位置、未决问题和复现步骤。开一个新会话，或请同伴只读卡片处理 B09。
 
@@ -294,9 +306,9 @@
 
 固定样本 → 成对回放 → 对比得失 → 保留回退
 
-**选读 10 分钟**　Datawhale　读 LLM Cookbook 必修二第九章，关注修改指令后如何重新检查旧例。再看 Hello Agents 第 12.1 节评估基础。
+**选读 10 分钟**　李沐、Datawhale　选看李沐的 Codex 论文精读，想想“一次就对”和“试多次至少对一次”能否直接比较。再读 LLM Cookbook 必修二第九章，给新旧版本相同的尝试次数。
 
-[难例与回归](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [评估基础](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [LLM Cookbook](https://github.com/datawhalechina/llm-cookbook/blob/main/README.md)
+[B 站 · Codex 论文精读](https://www.bilibili.com/video/BV1iY41137Zi/) · [难例与回归](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [评估基础](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [LLM Cookbook](https://github.com/datawhalechina/llm-cookbook/blob/main/README.md)
 
 **动手 20 分钟**　把第 6 天的验证集做成新旧版本对照。只应用昨天选定的一项修复。逐题填两版决定、依据和耗时。锁定版本后再打开保留集。
 

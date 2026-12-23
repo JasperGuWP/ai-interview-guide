@@ -438,3 +438,7 @@ tr:first-child {
   border-top: 1px solid #dce2ee;
   padding-top: 10px;
 }
+.studyread .links a {
+  display: inline-block;
+  white-space: nowrap;
+}
