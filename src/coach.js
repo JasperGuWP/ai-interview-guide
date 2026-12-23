@@ -427,6 +427,17 @@ async function generate(report) {
           "\n/no_think",
       },
     ],
+    ...(report
+      ? {
+          response_format: {
+            type: "grammar",
+            grammar:
+              "root ::= " +
+              choices.map((_, i) => JSON.stringify(String(i + 1))).join(" | ") +
+              "\n",
+          },
+        }
+      : {}),
     temperature: 0.15,
     max_tokens: report ? 30 : 110,
     extra_body: { enable_thinking: false },
