@@ -1,0 +1,137 @@
+[
+  [
+    "OpenAI · Harness engineering",
+    "约束、仓库导航、自动反馈",
+    "https://openai.com/index/harness-engineering/"
+  ],
+  [
+    "Anthropic · Effective context engineering",
+    "信息选择、长任务压缩",
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  [
+    "OpenAI · Performance Factory",
+    "任务调度、事件唤醒与线上复测",
+    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+  ],
+  [
+    "Anthropic · Demystifying evals for AI agents",
+    "多次试跑、结果验收与评分器",
+    "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  [
+    "OpenAI · Guardrails and human review",
+    "审批、敏感操作、运行控制",
+    "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
+  ],
+  [
+    "OpenAI · Latency optimization",
+    "首个输出、端到端延迟与测量",
+    "https://developers.openai.com/api/docs/guides/latency-optimization"
+  ],
+  [
+    "Anthropic · Building effective AI agents",
+    "固定流程、动态决策、协作模式",
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  [
+    "OpenAI · A practical guide to building agents",
+    "单体起步、编排与交接",
+    "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
+  ],
+  [
+    "OpenAI · Structured model outputs",
+    "结构化回复和函数调用的分工",
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
+  ],
+  [
+    "MCP · The 2026-07-28 Specification",
+    "无状态协议核心与版本迁移",
+    "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  ],
+  [
+    "Agent Skills · Overview",
+    "技能文件、元数据和按需加载",
+    "https://agentskills.io/home"
+  ],
+  [
+    "A2A · Core Concepts",
+    "能力声明、任务与产物",
+    "https://a2a-protocol.org/latest/topics/key-concepts/"
+  ],
+  [
+    "LangGraph · Persistence",
+    "线程、检查点、故障恢复",
+    "https://docs.langchain.com/oss/python/langgraph/persistence"
+  ],
+  [
+    "OpenAI · Eval-production behavior gaps",
+    "安全评测与生产行为差异",
+    "https://openai.com/safety-alignment/eval-production-behavior-gap/"
+  ],
+  [
+    "Microsoft · RAG and indexes",
+    "企业检索增强生成的基本结构",
+    "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/retrieval-augmented-generation"
+  ],
+  [
+    "Microsoft · Hybrid Search Scoring",
+    "混合检索和倒数排名融合",
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"
+  ],
+  [
+    "Microsoft · Built-in Evaluators Reference",
+    "检索、依据与回答质量",
+    "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in"
+  ],
+  [
+    "OpenAI · Prompt caching",
+    "复用相同提示前缀的适用条件",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+  ],
+  [
+    "OpenAI · What FDE means at OpenAI",
+    "现场协作、业务结果和可复制性",
+    "https://openai.com/index/forward-deployed-engineering-means/"
+  ],
+  [
+    "OpenAI Careers · Forward Deployed Engineer",
+    "职责范围与岗位成功标准",
+    "https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/"
+  ],
+  [
+    "OpenAI · Enterprise AI in 2027",
+    "2026 年 12 月发布的企业采用观察",
+    "https://openai.com/index/enterprise-ai-in-2027/"
+  ],
+  [
+    "Spring AI · Tool Calling",
+    "工具注册和参数控制",
+    "https://docs.spring.io/spring-ai/reference/tools/index.html"
+  ],
+  [
+    "Spring AI · Advisors",
+    "调用前后的扩展点与检索增强",
+    "https://docs.spring.io/spring-ai/reference/advisors/index.html"
+  ],
+  [
+    "Spring Framework · @Transactional",
+    "默认代理模式下的自调用",
+    "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
+  ],
+  [
+    "Oracle · Java 21 Virtual Threads",
+    "等待、并发与资源限制",
+    "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"
+  ],
+  [
+    "Spring AI · Responses and Streaming",
+    "流式响应与结束状态",
+    "https://docs.spring.io/spring-ai/reference/chatclient/responses.html"
+  ],
+  [
+    "RabbitMQ · Reliability Guide",
+    "消息投递、确认与重复消费",
+    "https://www.rabbitmq.com/docs/reliability"
+  ]
+]

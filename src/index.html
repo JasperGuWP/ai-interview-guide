@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 面试宝典 · 口述练习</title>
+<meta name="description" content="指挥 AI、多语言编程、Agent、AI 落地与 FDE 的中文面试练习。112 道问题与追问，附离线版和图解 PDF。">
+<style>/*styles*/</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#095e54"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v16q-6 -1 -11 2q-5 -3 -11 -2z" fill="#dbf8dc"/><path stroke="#095e54" stroke-width="2" d="M18 13v15"/></svg>AI 面试宝典</div>
+<nav><a href="AI-interview.pdf" id="pdf" target="_blank">图解 PDF</a><button id="progress">学习进度</button><a href="https://github.com/JasperGuWP/ai-interview-guide" target="_blank">GitHub ↗</a></nav>
+</div></header>
+<div class="wrap scope"><div id="topics"></div>
+<div class="controls"><button id="random">随机抽题</button><button id="mock">模拟面试 · 5 题</button></div></div>
+<div class="wrap workspace">
+<aside id="panel">
+<div class="line"><strong>题目目录 <small id="count"></small></strong><button class="mobile" id="back">返回练习</button></div>
+<input id="search" type="search" placeholder="搜索题号、关键词或概念" aria-label="搜索题库">
+<select aria-label="筛选题目" id="filter"><option value="all">全部题目</option><option value="core">优先练习</option><option value="weak">需要再练</option><option value="star">我的收藏</option><option value="new">尚未自评</option><option value="ok">已掌握</option></select>
+<div id="progressbar"><div id="fill"></div></div><div id="list"></div>
+</aside>
+<main id="work">
+<div class="line subnav"><button class="mobile" id="menu">☰ 目录</button><span id="pos"></span><div class="controls"><button id="prev" aria-label="上一题">‹ 上一题</button><button id="next" aria-label="下一题">下一题 ›</button></div></div>
+<div id="blank" hidden><h2 id="message"></h2><button id="reset">返回全部题目</button></div>
+<article id="card">
+<div class="line"><b id="tag"></b><button id="star" aria-label="收藏题目"></button></div>
+<h1 class="ts-title" id="title" tabindex="-1"></h1>
+<section id="prompt">
+<div class="stage">
+<div><p>先试着讲给面试官听</p><span>说出结论，举一个例子，再说明如何验证。</span>
+<div class="controls"><button id="timer">开始计时</button><button id="hint">给我提示</button></div></div>
+<div class="clock"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" stroke="#cce4da"/><circle id="ring" cx="55" cy="55" r="48" stroke="#167462" pathLength="30" stroke-dasharray="30" transform="rotate(-90 55 55)"/></svg><span><strong id="sec">30</strong>秒</span></div></div>
+</section>
+<div id="answer" hidden><h2 id="cue"></h2><div id="detail"></div><div class="example"><div class="line"><strong id="sample"></strong><button id="copy">复制指令</button></div><div id="example"></div></div></div>
+<div id="steps" hidden></div>
+<button class="primary ts-button" id="reveal">查看参考答案</button>
+<section id="follow" hidden><h3 id="ask"></h3><button id="more">看追问答案</button><div id="reply" hidden></div>
+<div class="grade"><strong>刚才答得怎么样？</strong><div class="controls"><button id="weak">需要再练</button><button id="ok" class="primary">已掌握</button></div></div></section>
+<footer><a id="page" target="_blank"></a><span id="refs"></span></footer>
+</article>
+<div class="bottom"><span>← → 切题　空格揭晓</span><span id="stats"></span></div>
+</main></div>
+<dialog id="box"><div class="line"><strong>学习进度</strong><button id="close">关闭</button></div><div id="breakdown"></div>
+<p>进度保存在当前浏览器。换设备或从离线版切换到网页版时，可以导出后再导入。</p>
+<div class="controls"><button id="export">导出进度</button><button id="import">导入进度</button></div>
+<input type="file" id="file" accept=".json" hidden><p id="feedback" role="status"></p></dialog>
+<div class="wrap" id="warn" role="alert"></div>
+<script>/*app*/</script></body></html>

@@ -1,0 +1,53 @@
+const fs = require("node:fs");
+const { groups, qs, refs, topics, chapter, pageFor } = require("./data.cjs");
+const get = (k) => fs.readFileSync("src/" + k, "utf8");
+const data = {
+  qs: qs.map((q) => ({ ...q, chapter: chapter(q.id), page: pageFor(q.id) })),
+  topics,
+  refs,
+  groups: groups.map(({ flow, refs }) => ({ flow, refs })),
+};
+const script =
+  "const DATA=" +
+  JSON.stringify(data).replaceAll("<", "\\u003c") +
+  ";\n" +
+  get("app.js");
+const html = get("index.html")
+  .replace("/*styles*/", () => "/*\n" + fs.readFileSync("OFL.txt","utf8") + "\n*/\n" + get("font.css") + get("app.css"))
+  .replace("/*app*/", () => script);
+fs.writeFileSync("docs/index.html", html);
+let md =
+  "# AI 面试宝典 · 逐题阅读\n\n[在线练习](https://jasperguwp.github.io/ai-interview-guide/) · [图解 PDF](docs/AI-interview.pdf)\n\n";
+const pad = (id) => String(id).padStart(2, "0");
+for (const q of qs) {
+  let g = groups[Math.floor((q.id - 1) / 2)];
+  if (q.id === 1 || chapter(q.id) !== chapter(q.id - 1))
+    md += "## " + topics[chapter(q.id)] + "\n\n";
+  md +=
+    "### Q" +
+    pad(q.id) +
+    "　" +
+    q.title +
+    "\n\n**" +
+    q.cue +
+    "**\n\n" +
+    q.answer +
+    "\n\n> " +
+    (q.id <= 20 ? "给 AI 的指令" : "例子") +
+    "　" +
+    q.example +
+    "\n\n**追问　" +
+    q.follow +
+    "**\n\n" +
+    q.reply +
+    "\n\n[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q" +
+    q.id +
+    ") · PDF 第 " +
+    pageFor(q.id) +
+    " 页 · " +
+    g.refs
+      .map((i) => "[" + refs[i - 1][0] + "](" + refs[i - 1][2] + ")")
+      .join(" · ") +
+    "\n\n";
+}
+fs.writeFileSync("QUESTIONS.md", md.trimEnd()+"\n");

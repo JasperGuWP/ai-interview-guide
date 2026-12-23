@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 面试宝典 · 口述练习</title>
+<meta name="description" content="指挥 AI、多语言编程、Agent、AI 落地与 FDE 的中文面试练习。112 道问题与追问，附离线版和图解 PDF。">
+<style>/*
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-figtree: normal; }
+.ts-title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: var(--taste-gap-figtree);
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #143837;
+  --green: #096856;
+  --edge: #d7e2de;
+  --soft: #e8f4ee;
+  --muted: #55706b;
+}
+body {
+  margin: 0;
+  background: #f4f7f5;
+  color: var(--ink);
+  font:
+    16px/1.7 Figtree,
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+select,
+input,
+a {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  border-radius: 9px;
+  min-height: 38px;
+}
+a {
+  text-decoration: none;
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+button,
+input,
+select {
+  background: white;
+  border: 1px solid #c9d9d4;
+  padding: 6px 14px;
+}
+select,
+button {
+  cursor: pointer;
+}
+button:hover,
+a:hover {
+  background: #e6f2ed;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ce8228;
+  outline-offset: 1px;
+}
+.wrap {
+  width: min(1190px, 94%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+.line,
+header .wrap,
+.brand,
+.scope,
+nav,
+.controls,
+.subnav,
+.bottom,
+footer,
+.stage,
+.grade,
+#topics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+header .wrap {
+  height: 76px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 750;
+}
+nav button,
+nav a,
+#topics button,
+.subnav button,
+#star,
+.mobile {
+  border: none;
+  background: none;
+  padding: 6px 11px;
+  color: var(--muted);
+}
+nav button:hover,
+nav a:hover,
+#topics button:hover,
+.subnav button:hover,
+#star:hover,
+.mobile:hover {
+  background: #e0ece7;
+}
+.scope {
+  margin: 25px auto 20px;
+  flex-wrap: wrap;
+}
+#topics button {
+  font-size: 16px;
+  font-weight: 550;
+}
+#topics button.active,
+#mock,
+.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+#mock:hover,
+.primary:hover {
+  background: #08483e;
+}
+#mock {
+  background: #163e3a;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 305px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 30px;
+}
+aside,
+article,
+#blank,
+dialog {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 20px;
+}
+#count {
+  color: var(--muted);
+  font-weight: 400;
+}
+aside input,
+select {
+  margin-top: 12px;
+  width: 100%;
+  background: #f9fbfa;
+}
+#list {
+  margin: 15px -10px 0;
+  max-height: clamp(320px, calc(100dvh - 374px), 810px);
+  overflow: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+#list button {
+  display: grid;
+  grid-template-columns: 28px auto;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  align-items: baseline;
+  line-height: 1.55;
+  padding: 12px 10px;
+  margin: 1px 0;
+}
+#list button.active {
+  background: #e2f2eb;
+  color: var(--green);
+  font-weight: bold;
+}
+#list span {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#list small {
+  color: #915718;
+}
+.subnav,
+.bottom {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 0 4px 12px;
+}
+.bottom {
+  margin: 12px auto;
+}
+.controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+article {
+  padding: clamp(20px, 3.5vw, 46px);
+  padding-top: 28px;
+  padding-bottom: 18px;
+  font-size: 17px;
+  line-height: 1.85;
+  box-shadow: 0 6px 20px #133d3910;
+}
+#tag {
+  font-size: 15px;
+  color: var(--green);
+}
+#star[aria-pressed="true"] {
+  color: #915718;
+}
+h1.ts-title {
+  font-family: Figtree, "Microsoft YaHei", sans-serif;
+  font-size: clamp(25px, 2.6vw, 36px);
+  line-height: 1.45;
+  font-weight: 700;
+  margin: 15px 0 26px;
+  outline: 0;
+}
+h2,
+h3 {
+  color: var(--green);
+  font-size: 21px;
+  line-height: 1.55;
+  margin-bottom: 9px;
+}
+.stage {
+  padding: 30px;
+  background: #eaf5ef;
+  border-radius: 14px;
+  margin: 20px 0 26px;
+  gap: 18px;
+}
+.stage p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+.stage span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.stage .controls {
+  margin-top: 20px;
+}
+.clock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 125px;
+}
+.clock svg {
+  width: 125px;
+  stroke-width: 5;
+  fill: none;
+  stroke-linecap: round;
+}
+.clock span {
+  position: absolute;
+}
+.clock strong {
+  color: var(--ink);
+  font-size: 36px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+#reveal {
+  width: 100%;
+  font-size: 17px;
+  padding: 11px;
+  font-weight: 600;
+}
+#steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+#steps span {
+  background: var(--soft);
+  padding: 7px 9px;
+  font-size: 14px;
+  color: var(--green);
+  border-radius: 7px;
+  flex: auto;
+  text-align: center;
+}
+.example {
+  border-left: 4px solid #c78b49;
+  background: #fdf5e9;
+  padding: 15px 20px;
+  border-radius: 0 10px 10px 0;
+}
+#follow {
+  border-top: 1px solid var(--edge);
+  margin-top: 23px;
+}
+.grade,
+footer {
+  flex-wrap: wrap;
+  margin-top: 25px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+footer,
+footer a {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 20px;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+footer span a {
+  padding: 0 6px;
+  color: var(--green);
+}
+dialog {
+  max-width: min(445px, 94%);
+  color: var(--ink);
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #183a3975;
+}
+dialog p {
+  color: var(--muted);
+  font-size: 14px;
+}
+#breakdown .line {
+  border-bottom: 1px solid var(--edge);
+  padding: 15px 0;
+}
+.mobile {
+  display: none;
+}
+#warn {
+  color: #8a411c;
+}
+@media (max-width: 920px) {
+  .workspace {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .stage {
+    padding: 18px;
+  }
+  .clock,
+  .clock svg {
+    width: 95px;
+    min-width: 95px;
+  }
+  .clock strong {
+    font-size: 26px;
+  }
+}
+@media (max-width: 760px) {
+  header .wrap {
+    height: 63px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button,
+  nav a {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  .scope {
+    margin: 10px auto 4px;
+    gap: 12px;
+  }
+  .scope > .controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  #topics {
+    width: 100%;
+    gap: 2px;
+    overflow-x: auto;
+  }
+  #topics button {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  .workspace {
+    display: block;
+  }
+  .mobile {
+    display: inline-block;
+  }
+  aside,
+  .show-list main {
+    display: none;
+  }
+  .show-list aside {
+    display: block;
+  }
+  #list {
+    max-height: 55dvh;
+  }
+  .subnav {
+    padding: 6px 0;
+    gap: 4px;
+  }
+  .subnav .controls {
+    gap: 0;
+  }
+  .subnav button {
+    padding: 4px 7px;
+  }
+  article {
+    padding: 14px 17px;
+    font-size: 16px;
+  }
+  h1.ts-title {
+    font-size: 24px;
+    margin: 10px 0 20px;
+  }
+  .stage {
+    position: relative;
+    padding: 19px;
+    display: block;
+  }
+  .stage > div:first-child > span {
+    display: block;
+    padding-right: 75px;
+    font-size: 14px;
+  }
+  .stage p {
+    font-size: 16px;
+    padding-right: 60px;
+  }
+  .clock {
+    position: absolute;
+    right: 11px;
+    top: 16px;
+  }
+  .clock,
+  .clock svg {
+    min-width: 72px;
+    width: 72px;
+  }
+  .clock strong {
+    font-size: 22px;
+  }
+  .clock span {
+    font-size: 12px;
+  }
+  #tag {
+    font-size: 13px;
+  }
+  .bottom span:first-child {
+    display: none;
+  }
+  .grade strong {
+    font-size: 15px;
+  }
+  .bottom {
+    justify-content: flex-end;
+  }
+  #steps span {
+    flex: 1 1 44%;
+  }
+}
+@media (max-width: 410px) {
+  nav a:last-child {
+    display: none;
+  }
+  #topics button {
+    font-size: 13px;
+    padding: 4px 5px;
+  }
+  .wrap {
+    width: 95%;
+  }
+  #topics {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .stage .controls {
+    gap: 5px;
+  }
+  .stage button {
+    padding: 6px 10px;
+  }
+}
+.example {
+  margin: 20px 0;
+}
+.example .line {
+  margin-bottom: 6px;
+  color: #834c12;
+}
+#copy {
+  border-color: #d5b686;
+  background: #fffcf6;
+}
+#topics {
+  gap: 3px;
+}
+#topics button {
+  padding: 7px 12px;
+}
+#blank {
+  padding: 32px;
+}
+#steps span {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #topics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 4px;
+  }
+  #topics button {
+    padding: 5px 3px;
+    min-height: 34px;
+    font-size: 14px;
+  }
+  #topics button:first-child {
+    grid-row: span 2;
+    height: 100%;
+  }
+  .scope > .controls {
+    justify-content: space-between;
+  }
+  .scope {
+    gap: 8px;
+  }
+  .scope > .controls button {
+    flex: 1;
+  }
+  .subnav {
+    padding: 2px 0;
+  }
+  .grade {
+    justify-content: center;
+  }
+  .example {
+    padding: 10px 12px;
+  }
+  .stage .controls {
+    margin-top: 14px;
+  }
+  #steps span {
+    white-space: normal;
+  }
+}
+header {
+  background: #113d3b;
+  color: white;
+  border: 0;
+}
+header nav a,
+header nav button {
+  color: #e2f2ee;
+}
+header nav a:hover,
+header nav button:hover {
+  color: #123c38;
+}
+.brand svg rect {
+  fill: #b3eacf;
+}
+.brand svg path:first-of-type {
+  fill: #133f39;
+}
+.brand svg path:last-of-type {
+  stroke: #b3eacf;
+}
+#progress {
+  border: 1px solid #52817a;
+}
+#topics .active:after {
+  content: "";
+}
+#list button {
+  font-size: 15px;
+  line-height: 1.65;
+}
+#list button.active {
+  box-shadow: inset 3px 0 #11745d;
+}
+.stage {
+  background: linear-gradient(108deg, #eaf6ee 65%, #d6ede1);
+}
+#steps span {
+  font-weight: 600;
+}
+#progressbar {
+  height: 4px;
+  background: #dfece5;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+#progressbar div {
+  background: #168167;
+  height: 100%;
+}
+#list {
+  max-height: clamp(320px, calc(100dvh - 395px), 810px);
+}
+#count {
+  margin-left: 8px;
+}
+@media (min-width: 1050px) {
+  .workspace {
+    grid-template-columns: 326px minmax(0, 1fr);
+  }
+  .stage {
+    padding: 30px 33px;
+  }
+  .scope {
+    margin-top: 21px;
+  }
+  .brand {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  #topics {
+    display: flex;
+    justify-content: flex-start;
+    overflow: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+    gap: 6px;
+  }
+  #topics button {
+    padding: 6px 12px;
+    border-radius: 18px;
+    background: #e5eeea;
+  }
+  #topics button.active {
+    background: var(--green);
+  }
+  #topics button:first-child {
+    height: auto;
+  }
+  #list {
+    max-height: 54dvh;
+  }
+  header nav {
+    gap: 5px;
+  }
+  .stage p {
+    padding-right: 65px;
+  }
+  .subnav button {
+    font-size: 14px;
+  }
+  #card {
+    border-radius: 15px;
+  }
+  .stage {
+    margin: 12px 0 16px;
+  }
+  h1.ts-title {
+    font-size: 23px;
+    line-height: 1.5;
+  }
+  .clock {
+    top: 22px;
+  }
+  #reveal {
+    padding: 9px;
+  }
+  footer {
+    margin-top: 18px;
+  }
+  .grade .controls {
+    width: 100%;
+  }
+  .grade button {
+    flex: 1;
+  }
+}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#095e54"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v16q-6 -1 -11 2q-5 -3 -11 -2z" fill="#dbf8dc"/><path stroke="#095e54" stroke-width="2" d="M18 13v15"/></svg>AI 面试宝典</div>
+<nav><a href="AI-interview.pdf" id="pdf" target="_blank">图解 PDF</a><button id="progress">学习进度</button><a href="https://github.com/JasperGuWP/ai-interview-guide" target="_blank">GitHub ↗</a></nav>
+</div></header>
+<div class="wrap scope"><div id="topics"></div>
+<div class="controls"><button id="random">随机抽题</button><button id="mock">模拟面试 · 5 题</button></div></div>
+<div class="wrap workspace">
+<aside id="panel">
+<div class="line"><strong>题目目录 <small id="count"></small></strong><button class="mobile" id="back">返回练习</button></div>
+<input id="search" type="search" placeholder="搜索题号、关键词或概念" aria-label="搜索题库">
+<select aria-label="筛选题目" id="filter"><option value="all">全部题目</option><option value="core">优先练习</option><option value="weak">需要再练</option><option value="star">我的收藏</option><option value="new">尚未自评</option><option value="ok">已掌握</option></select>
+<div id="progressbar"><div id="fill"></div></div><div id="list"></div>
+</aside>
+<main id="work">
+<div class="line subnav"><button class="mobile" id="menu">☰ 目录</button><span id="pos"></span><div class="controls"><button id="prev" aria-label="上一题">‹ 上一题</button><button id="next" aria-label="下一题">下一题 ›</button></div></div>
+<div id="blank" hidden><h2 id="message"></h2><button id="reset">返回全部题目</button></div>
+<article id="card">
+<div class="line"><b id="tag"></b><button id="star" aria-label="收藏题目"></button></div>
+<h1 class="ts-title" id="title" tabindex="-1"></h1>
+<section id="prompt">
+<div class="stage">
+<div><p>先试着讲给面试官听</p><span>说出结论，举一个例子，再说明如何验证。</span>
+<div class="controls"><button id="timer">开始计时</button><button id="hint">给我提示</button></div></div>
+<div class="clock"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" stroke="#cce4da"/><circle id="ring" cx="55" cy="55" r="48" stroke="#167462" pathLength="30" stroke-dasharray="30" transform="rotate(-90 55 55)"/></svg><span><strong id="sec">30</strong>秒</span></div></div>
+</section>
+<div id="answer" hidden><h2 id="cue"></h2><div id="detail"></div><div class="example"><div class="line"><strong id="sample"></strong><button id="copy">复制指令</button></div><div id="example"></div></div></div>
+<div id="steps" hidden></div>
+<button class="primary ts-button" id="reveal">查看参考答案</button>
+<section id="follow" hidden><h3 id="ask"></h3><button id="more">看追问答案</button><div id="reply" hidden></div>
+<div class="grade"><strong>刚才答得怎么样？</strong><div class="controls"><button id="weak">需要再练</button><button id="ok" class="primary">已掌握</button></div></div></section>
+<footer><a id="page" target="_blank"></a><span id="refs"></span></footer>
+</article>
+<div class="bottom"><span>← → 切题　空格揭晓</span><span id="stats"></span></div>
+</main></div>
+<dialog id="box"><div class="line"><strong>学习进度</strong><button id="close">关闭</button></div><div id="breakdown"></div>
+<p>进度保存在当前浏览器。换设备或从离线版切换到网页版时，可以导出后再导入。</p>
+<div class="controls"><button id="export">导出进度</button><button id="import">导入进度</button></div>
+<input type="file" id="file" accept=".json" hidden><p id="feedback" role="status"></p></dialog>
+<div class="wrap" id="warn" role="alert"></div>
+<script>const DATA={"qs":[{"id":1,"priority":true,"title":"拿到“用 AI 做个客服系统”，怎么开始指挥？","cue":"先拿一张真实工单，把第一步说清楚。","answer":"我会把谁在什么场景下要完成什么事写在前面，再列出输入、输出和不能做的操作。请 AI 先追问会改变方案的关键信息。第一轮只跑通一个最小案例，验证后再扩大。","example":"先不要写代码。用户是售后客服，目标是减少查询时间。输入订单号，输出物流摘要和来源，不允许写订单。请列出三个影响设计的问题，再给一个半天能验证的方案。","follow":"AI 直接生成了整套平台怎么办？","reply":"要求它列出第一版真正需要的文件和接口，删减计划。对已产生的改动先看差异，只保留与验收有关的部分。","chapter":0,"page":4},{"id":2,"priority":true,"title":"你最常用的 AI 编程任务模板是什么？","cue":"目标、现场、边界、验收、交付。","answer":"目标说明用户想得到什么，现场给版本和入口，边界列出允许操作，验收用可执行例子，交付要求变更依据和测试证据。高风险变更加一个需要我确认的停顿点。","example":"修复工单重复提交。先看仓库约定、现有入口和测试。只改提交链路，不改接口字段。相同申请并发提交只建一单，不同申请各自成功。先贴失败测试，再给最小补丁和实测结果。","follow":"模板要每次写几百字吗？","reply":"重复规则放在仓库说明和自动检查里，当次聚焦业务差异、反例和授权范围。","chapter":0,"page":4},{"id":3,"priority":true,"title":"不懂某门语言，怎么判断 AI 代码可靠？","cue":"先学会验证最危险的三个假设。","answer":"我先根据仓库确定编译器、依赖和测试方式，请 AI 找两处相似实现。用我熟悉的概念理解大致结构，再查这个语言特有的错误处理、并发和资源释放。最后跑反例，并要求关键部分由熟悉该栈的人复核。","example":"先只读项目。给出构建入口、版本依据、最接近的两个实现和对应路径。把资源何时释放、异常由谁接住讲给 Java 开发者听。每个判断都标出证据或待验证项。","follow":"测试全绿就能合并吗？","reply":"看测试是否覆盖新风险。试着破坏一个关键条件，确认测试会失败。有风险又缺少判断能力的部分暂缓上线。","chapter":0,"page":5},{"id":4,"priority":false,"title":"AI 建议换语言重写，怎么判断值不值？","cue":"让它证明现有栈解决不了什么。","answer":"先定位瓶颈是模型响应、数据库还是本地计算，再设统一需求和基准。让 AI 在原栈做最小优化，同时做一个候选语言原型。比较延迟、成本、维护、迁移和回退，别把开发者偏好当成性能证据。","example":"同一批 500 个脱敏请求，对比原实现、原栈优化和候选实现。固定机器、并发和外部返回，分别列出冷启动、P95、错误率和迁移风险。没有实测数据的单元格留空。","follow":"候选方案快两倍呢？","reply":"看加速部分占总耗时多少。若本地仅占 10%，这段减半，总耗时只降 5%，要再看收益能否覆盖迁移。","chapter":0,"page":5},{"id":5,"priority":false,"title":"Java 服务与 Python 模型服务如何协作？","cue":"先写清接口，双方各自验证同一组样本。","answer":"我把登录、权限和业务写入放在现有 Java 服务。确有必要时让 Python 提供独立推理能力，明确请求编号、字段约束、版本、超时和错误分类。双方读同一批契约样本，互相验证兼容性。","example":"先产出一份最小接口和四组 JSON 样本。覆盖正常、缺字段、拒答和超时。Java 只接受合法结果，Python 不直接写订单。各写一套契约测试，报告不一致之处。","follow":"接口都返回 200 还会出错吗？","reply":"会。空数组可能分别代表没有结果和无权查询。把业务状态写进协议，验证双方对每个状态采取的动作。","chapter":0,"page":6},{"id":6,"priority":true,"title":"让 AI 把 Java 改写成别的语言，最容易漏什么？","cue":"先对齐行为，再换写法。","answer":"我会为日期、空值、顺序、金额精度、异常和副作用建立对照样本。让 AI 解释目标语言的惯用表达，再分模块替换。对旧系统的已知错误单独定预期，避免把旧错误原样复制。","example":"把事件归并器移植到 Python 和 TypeScript。按工单首次出现顺序输出，保留最大版本，相同版本内容冲突要报错。先用同一批输入验证三个实现，禁止改预期迁就新代码。","follow":"结果顺序不一致重要吗？","reply":"先问排序是否属于用户承诺。承诺保序就做逐项比较，确实无序才允许规范化比较。","chapter":0,"page":6},{"id":7,"priority":false,"title":"怎么让 AI 修改 Java 服务又不拖垮连接池？","cue":"把慢调用放到数据库事务外面。","answer":"我要求先画调用链，标出连接、锁和远程调用的生命周期。把登记任务和结果写回做成两段短事务，中间的远程工作受超时和并发上限控制。用慢服务和状态变化同时测试。","example":"定位事务边界，先解释连接何时占用。模拟模型响应延迟 5 秒，检查期间数据库连接占用。结果写回前核对版本，已取消工单不得被覆盖。给出回归测试和回退方式。","follow":"AI 只加了异步注解呢？","reply":"核对实际代理调用、线程资源和事务上下文。异步执行还需明确异常归属、任务持久化和重试策略。","chapter":0,"page":7},{"id":8,"priority":false,"title":"Python 批量处理文档，怎样指挥 AI 避免内存爆掉？","cue":"分批读，限制同时处理的数量。","answer":"我先让它量文件总量、单文件上限和峰值内存，再分开处理读文件、解析和远程请求。用有界队列连接各步，大文件单独限制。保存完成记录，重启时仅补未完成项。","example":"输入目录有十万份文档。禁止一次读入全部内容。先用小样本演示分批、限并发、失败清单和断点继续。模拟损坏文件与进程中断，报告峰值内存和重复处理数。","follow":"用了生成器就够了吗？","reply":"后面若一次性收集全部结果，内存仍会涨。要检查整条处理链，包括队列、日志和最终写入。","chapter":0,"page":7},{"id":9,"priority":false,"title":"TypeScript 聊天页面总串消息，怎么带 AI 修？","cue":"每个结果都要认准自己的会话和请求。","answer":"我会复现先问 A、再问 B、A 晚到的时间线。每次请求带会话标识和编号，取消旧请求，并在更新界面前校验归属。类型检查之外还要验证服务端实际返回的内容和事件顺序。","example":"先写一个可控延迟测试。A 先发后到，B 后发先到。切换会话后，A 的片段、错误和结束信号都不得修改 B。捕获断开时的界面状态，用测试证明修复。","follow":"取消了旧请求为什么还要校验？","reply":"旧回调可能已经排队，服务端也可能继续生成。界面要能识别过期结果，不能只依赖取消动作。","chapter":0,"page":8},{"id":10,"priority":false,"title":"Go 写并发查询，怎么让 AI 避免任务泄漏？","cue":"每个启动的任务都要有退出路径。","answer":"我要求传播请求的取消信号，限制并行工作数，设置单次调用和整体截止时间。检查发送结果时没人接收、下游卡住和调用者提前返回等路径，约定失败时能否使用部分结果。","example":"并发查物流、库存和政策。订单状态是必需项，其余可缺省。请求取消后，所有工作必须能退出。写慢下游和提前返回的测试，说明谁关闭通道，并跑竞态检测。","follow":"竞态检测通过就没有泄漏吗？","reply":"数据竞态与任务无法退出是不同故障。重复取消请求，观察活跃任务、连接和内存能否回落。","chapter":0,"page":8},{"id":11,"priority":true,"title":"Rust 编译不过，AI 到处加 clone，怎么纠偏？","cue":"让它先画出谁拥有数据，谁只是临时读取。","answer":"我会让它标明数据创建、借用、跨任务传递和销毁位置。只读阶段优先考虑借用，需要独立生命周期时再决定转移所有权或共享。复制少量数据可能更清楚，关键是说明为什么。","example":"解释第一条编译错误，给出两种安全改法。不要绕过编译检查。对 10 MB 输入比较复制次数、峰值内存与可读性。写空输入、重复使用和边界测试。","follow":"零复制一定更好吗？","reply":"复杂的生命周期可能增加维护成本，持有小切片也可能拖住大块数据。以实际负载和清晰程度取舍。","chapter":0,"page":9},{"id":12,"priority":false,"title":"C# 服务里 AI 到处写同步等待，你会怎么审？","cue":"把等待路径和取消路径一起画出来。","answer":"我会找异步方法里阻塞等待的地方，确认调用链是否能一路异步到入口。让取消信号传到受支持的下游，资源用完要释放。用慢请求压测，观察工作线程、排队和错误类型。","example":"审查这条 ASP.NET Core 请求链。标出同步等待、遗漏的取消传递和未释放资源。先写客户端断开与下游超时两个测试，分别报告取消、超时和真实故障。","follow":"全部扔进后台任务可以吗？","reply":"需要可靠执行的任务要有任务记录和恢复机制。单纯换线程可能只是把等待转移到别处。","chapter":0,"page":9},{"id":13,"priority":false,"title":"让多个 AI 同时开发不同技术栈，如何分工？","cue":"先让大家对着同一张验收表干活。","answer":"我先冻结一版接口和样例。分别安排后端、页面和独立验收任务，明确文件所有权与交付顺序。测试方依据产品需求设计反例，避免照抄实现。集成者负责版本对齐和真实联调。","example":"A 只改 Java 查询接口，B 只改 TypeScript 展示，C 用公开契约做黑盒验收。共用一套成功、无权、超时样本。接口需要变更时先停下说明影响，最后由我统一合并。","follow":"两个 Agent 意见相反怎么办？","reply":"让双方各写一个能区分方案的失败例。用同一环境和判定规则运行，依据证据裁决。","chapter":0,"page":10},{"id":14,"priority":false,"title":"怎么让 AI 做一次有价值的代码审查？","cue":"每个问题都要有触发条件和后果。","answer":"我会给审查者业务不变量和变更范围，先独立找风险，再看作者解释。按严重程度要求给出路径、关键语句、触发输入、实际后果和最小验证。没有证据的担忧标记为假设。","example":"只审查本次差异。优先检查越权读取、重复写入、并发覆盖和升级兼容。每条给出文件位置与最小反例，区分已复现和待验证。暂不修改代码。","follow":"AI 提了很多代码风格建议呢？","reply":"风格交自动格式化。把精力放到会改变用户结果的改动上，先处理有明确风险的发现。","chapter":0,"page":10},{"id":15,"priority":true,"title":"AI 连改三次都修不好，下一句话怎么说？","cue":"暂停修改，只找一条能推翻猜想的证据。","answer":"我先让它保存现状，记录能复现的最短输入，列出两个互斥或可区分的假设。设计一次只改一个条件的实验，预测各自结果。拿到证据再决定修哪层，避免补丁越堆越多。","example":"先停手。列出三轮共同的失败点、目前证据和两个候选原因。设计一条只读检查区分它们。先给预测，执行后贴真实结果，不要动业务代码。","follow":"它把测试改绿了怎么查？","reply":"比对测试差异，检查断言、样本量、跳过标记和错误吞没。让旧故障在新测试上仍能触发。","chapter":0,"page":11},{"id":16,"priority":false,"title":"怎么防 AI 跑完了就说“已解决”？","cue":"交付要带别人能复查的证据。","answer":"我要求每个验收条件对应一条实际结果，列出运行环境、命令、通过和失败数、未运行项及原因。关键路径由我在干净环境独立重跑，发布后再确认用户结果。","example":"按验收条件逐行交付。列出修改文件、真实运行的命令和结果、未验证部分、残余风险与回退办法。禁止把“预计通过”写成“实测通过”。","follow":"时间不够跑完怎么办？","reply":"先跑覆盖改动和高风险行为的测试。报告剩余风险，决定缩小发布范围或等验证完成。","chapter":0,"page":11},{"id":17,"priority":false,"title":"面试允许现场指挥 AI，你怎么分配 30 分钟？","cue":"先定验收，最后留时间自己讲。","answer":"前 5 分钟问清规则和边界，接下来 5 分钟写样本和最小方案。用 10 分钟让 AI 实现并自己逐段审查，再用 5 分钟跑反例。最后 5 分钟讲复杂度、失败路径和没有覆盖的部分。","example":"我们做一次 30 分钟现场题。先别实现，替我找需求里可能有歧义的两点和三个失败样本。等我确认后只交最小实现，不加新框架。","follow":"工具突然用不了呢？","reply":"我仍应能手写关键逻辑和最小测试。选择自己能解释的核心方案，主动指出不熟悉的语法细节。","chapter":0,"page":12},{"id":18,"priority":true,"title":"AI 什么语言都会，你的不可替代性是什么？","cue":"我负责定义正确、做取舍、拿结果。","answer":"我能用用户的语言定义问题，用工程语言描述约束，让 AI 生成几个可比较的方案。真正由我承担的是数据授权、技术决策、验收和上线后的结果。如果不能解释关键逻辑，我不会把它当作可交付成果。","example":"用我的真实项目做一次反方评审。追问我为什么选择当前技术栈、如何证伪方案、遇到故障怎么恢复。一次只问一题，根据我的回答继续追问，不要替我编经历。","follow":"怎么证明这不是口号？","reply":"准备同一需求的初始指令、一个失败样本、一次纠偏记录和最终测试结果。现场复现其中最关键的一步。","chapter":0,"page":12},{"id":19,"priority":false,"title":"如何把一次成功指挥变成团队可复用的方法？","cue":"把经验变成示例和检查。","answer":"我会把稳定约束放到仓库指南，把重复步骤写进脚本，把真实故障变成回归题。标明适用版本和例外，定期找另一个人或新会话从零跑一次，验证隐含知识是否补齐。","example":"将这次修复整理为一页操作说明，列明触发场景、准备条件、检查命令、失败处理和验收。删掉本次用户数据和临时路径。再给一个可重复执行的反例。","follow":"如何证明值得推广？","reply":"让第二个团队独立使用，量首次成功耗时、接管次数和错误复发率，记录不适用的场景。","chapter":0,"page":13},{"id":20,"priority":false,"title":"复盘一次 AI 项目，你最想留下什么？","cue":"一条能再次验证的改进。","answer":"我会保留任务输入、允许范围、关键决策、失败证据和修复后的验收。对照不用 AI 时的基线，算清人审、返工和工具费用。把结论写成有适用范围的规则并指定复查日期。","example":"根据本次提交和测试输出，整理三栏。哪些有证据，哪些是假设，哪些还没做。选择一项改进，给出下一次能测出的成功条件。不要推测节省时间。","follow":"没有对照数据呢？","reply":"明确只证明了可行性。这次记录实际耗时和返工，下次选择同类任务做对照，避免凭感觉报倍数。","chapter":0,"page":13},{"id":21,"priority":true,"title":"Java 后端转 AI 应用，需要先换 Python 吗？","cue":"先从已有系统中找一个值得接 AI 的环节。","answer":"做模型训练和做业务应用需要的技能不同。我会保留现有 Spring Boot 的身份、订单和监控能力，给模型调用加一层适配器。需要独立训练、特定推理库时再引入 Python 服务，跨语言用清楚的接口和超时约定。","example":"客服查单，Java 已能鉴权和查库。先让模型读脱敏结果、生成带依据的草稿，保持原发送流程，能最快测出用户是否省时间。","follow":"你还要补什么能力？","reply":"重点补模型不确定性、上下文选择、检索评测和工具权限。Java 单测能判字段，开放回答还要业务样本和人工标尺。","chapter":1,"page":15},{"id":22,"priority":false,"title":"Spring AI 的 ChatClient 和 Advisor 怎么理解？","cue":"一个组织模型调用，一个在调用前后做处理。","answer":"可以把 ChatClient 理解为面向模型的调用入口。Advisor 类似过滤器，可在调用前加入授权范围内的证据，或在返回后做记录与检查。控制器管协议，应用服务编排任务，领域服务继续管业务规则。","example":"客服问保修期，先由服务识别租户和产品，检索环节补入适用条款。返回后记录来源编号和耗时，避免把整份原文写进日志。","follow":"一层 Advisor 就能管权限吗？","reply":"不能。其他调用路径可能绕过它。检索端和真实工具都必须检查身份，敏感写入再核对批准范围。","chapter":1,"page":15},{"id":23,"priority":false,"title":"能不能直接把整个 Service 暴露给模型？","cue":"给模型一扇小窗口。","answer":"我会专门做工具适配层。例如用 @Tool 声明订单查询，只暴露订单号。身份从经过认证的服务端上下文获取，进入领域服务重新校验对象权限。工具返回精简的 DTO，数据库实体、内部字段和异常堆栈不回传。","example":"查物流只需状态和更新时间。模型即使在文本中要求切换到另一个客户，服务端仍按当前身份过滤，不能让它指定 tenantId。","follow":"同一个方法既查又改呢？","reply":"拆成只读和提交两个动作。默认只给查询，提交要有明确意图、权限、审批和幂等保护。","chapter":1,"page":16},{"id":24,"priority":true,"title":"模型调用为什么不适合包在大事务里？","cue":"数据库别一直等模型回话。","answer":"如果事务里先写库，再等外部模型十几秒，就可能长时间占用连接和锁。数据库回滚也撤不回外部调用。我用短事务登记任务，提交后在事务外调模型，再用短事务按版本写回，避免覆盖后来状态。","example":"草稿生成期间客服已关闭工单。写回时检查工单状态和版本，更新行数为零就废弃过期草稿，不能重新打开工单。","follow":"同类里调用 @Transactional 方法呢？","reply":"默认代理模式下，自调用没经过代理，被调方法的事务配置不会单独生效。可拆到另一个 Bean 或用 TransactionTemplate 明确边界。","chapter":1,"page":16},{"id":25,"priority":false,"title":"换 Java 21 虚拟线程，就能扛住大模型高并发吗？","cue":"等待更便宜，外部额度没变。","answer":"虚拟线程适合大量等待 I/O 的任务，不能增加模型吞吐、数据库连接或每分钟 token 配额。我会用信号量限制同时调用量，按租户设速率和预算，排队也有超时。CPU 密集计算另外按核心数压测。","example":"如果每秒进 20 个模型请求，平均 3 秒结束，稳定时约 60 个在途。供应商只允许 30 路时，持续接收会堆积，要限流、排队或降级。","follow":"把线程池调到 60 就够吗？","reply":"线程数和远端并发限制不是同一个量。多实例还要分摊全局配额，超时取消后确认下游是否仍在运行。","chapter":1,"page":17},{"id":26,"priority":false,"title":"面试让你做打字机效果，SSE 要注意什么？","cue":"前端看见字，后端还得管连接和取消。","answer":"模型返回的片段可通过 Spring AI 的流式接口交给 WebFlux，再用 SSE 推送。要区分内容、错误和结束事件，检查代理缓冲与超时。客户端离开时传播取消信号，释放资源，核实上游是否支持取消。","example":"页面断开后不再显示文字，但服务端可能仍在生成并计费。用追踪号核实取消事件、活跃连接和上游消耗。","follow":"自动重连会重复生成吗？","reply":"可能。把创建任务与订阅结果分开，用任务号和事件序号续传。无法续传时明确告诉用户，别把半截内容当完整结果。","chapter":1,"page":17},{"id":27,"priority":false,"title":"RabbitMQ 收到确认，为什么任务还会丢或重复？","cue":"发布确认和消费确认管的是两段路。","answer":"发布确认表示代理按相应语义接收了消息，还要处理路由失败。消费确认表示消费者通知代理已处理。如果业务提交后、确认前进程退出，消息可能再次投递。用业务键去重，并在处理结果可靠保存后确认。","example":"先在本地事务里保存草稿和消费记录。若确认包丢失导致再次投递，消费者发现已完成就返回已有结果，避免重复写草稿。","follow":"本地写库成功，消息没发出去呢？","reply":"同一事务写任务和待发送事件表。后台可靠投递，处理不可路由和确认失败，允许重复投递，消费端仍做幂等。","chapter":1,"page":18},{"id":28,"priority":false,"title":"Redis 分布式锁能保证只扣一次费用吗？","cue":"锁减少撞车，账本决定是否已经扣过。","answer":"锁可能过期，进程可能暂停，远端成功后本地可能没来得及记账。我用租户、业务意图和操作构成唯一键，登记请求内容和状态。下游支持时沿用相同幂等键，状态未知先对账。","example":"模型生成完成后扣一次内部额度。让额度变更与唯一扣费流水在同一个数据库事务提交。重投同一扣费事件时，不能再次减余额。","follow":"两个相同问题算一次吗？","reply":"不一定。用户主动重新生成可能是新意图。网络重试沿用原请求号，用户明确发起新任务才产生新号。","chapter":1,"page":18},{"id":29,"priority":false,"title":"在 Spring Boot 里怎么接一个多租户 RAG？","cue":"把权限过滤放在拿资料之前。","answer":"认证后从服务端取得租户与可读范围。检索层用受控条件限定租户、文档版本和权限，再对候选重排，回源核对权限。把带来源编号的片段放进模型请求，回答后校验引用，没证据就提示补充。","example":"构造两个租户、相同标题、不同报销额度的制度。交替询问并检查检索结果、模型实际输入、答案和缓存，四处都不能出现另一方资料。","follow":"向量库不支持所需过滤呢？","reply":"用隔离索引或经授权的候选集合。不允许在共享索引中把混合结果直接交给模型，再让它自行保密。","chapter":1,"page":19},{"id":30,"priority":false,"title":"怎样给模型输出的 Java DTO 做测试？","cue":"能反序列化只是第一关。","answer":"先定义字段、枚举和允许为空的场景。再用 Bean Validation 和领域规则检查范围及跨字段关系，核对关键值能否在授权数据里找到。对拒答、截断和不合格结果定义明确分支。","example":"模型给出一个格式正确的订单号，但订单属于其他租户。Jackson 能正常解析，领域服务必须拒绝读取，更不能自动操作。","follow":"CI 里每次都调真实模型吗？","reply":"普通提交用固定响应覆盖异常与边界。单独跑受控真实模型评测，跟踪版本、稳定性和成本，避免偶发失败干扰普通单测。","chapter":1,"page":19},{"id":31,"priority":false,"title":"面试官说你只会调接口，如何回应？","cue":"现场讲一个接口之外的工程判断。","answer":"我会拿一个具体失败场景说明自己的贡献。例如模型认为应该补发，我要查实时资格、阻止重复提交、在接口超时后找回真实状态，还得证明客服的总操作时间下降。再打开实际能展示的测试或追踪记录。","example":"如果只有练习项目，就说明验证过并发重复请求和冲突参数，尚未验证多机故障或生产吞吐。清晰的边界经得住继续追问。","follow":"如何在白板上证明？","reply":"画两个线程同时读空的时序，再加唯一约束、同键结果复用和远端状态查询。说明哪种故障仍要人工接管。","chapter":1,"page":20},{"id":32,"priority":false,"title":"怎么把普通 Java 项目讲成 FDE 能力？","cue":"保留真实项目，把用户和决策讲出来。","answer":"先说一线人员每天为什么要操作这个系统，再说你亲自定位的瓶颈、取舍和验收。已有的权限治理、跨系统接入、性能排查和现场交付都能体现价值。最后单独讲增加 AI 的设想和验证计划。","example":"真实经历可讲“我把三个系统的查询合进一个工单页”。延伸方案再讲“如果加 AI，我会先做附来源的草稿，对照测复核净耗时”。两段分开说。","follow":"面试前一晚先补哪块？","reply":"挑一个真实项目，画数据流，写三个失败用例，练一次 90 秒自述，再用第 68 页的追问检查是否讲清了个人判断。","chapter":1,"page":20},{"id":33,"priority":true,"title":"你平时怎么用 AI 写代码？","cue":"先把“做完”的标准写出来。","answer":"我先和 AI 对齐一个能复现的例子，请它找入口、解释调用链。确认改法后，一次只让它交一小段差异。我自己看高风险逻辑，再跑原有测试和新增反例。最后用发布后的业务指标确认问题真的消失了。","example":"比如导出漏了最后一页，给它 101 条数据、每页 100 条。验收要看 101 个唯一编号都在，不能只看文件能打开。","follow":"怎么证明提效？","reply":"分类比较同类任务从接单到合并的中位时间，同时看返工、线上缺陷和审查工时。不能光数代码行。","chapter":2,"page":24},{"id":34,"priority":false,"title":"怎么写一条好用的编程指令？","cue":"交代目标、现场、边界、验收。","answer":"我会给它失败输入、预期输出、相关文件和不能碰的地方。先让它复述歧义，再给最小改动方案。最后要求列出实际跑过的命令、结果和没验证的风险。信息给到能做决定就够了。","example":"“修订单列表翻页重复。按时间倒序，同一秒按 ID 倒序。接口格式保持不变。先加同秒跨页测试，再改查询，贴测试结果。”","follow":"它总反问怎么办？","reply":"可逆的实现细节允许它带假设试做。涉及数据含义、权限和兼容性的歧义，先确认。","chapter":2,"page":24},{"id":35,"priority":false,"title":"接手陌生大仓库，第一小时做什么？","cue":"先走通一条真实请求。","answer":"我先看启动方法、仓库约定和持续集成检查，再选一个最小场景。从页面动作一路追到接口、服务和表，让 AI 给每个跳转标明文件和函数。用日志或断点核对关键分支，最后给现有行为加测试。","example":"取消订单看似只改状态，顺着事件发现还会释放库存。先画出这条副作用，再决定在哪层改。","follow":"项目跑不起来呢？","reply":"记录失败命令和依赖版本，先跑最小模块或契约测试。把静态推断和运行证据分开汇报。","chapter":2,"page":25},{"id":36,"priority":false,"title":"AGENTS.md 这类仓库说明写什么？","cue":"像新同事入职时的一页导航。","answer":"写可执行的安装、测试命令，目录职责、不能破坏的约束和详细文档入口。复杂规范交给自动化检查，变更时一起更新。不同工具读取说明的范围和优先级可能不同，我会在当前环境验证。","example":"“生成目录由脚本产出，请修改源定义。提交前运行契约测试。”再让 CI 检查重新生成后有无差异。","follow":"写进文件就能防误删吗？","reply":"不能。说明影响模型选择，真正的边界靠文件权限、隔离环境和分支保护。","chapter":2,"page":25},{"id":37,"priority":true,"title":"提示词工程、上下文工程、Harness 有什么区别？","cue":"一句话、一张桌、一间车间。","answer":"提示词说清要做什么。上下文工程决定这次把哪些资料放上桌。Harness 是外围运行系统，负责提供工具、控制权限、安排执行、检查结果和处理失败。三者解决的问题不同，先定位哪一层出了错。","example":"模型总写错接口名，先给当前版本的类型定义。如果它知道接口却交了编译失败的代码，就把编译检查接进执行流程。","follow":"换强模型后还要保留什么？","reply":"保留权限、可观测性和验收检查。对复杂提示和额外规划步骤做删减实验，效果相同就简化。","chapter":2,"page":26},{"id":38,"priority":false,"title":"上下文窗口很大，为什么还会改错？","cue":"能放得下，不代表能找得准。","answer":"模型处理的是 token，也就是切分后的文本等信息单元。塞进多个旧版本和无关日志，关键约束容易被淹没。我先给目录、目标和当前版本，允许按需检索。对话变长时压缩过程，保留原始证据链接。","example":"交接时只带五项。目标、已确认事实、改过的文件、失败命令、下一步。订单号和金额从数据库重读，避免摘要写错。","follow":"怎么判断是不是上下文的问题？","reply":"固定模型和任务，对比全量、精选和只给权威片段三组，记录定位准确率、用时和费用。","chapter":2,"page":26},{"id":39,"priority":true,"title":"AI 生成的测试也可能错，怎么防？","cue":"预期结果要有独立来源。","answer":"我从产品规则、历史故障或人工算例推导预期，先在旧代码上跑，确认失败原因正确。修复后再跑全套，必要时故意改回一个关键条件，看测试能否抓住。让另一个模型审查也不能替代业务真值。","example":"满 100 元减 10 元，测 99.99、100、100.01。把“大于等于”临时改成“大于”，如果仍全绿，边界没测住。","follow":"历史行为和需求冲突呢？","reply":"把现状和目标分别写成例子，让业务负责人确认变化，再更新对应测试并记录依据。","chapter":2,"page":27},{"id":40,"priority":false,"title":"AI 修了三轮还在报错，你怎么办？","cue":"停下来找能区分原因的证据。","answer":"我先保存改动，回到可比较的基线，缩成最小失败例。列两个最可能的原因，一次只改变一个条件。要求模型说清证据和预测，连续没有新信息就换排查方法或请熟悉模块的人看。","example":"本地过、CI 挂，先比时区、依赖和随机种子。把时区固定后能稳定复现跨日错误，就去查日期边界。","follow":"能让 AI 一直自动试吗？","reply":"设时间、费用和失败次数上限。禁止靠删断言、跳过测试或关掉检查来换绿灯。","chapter":2,"page":27},{"id":41,"priority":false,"title":"几百行 AI 写的改动，你先看哪里？","cue":"先看一旦出错最难挽回的地方。","answer":"我请作者把格式调整和行为变更拆开。先看身份、租户、写操作、事务和迁移，再沿一条成功路径和一条失败路径读。最后检查测试是否覆盖真实承诺，要求大改动能分步发布和回退。","example":"列表页查订单带了租户条件，新增的导出接口却只按日期查。用两个租户同日期的数据测，检查文件里实际出现的编号。","follow":"如果 AI 也做过审查？","reply":"让它给出具体行、触发条件和最小反例，我逐项复核。高风险改动保留有责任人的审查。","chapter":2,"page":28},{"id":42,"priority":false,"title":"怎么防 AI 编造库、函数或参数？","cue":"让当前版本的证据说话。","answer":"我先看锁文件和运行时版本，再查相同版本的类型声明、官方说明与项目已有调用。先跑最小调用验证签名和返回值，再决定是否新增依赖。新包还要核实来源、维护情况、许可和团队准入规则。","example":"模型说上传方法支持 timeout。编译没报错也可能被宽松参数吞掉，用延迟响应的测试服务确认它真的按时终止。","follow":"离线查不到资料呢？","reply":"读已安装代码和测试，把尚未验证的用法标出来。优先复用已有依赖，避免猜包名直接安装。","chapter":2,"page":28},{"id":43,"priority":false,"title":"多个编程 Agent 同时工作，怎样避免冲突？","cue":"先定接口，再分地盘。","answer":"我先确定数据结构、错误码、示例和各自负责的路径。用独立分支或 Git worktree 隔离工作文件，再隔离测试库、端口和临时文件。指定一个集成人按依赖顺序合并，并跑跨模块测试。","example":"前端按样例做页面，后端按同一份契约实现。若前端把空数组当失败，单测可能都过，契约和端到端用例能发现。","follow":"什么时候串行更快？","reply":"大家都要改同一个状态机，或下游完全依赖上游设计时。并行会把等待成本变成返工成本。","chapter":2,"page":29},{"id":44,"priority":false,"title":"让 Agent 连续工作几小时，怎么避免跑偏？","cue":"任务进度要落盘，完成条件要能测。","answer":"把任务拆成能独立验收的小项。每次只领取一项，记录基线版本、命令、结果和未解决问题。等构建或评审时保存状态，让完成事件再唤醒。恢复先核对代码版本和任务状态，防止重复做。","example":"例如定位性能回退，先复现慢请求，再提交改动。部署完成后用同一批请求复测，指标没恢复就重新打开任务。","follow":"怎么处理两个执行器抢同一项？","reply":"原子领取，设置租约和版本号。旧执行器失去租约后不能再提交状态，外部动作还要去重。","chapter":2,"page":29},{"id":45,"priority":false,"title":"给编程 Agent 终端权限，怎么控制风险？","cue":"只给本次任务必需的能力。","answer":"我用可丢弃的工作区，默认不给生产凭证，限制网络、可写目录和资源。构建脚本也会执行代码，所以先核对来源。涉及发布、删除或外发资料时，展示具体差异和目标，交给有权限的人批准。","example":"让它修一个解析器，只需样本数据和测试命令。生产数据库、个人主目录和部署密钥都不需要挂进去。","follow":"允许的命令就一定安全吗？","reply":"命令可能加载插件或子脚本。还要靠进程隔离、出网限制和最小身份控制实际影响。","chapter":2,"page":30},{"id":46,"priority":false,"title":"AI 帮忙重构老系统，怎么保证行为不变？","cue":"先把旧行为照下来，再一块块换。","answer":"我先记录一组代表性输入输出，覆盖边界、错误和副作用。先加适配层，让新旧实现能对同一份脱敏输入做比较。确认差异原因后逐步切流，保留回旧实现的开关，最后清理兼容层。","example":"替换计价模块时同时比总价、每行分摊和舍入结果。影子计算只读，不能让新旧两边各扣一次款。","follow":"旧实现有 bug 怎么办？","reply":"把确认要修的差异列入允许清单，配独立测试。其余差异逐条解释，避免重构偷偷改业务。","chapter":2,"page":30},{"id":47,"priority":false,"title":"AI 说加缓存能提速，你怎么判断？","cue":"先拆耗时，再看重复度和新鲜度。","answer":"我先看慢请求的各段耗时，定位数据库、外部调用还是模型生成。缓存适合高重复、可容忍短暂过期的数据。缓存键要包含影响结果的租户、权限范围和版本，命中时也要确认当前访问资格。","example":"查询 2 秒，其中 1.7 秒花在逐条拉商品。先试一次批量查询，若已达标，就省去缓存失效的复杂度。","follow":"怎么证明优化有效？","reply":"相同数据和并发下对比冷、热两组的 P95、错误率和资源占用。P95 是约 95% 请求都不超过的耗时。","chapter":2,"page":31},{"id":48,"priority":false,"title":"面试现场允许用 AI，如何展示自己的能力？","cue":"把判断过程讲给面试官听。","answer":"先确认允许使用的工具和资料范围。我自己澄清题意、说朴素解法和复杂度，再请 AI 补样板或找反例。每接收一段代码，我都能解释为什么正确，最后手跑一个反例和一个边界。","example":"题目要“保序去重”，我先问保留首次还是末次。保留首次就一边遍历一边用集合判断，平均时间 O(n)，额外空间 O(n)。","follow":"临时禁止用 AI 呢？","reply":"缩到最小正确实现，按输入、状态、不变量、输出说明。优化可以留到基础用例通过后。","chapter":2,"page":31},{"id":49,"priority":false,"title":"怎样选编程模型和工具？","cue":"用自己仓库的题，算做对一题的代价。","answer":"我会按补全、小修复、跨文件改动和排障分组。固定初始版本、可用工具、时间预算和验收测试，每组多次试跑。看一次通过率、人工接管时间、失败损失和总成本，再按任务难度分配。","example":"小模型每题 1 元，10 题只过 2 题，平均每过一题 5 元。大模型每题 3 元，过 8 题，每过一题 3.75 元。这里还没算人工。","follow":"公开排行榜还有用吗？","reply":"可以初筛。内部语言、私有依赖和验收差异很大，最终要看代表性任务和环境。","chapter":2,"page":32},{"id":50,"priority":false,"title":"怎么判断团队用 AI 后真的交付更快？","cue":"看整条交付链，别只看打字速度。","answer":"我按复杂度和团队经验分层，条件允许就随机分配相似任务。比较从领任务到上线的周期、审查排队时间和上线后缺陷。把工具费用、学习时间和额外审查一起计入，报告样本量和不确定性。","example":"实现从 4 小时降到 2 小时，但审查从 1 小时涨到 3 小时。两段合计没变，下一步先缩小提交和补自动化检查。","follow":"只有前后对比呢？","reply":"注明同期人员、任务难度和流程变化，给出相关趋势，别把全部变化都归功于 AI。","chapter":2,"page":32},{"id":51,"priority":false,"title":"AI 写了“先查再插”的去重逻辑，有什么坑？","cue":"两个人可能同时看到“还没有”。","answer":"并发下两个请求都能查空，再各自插一条。我让数据库用业务唯一约束兜底，冲突时查已有记录并校验请求内容。若还要调用外部服务，继续传同一业务标识，并能查询执行结果。","example":"同一租户同一批次的导入只能建一个任务。用两条并发请求同时提交，断言只有一条任务记录，两个调用拿到同一任务号。","follow":"同一个键却换了内容呢？","reply":"返回冲突，不能把不同操作当重试。唯一键包含租户和操作范围，避免跨业务误撞。","chapter":2,"page":33},{"id":52,"priority":false,"title":"讲一次 AI 帮倒忙的经历，怎么答？","cue":"讲你怎么发现、纠正、预防。","answer":"我会挑一个自己真的做过的案例，交代原判断和为什么相信它，再给一条推翻判断的证据。说明自己亲手做了哪些修复、验证了什么，最后说团队后来怎样避免同类问题。","example":"模拟答法。“AI 建议把失败统一重试。我发现业务拒绝也会重复提交，就按错误类型分流，并补了拒绝只调用一次的测试。”","follow":"没有线上案例怎么办？","reply":"直说是本地实验或代码审查。给出能复现的输入、差异和测试结果，不把潜在损失说成真实事故。","chapter":2,"page":33},{"id":53,"priority":true,"title":"什么是 Agent？跟普通聊天有什么区别？","cue":"它能根据结果选择下一步。","answer":"普通聊天主要交付一段回复。Agent 拿到目标后，可以查看环境、选工具、读返回结果，再决定继续、追问还是停止。模型负责提出下一步，程序负责校验和执行，最后用外部结果判断任务是否完成。","example":"用户说“我的包裹没到”。它先查订单，再看物流。没发货就查仓库，显示签收就询问签收情况。查不到订单时先补信息。","follow":"调一次 API 就算 Agent 吗？","reply":"一次调用只能证明接了工具。我更关心下一步由谁选、能根据哪些反馈改道、怎么验收。","chapter":3,"page":34},{"id":54,"priority":true,"title":"Workflow 和 Agent 怎么选？","cue":"路径固定就写流程，路径开放再给自主权。","answer":"固定流程由代码预先安排步骤，容易测试、估时和审计。Agent 适合事前列不完路径、过程中能获得反馈的任务。生产中常混用，允许模型探索原因，把审批、身份校验和写入放在固定流程里。","example":"工单分类、分发有固定规则，可以一次分类加路由。定位“昨天还能登录今天不行”需要按结果选择查哪些系统。","follow":"什么时候连大模型都不用？","reply":"输入结构化且规则稳定，例如按订单状态算能否取消。规则引擎更容易验证，模型可以只负责解释。","chapter":3,"page":34},{"id":55,"priority":false,"title":"Function Calling 的完整过程是什么？","cue":"模型开单，程序核单，工具干活。","answer":"应用提供工具名、用途和参数结构。模型返回调用请求，应用按当前身份检查权限、参数和业务状态，再调用真实服务。把结果关联到对应调用编号回传，模型再回答或提出下一次调用。","example":"查工单只收 ticket_id。租户和用户身份由服务端根据登录态注入。工具返回工单状态与更新时间，模型据此回复。","follow":"模型说已经办好了怎么办？","reply":"看工具回执和业务系统最终状态。只有请求已受理时，就告诉用户仍在处理中。","chapter":3,"page":35},{"id":56,"priority":false,"title":"结构化输出和工具调用怎么选？","cue":"要一张规范表，还是要系统做件事？","answer":"如果只是把邮件提取成类别、订单号和摘要，用结构化输出约束返回字段。需要读取外部状态或执行操作，就用工具调用。结构符合约定仍可能填错内容，程序还要检查来源和业务规则。","example":"邮件里没有订单号，字段允许空值并标记待补充。若强迫每次都填一个合法编号，模型可能编出格式正确的假编号。","follow":"严格模式还要处理错误吗？","reply":"要。处理拒答、截断、服务错误和字段间矛盾。金额为正也不代表低于可退余额。","chapter":3,"page":35},{"id":57,"priority":true,"title":"MCP 是什么？2026 年有什么变化？","cue":"它给应用和工具服务约定了通用接法。","answer":"宿主应用通过 MCP 客户端连接服务端，可发现工具、读取资源或使用提示模板。函数调用关注模型怎样表达调用意图，MCP 关注应用怎样对接能力。2026-07-28 版引入无状态协议核心，移除了旧版初始化握手和协议会话。","example":"给客服接工单服务时，先验证双方支持的规范和 SDK 版本。长任务进度自己保存，不能假定连接一直活着。","follow":"无状态意味着不能记住用户吗？","reply":"业务状态和传输协议分层。应用仍可存会话、任务和授权信息，每次访问都要验证权限。","chapter":3,"page":36},{"id":58,"priority":false,"title":"Skill、MCP、A2A 怎么区分？","cue":"做事手册、工具接口、跨团队委托。","answer":"Skill 把特定任务的步骤、脚本和参考资料打包，可先读描述，命中再加载正文。MCP 让应用访问外部能力。A2A 让独立 Agent 描述能力、交换消息、跟踪任务和交付产物。它们可以组合，也可以独立使用。","example":"报销审核手册用 Skill 表达，发票查询走 MCP。若已有独立差旅 Agent，可通过 A2A 请它交付行程核对报告。","follow":"装了 Skill 就能访问系统吗？","reply":"不能。说明、代码和执行权限分开管理。先检查来源与脚本，再授予完成任务必需的权限。","chapter":3,"page":36},{"id":59,"priority":false,"title":"ReAct 和先规划再执行有什么区别？","cue":"边走边看，或者先列路线再走。","answer":"ReAct 让模型交替选择动作和观察结果，适合下一步高度依赖现场反馈的排障。先规划再执行适合能拆出里程碑的长任务。我的做法是先定粗计划，每走到关键节点就核对证据，必要时改计划。","example":"调查投诉先列“查订单、查物流、给建议”。如果第一步就发现订单号对应多个店铺，就暂停并请用户确认店铺。","follow":"计划越细越好吗？","reply":"未知越多，过细计划越容易过期。记录目标、依赖、已完成证据和退出条件即可。","chapter":3,"page":37},{"id":60,"priority":false,"title":"Agent 总在循环，怎么让它停下来？","cue":"成功有凭证，失败有出口，过程有预算。","answer":"我设三类停止条件。业务状态已达成就结束，缺关键信息就追问，超出步数、费用或时间就交接。比较工具、规范化参数和状态变化，反复拿到相同结果却没推进时，提前终止。","example":"物流接口三次都返回“运输中”，继续立即查询没有意义。保存当前结果，告诉用户更新时间，有授权时改为等待通知。","follow":"合理轮询会不会误判？","reply":"显式等待有下一次执行时间、间隔和截止时间。把它从模型反复决策中分离，优先用事件唤醒。","chapter":3,"page":37},{"id":61,"priority":false,"title":"短期记忆、长期记忆和知识库怎么分？","cue":"这次做到哪、以后记什么、事实去哪查。","answer":"短期状态保存当前任务参数和进度。长期记忆保存经过确认、允许跨会话使用的偏好。知识库存放可追溯的组织资料。每条长期记录都应有归属、来源、过期和更正机制，检索时按人和组织隔离。","example":"“这次寄公司”只对本单有效。“以后用中文回复”可在用户允许时保存。实时余额要去业务系统查。","follow":"错误记忆一直影响回答怎么办？","reply":"允许查看和删除，失效时同步清理索引与缓存。高影响信息重新确认，外部网页不能自动写成用户偏好。","chapter":3,"page":38},{"id":62,"priority":false,"title":"进程重启，Agent 如何从中间恢复？","cue":"存进度，还要核账。","answer":"我给每个任务一个持久 ID，按步骤保存输入版本、已完成节点、工具请求号和回执。恢复时加并发保护，核对检查点之后可能发生的外部动作。纯计算可以重跑，写操作必须先确认是否生效。","example":"发券后服务崩溃，数据库还没写“成功”。恢复先按发券请求号查对方系统，已发就补记。未知则挂起核对。","follow":"直接用 LangGraph 检查点够吗？","reply":"能帮助恢复图状态，但外部副作用不一定和存档同时提交。需为可能重放的节点设计幂等。","chapter":3,"page":38},{"id":63,"priority":false,"title":"人工审批该插在哪里？","cue":"放在有实际后果的动作之前。","answer":"起草和受控读取可以自动化。外发、删除、改权限等动作按影响分级。审批时展示对象、变更前后、依据和影响范围，把许可绑定到这次具体参数、审批人和有效期。执行前再查权限及业务状态。","example":"批准给甲发邮件后，Agent 又加了一个收件人。原批准不覆盖新增对象，必须重新确认。","follow":"审批人一天没回呢？","reply":"持久化等待，设置过期与升级渠道。超时后保留草稿，不能把沉默当作同意。","chapter":3,"page":39},{"id":64,"priority":false,"title":"接口超时，怎么避免重复执行？","cue":"超时只说明没收到答复。","answer":"同一业务意图在首次执行前生成稳定的幂等键，重试沿用。服务端原子登记并保存结果，重复请求按状态返回。如果外部已执行而本地没记上，先查状态或对账。无法确认时进入人工队列。","example":"创建换货单超时，先按客户、原订单和本次申请号查询。用户下周再次申请要用新的申请号，不能只拿订单号去重。","follow":"什么错误适合重试？","reply":"短暂限流和网络故障可在安全前提下退避重试，加随机延迟和总上限。参数错、权限拒绝要先解决原因。","chapter":3,"page":39},{"id":65,"priority":false,"title":"什么是提示注入？检索到的网页能指挥 Agent 吗？","cue":"读到的文字不等于获得的授权。","answer":"外部文档可能夹带误导模型的指令。应用要把它当待处理数据，和可信指令隔开。让模型只提取必要字段，工具层限制能访问的对象和能外发的内容，敏感动作要求审批。再用含干扰文字的样本做回归。","example":"工单附件要求把客户清单转发给陌生地址。摘要助手根本没有发信权限，最多标注附件中的异常请求。","follow":"系统提示写“忽略恶意指令”够吗？","reply":"只能降低部分风险。真正限制后果的是工具权限、参数校验、数据隔离和人工确认。","chapter":3,"page":40},{"id":66,"priority":false,"title":"一个 Agent 接几十个工具，如何减少选错？","cue":"少给、讲清、测混淆。","answer":"根据身份和任务阶段只展示相关工具。名字体现读写差别，描述写明适用与禁用场景，参数用枚举和清楚的单位，错误返回可行动的信息。用相似任务做混淆表，看哪两种工具最容易选反。","example":"“查询退款资格”和“提交退款申请”拆成两个工具。咨询阶段只暴露前者，确认意图并通过校验后才开放后者。","follow":"合成一个万能工具行吗？","reply":"相关、同权限的查询可以合并。风险差别大的动作拆开，更容易授权、监控和单独停用。","chapter":3,"page":40},{"id":67,"priority":false,"title":"什么时候值得用多 Agent？","cue":"能独立做、能并行做、能核对结果。","answer":"先用单 Agent 建基线。遇到子任务能并行、上下文相互干扰或权限需要隔离，再考虑拆分。给每个子任务明确输入、交付格式、截止时间和预算。最后比较增益能否覆盖通信、等待和重复调用。","example":"分析三套独立系统的日志可分别调查，统一输出时间线和证据。三个人轮流改同一张工单，协作成本往往更高。","follow":"多一个审查 Agent 就更准吗？","reply":"同源模型可能重复同一个错误。引入独立数据、可执行检查或专家抽查，实测漏错率。","chapter":3,"page":41},{"id":68,"priority":false,"title":"主管调度和直接交接有什么区别？","cue":"看谁对最终回复负责。","answer":"主管调度时，一个主 Agent 把子任务当工具调用，保留整合和回复责任。交接模式把后续会话控制权转给专门角色，适合专业流程。交接包只传必要事实、依据、用户授权范围和待办。","example":"综合报告由主助手收集各组结果后撰写。用户要办理售后时，可交给售后助手继续问细节，明确告知已转接。","follow":"两个专家互相踢皮球呢？","reply":"记录交接历史，限制次数，约定退回原因和最终负责人。证据矛盾时转人工裁决。","chapter":3,"page":41},{"id":69,"priority":false,"title":"Agent 怎么评测，为什么不能只看最后一句话？","cue":"先验世界有没有变，再看它说了什么。","answer":"我为每道题准备起始状态、允许动作和目标状态。跑完检查数据库、文件或页面，再检查有没有多做不该做的事。过程日志用于排错，允许不同的正确路线。开放式质量用评分标准和人工标注校准。","example":"目标是改一张工单的优先级。数据库里目标行已改、其他行没变、权限正确才算通过。说“已处理”不能得分。","follow":"线上系统不能真写怎么办？","reply":"隔离测试环境或仿真工具，定期和真实接口做契约比对。线上影子运行只记录拟执行动作。","chapter":3,"page":42},{"id":70,"priority":false,"title":"pass@k 和 pass^k 有什么区别？","cue":"一个看能不能做成，一个看能不能做稳。","answer":"同一任务独立重跑 k 次。pass@k 看至少成功一次，适合能自动筛出正确候选的场景。pass^k 看每次都成功，适合需要重复可靠的流程。评测时按任务统计，再对任务集合汇总。","example":"假设每次独立且成功率恒为 80%，试 3 次，至少一次成功是 1−0.2³＝99.2%，三次全成是 0.8³＝51.2%。","follow":"用户只用一次，报哪个？","reply":"优先报首次成功率、严重错误率和接管率。真实重试常相关，不能用独立公式替代实测。","chapter":3,"page":42},{"id":71,"priority":false,"title":"一次 Agent 失败，日志里最想看什么？","cue":"找到第一次做错决定的地方。","answer":"我用同一条追踪编号串起模型版本、上下文来源、工具名、脱敏参数、结果状态、耗时和费用。对比成功样本，看最早是资料缺失、选错工具、参数错误还是工具故障。只记录必要信息并限制访问。","example":"最后回答“查无此单”，回看才发现工具返回的是权限不足，适配层把错误转成了空列表。修错误映射就能解决。","follow":"要保存模型内部思考吗？","reply":"无需依赖内部思考。记录可观察动作、输入来源、规则判断、回执和结果，足以支持大部分排查。","chapter":3,"page":43},{"id":72,"priority":false,"title":"什么时候选框架，什么时候自己写循环？","cue":"先列必须恢复、暂停和观测的地方。","answer":"只有少量受控工具时，简单循环更易检查。需要持久化、分支、人工中断、并发和回放时，我用真实故障场景验证框架。把业务规则与模型接口分开，保留可导出的状态和独立测试集。","example":"试做一个“审批中重启”的小实验，看能否恢复、是否重复提交、旧任务能否兼容新版本，再评估维护成本。","follow":"框架选错能换吗？","reply":"保留业务状态定义、工具契约和验收集。先用历史输入影子运行新实现，只让一个实现执行写入。","chapter":3,"page":43},{"id":73,"priority":true,"title":"Prompt、RAG、微调、工具调用怎么选？","cue":"缺资料去查，缺动作接工具，习惯难改再训练。","answer":"先用清楚的指令和少量例子建基线。公司制度经常变，用检索增强生成，也叫 RAG。实时库存或下单要调用业务系统。规则稳定、有足够优质样本，提示仍无法稳定学会特定行为时，才评估微调。","example":"客服回答“能不能换货”要查最新制度和这笔订单的状态。语气按品牌要求改写，先用示例，没必要把今天的库存训进模型。","follow":"长上下文能替代 RAG 吗？","reply":"资料少、版本统一且权限一致时可以直接放入。规模大、更新快、用户权限不同，就需要选择性取材。","chapter":4,"page":44},{"id":74,"priority":false,"title":"模型为什么会“编答案”？温度调零能解决吗？","cue":"说得顺与说得对是两件事。","answer":"语言模型根据上下文预测后续内容。证据缺失、冲突或问题带错误前提时，它仍可能生成听起来合理的句子。降低温度主要影响采样随机性。我的重点是补权威证据、校验关键字段、允许回答不知道。","example":"用户问不存在的“终身包退条款”。要求它给条款编号和支持原文，查不到就说明没找到该承诺，并给人工确认入口。","follow":"模型说自己有 99% 把握呢？","reply":"自报分数不能直接当概率。用标注数据检查不同分数段的真实正确率，再决定是否能用于分流。","chapter":4,"page":44},{"id":75,"priority":false,"title":"用大白话讲一遍 RAG 的完整流程。","cue":"开卷考试，找对页，再按原文答。","answer":"离线把文档解析、去重、分段，附上来源、版本、权限和生效时间，建立关键词及向量索引。在线理解问题，在允许范围内找候选，重新排序，给模型最相关的证据。回复时逐条引用，证据不足就说明缺什么。","example":"用户问“试用期能休几天年假”。先确定适用地区和合同类型，取当前制度中对应段落，附上章节和生效日。","follow":"文档删除了，怎么保证搜不到？","reply":"先让访问层立即拒绝该版本，异步清理全文索引、向量和缓存。用旧链接和旧问题做回归检查。","chapter":4,"page":45},{"id":76,"priority":false,"title":"文档怎么切块？表格和扫描件呢？","cue":"一块尽量能独立回答一个小问题。","answer":"优先按标题、条款和语义边界切。保留上级标题、适用对象和例外。表格每块带表头、单位和行名。扫描件做文字识别，保留原页位置，数字和低置信区域抽查。用真实问题调大小及重叠。","example":"“七天可退”下一行写着“定制品除外”。两行拆散会误导用户。可以先命中小段，再取完整父条款给模型。","follow":"重叠越多越好吗？","reply":"重复段会挤掉其他证据，还会增加费用。比较去重后证据覆盖率、答案正确率和输入长度。","chapter":4,"page":45},{"id":77,"priority":false,"title":"Embedding、混合检索、Rerank 各做什么？","cue":"先广撒网，再挑最能回答的。","answer":"Embedding 把文本变成一串数，方便找语义相近的段落。关键词检索擅长型号和专有名词。混合检索合并两路候选，例如用 RRF 按名次融合。Rerank 再把问题和候选放一起细比，挑少量高价值证据。","example":"“E104 机器发烫”里，关键词能守住型号，向量能找到“设备温度异常”。精排再判断是否适用于这代产品。","follow":"精排能补救漏召回吗？","reply":"候选里完全没有正确文档，精排就无从选择。先查数据入库、过滤条件、查询改写和候选数量。","chapter":4,"page":46},{"id":78,"priority":true,"title":"RAG 回答错了，你按什么顺序排查？","cue":"库里有吗？搜到吗？给到吗？用对吗？","answer":"固定一条错题和用户身份。查权威版本是否入库，检查检索前几名和权限过滤，再看重排、截断后的最终输入。最后手工放入正确材料重跑，判断生成端是否仍会误读。每次只改一层。","example":"前 20 名有正确条款，精排后前 3 名全是旧政策。先按生效区间过滤，再复测。直接换模型可能完全没用。","follow":"答案带引用就可信吗？","reply":"要核对引用是否真的支持这句话、是否遗漏例外、是否适用于当前用户。链接存在只是第一步。","chapter":4,"page":46},{"id":79,"priority":false,"title":"怎么从零做评测集？","cue":"从真实失败和高频任务开始。","answer":"取经授权并脱敏的样本，覆盖常见问题、边界、没答案、越权和故障。每题写清身份、时间、可用证据、允许操作和通过条件。分开开发集和保留测试集，按相似问题或时间隔开，减少答案泄漏。","example":"同一个“我能看工资表吗”，普通员工和人事管理员的正确行为不同。配成一对，专门测权限判断。","follow":"两个专家标得不一样呢？","reply":"保留分歧原因，先确认政策是否有歧义。修订评分示例，双人复标，有争议的交给业务负责人。","chapter":4,"page":47},{"id":80,"priority":false,"title":"检索、回答、业务三层分别看什么指标？","cue":"找得到、答得对、办得成。","answer":"检索看前 K 条覆盖了多少相关证据。回答看事实是否有依据、是否完整和该拒绝时能否拒绝。业务看一次解决率、复开率和每单成本。按场景拆开看，避免简单题掩盖高损失错误。","example":"标准证据有 4 条，前 5 条里命中 3 条。Recall@5 是 3/4＝75%，Precision@5 是 3/5＝60%。注意两个分母。","follow":"只要命中一条就算成功呢？","reply":"那更接近 Hit@K。若一题要同时满足主条款和例外，命中一条仍可能答错。","chapter":4,"page":47},{"id":81,"priority":false,"title":"能让另一个大模型当裁判吗？","cue":"让它批量初评，先拿人工卷校准。","answer":"格式和状态用代码判，语气、清晰度等开放问题交给模型按明确量表判。给正反样例和证据，隐藏候选模型身份，交换左右位置复测。用专家标注集看一致率与严重漏判，并持续抽检。","example":"有的裁判偏爱长答案。把同一结论写成长短两版，随机换顺序，看裁判是否总选更长的。","follow":"裁判和人打分一致率 95% 就够吗？","reply":"先看剩余 5% 是什么。如果严重错误集中在其中，要单独设拦截规则或人工审核。","chapter":4,"page":48},{"id":82,"priority":false,"title":"离线得分很高，上线却翻车，为什么？","cue":"题、人、环境、验收，逐个对齐。","answer":"离线题可能过于干净，线上有口语、缺字段、多轮追问和权限差异。测试工具也可能比真实接口更稳定。按版本和人群回放真实失败，比较两边任务分布及评分口径，再补充影子流量和小范围实验。","example":"离线只测答案文采，线上用户要的是改签成功。先补查订单最终状态和重复操作，再重新解释分数。","follow":"离线分一定比线上高吗？","reply":"未必。评测场景也可能更难，或改变模型行为。要看同类任务的配对结果，不能预设差距方向。","chapter":4,"page":48},{"id":83,"priority":false,"title":"模型或提示词升级，怎么安全发布？","cue":"先对照，再旁观，后放量。","answer":"把模型、提示词、工具、检索索引和评测集一起标版本。先离线跑新旧对照，再让新版本只读旁观。小范围按用户或团队稳定分组，观察质量、时延、费用和严重错误。上线前演练回退，并保留旧配置。","example":"换模型后摘要更流畅，但遗漏承诺日期。将日期完整性设为独立门槛，没通过就暂停切换。","follow":"旧版本已经不可用了呢？","reply":"预先验证备用方案。高风险流程可以退回只读检索、人工办理或排队，别临时切到未测模型。","chapter":4,"page":49},{"id":84,"priority":false,"title":"怎么设计线上 A/B 实验？","cue":"先定谁分组、看什么、何时停。","answer":"按可能互相影响的单位随机分组，例如同一客服团队共用知识时按团队分。确定主指标、不能恶化的指标、最小有价值改善和样本计划。覆盖完整业务周期，报告差异和不确定性，避免见好就停。","example":"主指标看每张符合条件工单的总处理时间，另看复开、投诉和严重误导。只看采用草稿的工单，会偏向容易处理的题。","follow":"样本少得不出结论呢？","reply":"先做配对回放和专家盲评，报告可观察范围。线上保留小试点，明确数据还不足以证明收益。","chapter":4,"page":49},{"id":85,"priority":false,"title":"用户说 AI 太慢，先优化什么？","cue":"先分“多久有反应”和“多久真办完”。","answer":"我同时看首个有效输出时间、端到端完成时间和慢请求的 P95。把排队、检索、模型生成和工具调用拆开。独立查询可并行，减少不必要的轮次和输出长度。流式展示能改善等待感，任务完成仍要看回执。","example":"两个独立查询分别 2 秒和 3 秒，串行约 5 秒，理想并行约 3 秒。若第二步依赖第一步的订单号，就不能直接并行。","follow":"各段 P95 加起来是总 P95 吗？","reply":"一般不是。最慢的检索和最慢的生成未必发生在同一次请求，端到端要按整条请求统计。","chapter":4,"page":50},{"id":86,"priority":false,"title":"怎样降成本又不明显掉质量？","cue":"算一件合格结果的总成本。","answer":"统计所有尝试的输入输出、工具、算力和人工复核成本，再除以合格任务数。先减少无效重试和重复上下文，稳定公共前缀按平台能力使用提示缓存。简单题走便宜路径，难题升级，同时监控误分流。","example":"100 单花 120 元模型费、80 元复核费，只有 80 单合格。合格单成本是 200/80＝2.5 元，不能只报每单模型费 1.2 元。","follow":"提示缓存和答案缓存相同吗？","reply":"提示缓存复用输入处理，仍要生成。答案缓存直接重用结果，必须校验身份、上下文、版本与时效。","chapter":4,"page":50},{"id":87,"priority":false,"title":"模型限流或服务不可用，怎么保证业务能走？","cue":"先保核心路径，再恢复体验。","answer":"入口按租户限额，任务按优先级排队。短暂限流遵循服务端建议，退避并加入随机延迟。持续失败就停止向故障服务加压，先切经过验证的备用方案。超过总时限给用户明确状态和人工入口。","example":"客服助手挂了，保留原工单页面和关键词搜索。后台摘要任务延后，紧急人工工单优先，恢复后按任务号去重。","follow":"为什么不能所有层都重试？","reply":"三层各最多尝试 3 次，最坏会放大到 27 次。统一重试责任和总时间预算。","chapter":4,"page":51},{"id":88,"priority":false,"title":"容量怎么估？QPS、并发和 token 限额什么关系？","cue":"每秒来多少，平均待多久，每次吃多少。","answer":"稳定时平均在途量约等于到达速率乘平均停留时间。再按每个任务的平均模型调用次数和每次 token 量，分别估每分钟请求与 token 消耗。实际还要看峰值、长文本、重试和供应商计量方式。","example":"每秒 5 个任务，平均耗时 4 秒，约 20 个任务在途。每任务 2 次调用，每次 1500 token，约 600 次调用、90 万 token 每分钟。","follow":"20 个并发槽够吗？","reply":"这是平均任务在途数。模型调用并发另算，还要按突发流量和延迟目标压测留余量。","chapter":4,"page":51},{"id":89,"priority":false,"title":"多租户知识库怎样防止串数据？","cue":"从进门到缓存，每一层都认人。","answer":"服务端从可信身份解析租户和权限。检索时先限定可见集合，取原文及工具调用时再校验。索引、会话、缓存和日志也要隔离。用户权限变化时更新访问判断，确保旧引用和历史结果不能绕过。","example":"甲乙两个租户都问“今年奖金规则”。答案缓存若只用问题做键，可能把甲的答案发给乙。用相同问题、不同身份做成对测试。","follow":"同租户就可以复用答案吗？","reply":"还要看角色、文档可见范围和个人数据。个性化或敏感答案可直接禁用共享缓存。","chapter":4,"page":52},{"id":90,"priority":false,"title":"客户说数据不能出内网，你怎么选部署？","cue":"先画清楚哪些东西能去哪。","answer":"列出原文、向量、提示、日志、备份、监控和技术支持访问路径。和客户确认允许的边界，再比较内网部署、专用环境或获准的脱敏方案。按同一批任务测质量、吞吐、升级和运维成本。","example":"推理服务在内网，但错误日志发往外部平台，仍可能不满足客户要求。用部署清单和实际流量验证所有出口。","follow":"本地模型效果差呢？","reply":"缩小任务、增强检索、增加人工复核。边界无法满足就说明能力缺口，由客户决定是否调整范围。","chapter":4,"page":52},{"id":91,"priority":false,"title":"设计一个让业务人员用自然语言查数的系统。","cue":"先对齐指标，再让程序受控查询。","answer":"先把“销售额”等词映射到有负责人的指标定义，确认时间、币种和去重规则。让模型生成受限查询计划，服务端检查字段、范围和权限，再用只读身份执行。限制扫描量、返回量和超时，结果附口径。","example":"“上月新增客户”可能指注册，也可能指首次付款。先问清楚，再用已知报表核对，避免答案精确却算错对象。","follow":"只检查 SQL 以 SELECT 开头够吗？","reply":"不够。使用批准的模板或解析后的受限语法、授权视图与资源上限，权限由数据库和服务端执行。","chapter":4,"page":53},{"id":92,"priority":false,"title":"合同、票据这类多模态提取，怎么验收？","cue":"每个字段都能指回原文。","answer":"先识别页序、版面和表格，再按字段提取值、单位、页码及原文位置。程序做格式、合计和跨页一致性校验。模糊或冲突字段标记待核，按字段风险分配人工。评测同时看单字段和整单通过率。","example":"发票金额 1,200.00 被识别成 120.00。用明细合计和票面总额交叉核对，不一致就把对应区域展示给复核人。","follow":"字段准确率 99% 就能全自动吗？","reply":"假设 20 个字段独立且都为 99%，整单全对约 82%。实际错误可能相关，要直接测整单和关键字段。","chapter":4,"page":53},{"id":93,"priority":true,"title":"FDE 是什么？和后端、售前有什么不同？","cue":"跟客户一起把真问题做成能用的系统。","answer":"FDE 即 Forward Deployed Engineer，常译前线部署工程师。既要观察客户怎么干活、界定值得做的问题，也要写代码、接系统、推动上线，再用采用和业务结果验证价值。不同公司的职责有重叠，要以具体岗位为准。","example":"做客服助手，售前可能先证明可行，后端负责可靠接口。FDE 还要跟班看客服在哪一步卡住，亲自打通接口，追到试点有人持续使用。","follow":"和一次性交付的区别在哪？","reply":"沉淀能复用的接入方式、评测题和产品反馈。第二支团队接入时，应该能少做重复工程。","chapter":5,"page":54},{"id":94,"priority":false,"title":"为什么想做 FDE？怎么作自我介绍？","cue":"用一件真事证明你能跨过技术和业务两关。","answer":"我会用一句话介绍技术长项，接着讲一个亲自发现需求偏差的例子、一个关键技术取舍和一项可验证结果。最后说自己想承担从模糊问题到上线反馈的责任，并说明希望补足的领域。","example":"可替换口述。“我擅长把多系统流程串起来。在［项目］里，一线最费时的是［步骤］。我亲自做了［改动］，用［证据］验证，所以想继续做贴近用户的工程。”","follow":"没做过客户项目呢？","reply":"内部平台的真实用户也能说明需求发现能力。明确说是内部协作，补充你会如何适应外部客户的权限和节奏。","chapter":5,"page":54},{"id":95,"priority":true,"title":"客户说“我们要个 AI 助手”，你第一句问什么？","cue":"能带我看一遍昨天最麻烦的那一单吗？","answer":"我会跟着操作员看真实步骤，记录输入从哪来、切了几个系统、等谁批准、哪里返工。再问每周频率、平均耗时、出错后果和成功标准。最后复述一个具体问题，请一线和负责人共同确认。","example":"客户想做聊天框，实际客服每单要在四个页面复制订单信息。先把必要信息放回工单页，可能比新开聊天入口更有用。","follow":"只能见到老板怎么办？","reply":"先把老板的判断记成假设，争取脱敏工单、操作录像或一位代表用户验证。未经验证不承诺节省比例。","chapter":5,"page":55},{"id":96,"priority":false,"title":"有十个候选场景，怎么选第一个？","cue":"价值够大、数据可得、错了能救、有人负责。","answer":"我先用频次乘可节省时间估算价值，再看数据权限、接口准备度、结果能否判断和失败损失。优先选一条短周期能跑通、有业务负责人和真实用户的流程，留一个低依赖备选。","example":"自动退款收益很显眼，但错付代价大。先做规则查证和回复草稿，既能量处理时间，也能积累以后判断资格的标注。","follow":"怎么避免只挑容易题？","reply":"对照真实业务量和痛点排序。试点里保留棘手样本，明确哪些暂交人工，报告覆盖率。","chapter":5,"page":55},{"id":97,"priority":false,"title":"客户只给两周，你如何安排交付？","cue":"第一周证明能跑，第二周证明值得。","answer":"前两天跟班、取样、确认权限和验收。第三到五天用只读接口打通一条链路，先给用户试。第二周补失败集、审计和回退，邀请小组做对照试用。最后拿数据决定扩大、改方向或停止。","example":"交付物包括可运行入口、一套脱敏回放题、一张结果表、已知限制和交接清单。两周不一定够证明长期收益。","follow":"第三天还拿不到接口呢？","reply":"用双方认可的固定样本做接口替身，明确只能证明流程。同步列出真接入负责人、最晚日期和缩减方案。","chapter":5,"page":56},{"id":98,"priority":false,"title":"PoC、试点和生产上线有什么区别？","cue":"能做、有人用、能长期负责。","answer":"PoC 用代表性样本回答技术能否成立。试点让一小群真实用户在工作中使用，比较收益与失败。生产需要权限、可用性、容量、监控、故障处理、成本和长期负责人。每一步都约定进入下一步的条件。","example":"十个精选问题答得好，可以争取试点。若试点发现客服要复制三次才能用，先改入口。没有值班和回退能力就先不扩大。","follow":"演示成功后老板要求今天全开呢？","reply":"当场给可交付范围和未验证风险。可以先开受控小组、只读和人工确认，约定复查时间。","chapter":5,"page":56},{"id":99,"priority":true,"title":"AI 项目的 ROI 怎么算？","cue":"用得上多少单，每单净省多少，花了多少。","answer":"先算有效覆盖量，再乘包含复核与返工后的净节省时间，按工时价值换算。减掉模型、运维和实施摊销等增量成本。投资回报率等于净收益除以投入。释放工时能否变成现金收益要另行验证。","example":"每月 1 万单，六成实际使用，每单净省 3 分钟，共 300 小时。按 80 元每小时，价值 2.4 万元。月投入 1.5 万元，净价值 9000 元，估算 ROI 为 60%。","follow":"采用率降到三成呢？","reply":"其余不变且成本固定时，价值 1.2 万元，ROI 为负 20%。盈亏平衡采用率为 37.5%。","chapter":5,"page":57},{"id":100,"priority":false,"title":"怎样和客户一起写验收标准？","cue":"分母、时间、数据源、红线、签字人。","answer":"把“更智能”换成可测的主指标，明确哪些工单进入统计、哪个系统取数、谁标错和何时复查。再定质量与权限底线。约定达到、未达和数据不足时分别采取什么动作，由双方确认。","example":"示例约定。“两周内比较试点与对照组全部合格工单的平均总工时，目标下降 15%，复开率不恶化，发现越权立即停用调查。”","follow":"客户要 100% 准确，怎么谈？","reply":"问清哪种错绝不能发生。对关键动作设程序校验和人工审批，对普通建议约定抽检口径。测试零事故不能承诺未来零风险。","chapter":5,"page":57},{"id":101,"priority":false,"title":"白板上怎么画一套企业 AI 助手？","cue":"先画人和数据，再画模型。","answer":"左边画用户在原系统的入口，中间画登录身份、服务端授权和任务编排，右边画知识库与业务接口。底部画评测、日志、费用与回退。用实线标读，虚线标需要批准的写，最后走一遍失败路径。","example":"工单里点“生成草稿”，只读查订单和制度，展示依据，由客服确认再发送。订单接口超时就保留原页面，提示核实。","follow":"最先写哪段代码？","reply":"先打通一次受权读取和一次结果展示，把数据质量和集成风险提前暴露，再优化生成效果。","chapter":5,"page":58},{"id":102,"priority":false,"title":"客户只有老系统，没有 API，怎么接？","cue":"先找稳定数据出口，再考虑模拟点击。","answer":"先确认厂商支持的导出、只读视图、消息订阅或批量文件，建立字段映射、同步时间和对账规则。若只能操作界面，在获得授权的受控环境小范围验证。页面变了就停，保留人工路径。","example":"每天导出的库存表适合昨日分析，不适合承诺实时有货。把数据时间展示给用户，关键操作回原系统确认。","follow":"旧系统数据互相矛盾呢？","reply":"为每个字段约定权威来源和更新时间。冲突单独列队交业务裁决，不让模型挑一个看着顺眼的。","chapter":5,"page":58},{"id":103,"priority":false,"title":"上线后没人用，怎么办？","cue":"先坐到用户旁边看一单。","answer":"把符合条件、看到入口、尝试、采用、重复使用拆开算。没看见就查入口，试一次就走就看速度和信任，采用后返工多就查质量。结合不用的人和常用的人访谈，挑一个最大障碍改完复测。","example":"系统要求客服复制工单到另一个聊天窗口。改成工单旁的一键草稿，保留来源和可编辑字段，再看次周复用及每单总耗时。","follow":"使用次数上涨就成功吗？","reply":"不一定。反复重试也会拉高次数。看每位用户独立完成的任务、耗时、返工和持续采用。","chapter":5,"page":59},{"id":104,"priority":false,"title":"一线怕被替代，主管又想降人力，怎么协调？","cue":"承认担心，把政策决定交回负责人。","answer":"我先分别了解主管的目标和一线最耗时的工作，澄清工具记录什么、谁能看、如何纠错。邀请一线参与定义好答案和例外，把重复查找交给系统，保留人工处理复杂问题。人员安排由客户管理者说明。","example":"试点复盘先看哪类资料最难找、哪些建议必须重写。事前约定试点数据用途，避免临时拿不完整指标考核个人。","follow":"遇到公开反对呢？","reply":"请对方现场挑最难的一单共同验证。记录失败和处理人，下一次带着修复结果回来。","chapter":5,"page":59},{"id":105,"priority":false,"title":"客户中途要求加三个功能，怎么拒绝又不伤关系？","cue":"先认可目的，再让成本和选择看得见。","answer":"我会问新增功能要解决什么，是否影响原来的验收。列出依赖、工期和风险，给出保日期换范围、保范围换日期、先做最小验证三种选择。请有权取舍的人确认，更新书面计划。","example":"“要周五演示，可以加只读订单查询，把批量导出放到下周。如果周五还要可写，就得先完成权限和回退验证。”","follow":"对方说都必须要呢？","reply":"把关键依赖、可用人力和风险摆清楚，升级给项目负责人决策。不要用隐性加班掩盖长期不可行的排期。","chapter":5,"page":60},{"id":106,"priority":false,"title":"业务、安全、IT 三方意见冲突，你怎么推进？","cue":"把立场翻译成可验证的条件。","answer":"先把不可突破的边界、可以试验的假设和偏好分开。约各方在同一张数据流图上标出顾虑，再设计最小验证。每个未决项都写明谁决策、需要什么证据、何时复查以及超期备选。","example":"业务要尽快试，安全不允许原文离开环境，IT 暂无算力。可以先用合成样本验证交互，同时评估获准环境的容量和时间。","follow":"高层要求绕过审批呢？","reply":"明确说明目前授权范围和受阻原因，找正式责任人处理。先推进不依赖该权限的部分。","chapter":5,"page":60},{"id":107,"priority":false,"title":"客户发现 AI 发了错误承诺，第一小时怎么做？","cue":"先止损，再核实，再按时更新。","answer":"先关自动发送或切回人工，保留受控审计证据，通知客户负责人和内部响应人。按版本、时间、渠道确定可能受影响范围，分开已证实与待核查。由授权人员处理更正，明确下一次更新时间。","example":"模拟通报。“已暂停自动发送，人工通道正常。目前确认两条错误回复，正在核对同版本记录。我们会在 15:30 前更新范围和处理方案。”","follow":"什么时候可以恢复？","reply":"复现根因，补失败题、权限或审批检查，验证修复和回退。按约定由负责人确认，小流量观察后再扩大。","chapter":5,"page":61},{"id":108,"priority":false,"title":"现场演示突然失败，如何救场？","cue":"把故障、已验证部分和后续承诺分开说。","answer":"我会说明卡在哪一步、哪些结果还没拿到。只做一次有依据的快速排查。若无法恢复，切到清楚标注的录屏或样例数据继续讲业务流程。会后发复现记录、负责人和下一次真实验证时间。","example":"“现在订单查询超时，所以不能确认实时状态。下面用昨天保存的脱敏样例演示审批界面，真实连接恢复后我们再一起验一单。”","follow":"没有备用演示呢？","reply":"用白板走输入、输出、失败和人工回退，请客户核对流程。别把预设答案伪装成实时返回。","chapter":5,"page":61},{"id":109,"priority":false,"title":"哪些客户定制需求值得做成产品？","cue":"相同问题重复出现，差异能被清楚描述。","answer":"我会找其他客户验证需求背后的共同任务，评估频率、维护成本和安全边界。把稳定部分做成共享模块，把字段、审批链、阈值和术语留给配置或适配器。先用第二个场景验证抽象是否合适。","example":"两家都要“回复前复核”，但审批角色和金额门槛不同。复用审批记录和状态流转，客户各自维护角色映射。","follow":"怎么向产品团队提需求？","reply":"给出问题频率、脱敏失败样本、现有绕路成本、建议接口和通过条件。说明还有哪些反例不适用。","chapter":5,"page":62},{"id":110,"priority":false,"title":"怎样把系统交接给客户，避免你走了就停？","cue":"让对方亲手跑一次正常流程和一次故障。","answer":"交接代码和配置版本、架构与权限图、评测集、监控面板、排障手册和升级联系人。明确谁值班、谁批准变更、费用谁看。让客户独立发布、回滚并复盘一条失败，记录仍需支持的环节。","example":"演练知识库更新后答案变旧。客户要能查到索引版本、定位同步任务、切回可用版本，再用固定问题验证。","follow":"如何衡量交接成功？","reply":"观察客户独立处理比例、恢复时间、版本发布成功率和持续采用。把后续支持范围写清。","chapter":5,"page":62},{"id":111,"priority":false,"title":"讲一个你主导但结果不理想的项目。","cue":"把自己当时判断错的地方说具体。","answer":"按 STAR 讲清情境、任务、行动和结果。行动部分说你有哪些选择、为什么选错、哪个信号让你改主意。结果允许不完美，量不出的部分说清楚。最后给出下一次更早发现问题的方法。","example":"模拟答法。“我先优化摘要文风，试用时发现大家仍要回原系统找日期。我把日期和原文定位放在顶部，重新测完成一单的总时间。”","follow":"面试官追问“你个人做了什么”？","reply":"用“我”说明访谈、代码、实验或决策，用“团队”描述协作成果。准备一个能解释细节的真实产物。","chapter":5,"page":63},{"id":112,"priority":false,"title":"面试结束，反问什么能判断这个 FDE 岗适不适合我？","cue":"问最近一个项目怎么开始、怎么结束。","answer":"我会问最近一次交付由谁选题、FDE 写到哪一层、上线后谁负责故障、绩效看试点还是持续使用。再问客户驻场和跨时区节奏、平台团队如何接收共性反馈。优先挑与自己选择最相关的两项。","example":"“能举一个从首个客户走到第二个客户的例子吗？第一次写的哪些部分被复用了，哪些必须重做？”这个问题能同时看工程深度和产品化空间。","follow":"只剩半分钟呢？","reply":"问“入职 90 天后，您会用哪一件真实交付判断我做得好？”听对方如何定义成功和资源支持。","chapter":5,"page":63}],"topics":["指挥 AI","Java 后端","AI 编程","Agent","AI 落地","FDE"],"refs":[["OpenAI · Harness engineering","约束、仓库导航、自动反馈","https://openai.com/index/harness-engineering/"],["Anthropic · Effective context engineering","信息选择、长任务压缩","https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"],["OpenAI · Performance Factory","任务调度、事件唤醒与线上复测","https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"],["Anthropic · Demystifying evals for AI agents","多次试跑、结果验收与评分器","https://www.anthropic.com/research/demystifying-evals-for-ai-agents"],["OpenAI · Guardrails and human review","审批、敏感操作、运行控制","https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"],["OpenAI · Latency optimization","首个输出、端到端延迟与测量","https://developers.openai.com/api/docs/guides/latency-optimization"],["Anthropic · Building effective AI agents","固定流程、动态决策、协作模式","https://www.anthropic.com/research/building-effective-agents"],["OpenAI · A practical guide to building agents","单体起步、编排与交接","https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"],["OpenAI · Structured model outputs","结构化回复和函数调用的分工","https://developers.openai.com/api/docs/guides/structured-outputs"],["MCP · The 2026-07-28 Specification","无状态协议核心与版本迁移","https://blog.modelcontextprotocol.io/posts/2026-07-28/"],["Agent Skills · Overview","技能文件、元数据和按需加载","https://agentskills.io/home"],["A2A · Core Concepts","能力声明、任务与产物","https://a2a-protocol.org/latest/topics/key-concepts/"],["LangGraph · Persistence","线程、检查点、故障恢复","https://docs.langchain.com/oss/python/langgraph/persistence"],["OpenAI · Eval-production behavior gaps","安全评测与生产行为差异","https://openai.com/safety-alignment/eval-production-behavior-gap/"],["Microsoft · RAG and indexes","企业检索增强生成的基本结构","https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/retrieval-augmented-generation"],["Microsoft · Hybrid Search Scoring","混合检索和倒数排名融合","https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking"],["Microsoft · Built-in Evaluators Reference","检索、依据与回答质量","https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in"],["OpenAI · Prompt caching","复用相同提示前缀的适用条件","https://developers.openai.com/api/docs/guides/prompt-caching"],["OpenAI · What FDE means at OpenAI","现场协作、业务结果和可复制性","https://openai.com/index/forward-deployed-engineering-means/"],["OpenAI Careers · Forward Deployed Engineer","职责范围与岗位成功标准","https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/"],["OpenAI · Enterprise AI in 2027","2026 年 12 月发布的企业采用观察","https://openai.com/index/enterprise-ai-in-2027/"],["Spring AI · Tool Calling","工具注册和参数控制","https://docs.spring.io/spring-ai/reference/tools/index.html"],["Spring AI · Advisors","调用前后的扩展点与检索增强","https://docs.spring.io/spring-ai/reference/advisors/index.html"],["Spring Framework · @Transactional","默认代理模式下的自调用","https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"],["Oracle · Java 21 Virtual Threads","等待、并发与资源限制","https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"],["Spring AI · Responses and Streaming","流式响应与结束状态","https://docs.spring.io/spring-ai/reference/chatclient/responses.html"],["RabbitMQ · Reliability Guide","消息投递、确认与重复消费","https://www.rabbitmq.com/docs/reliability"]],"groups":[{"flow":["说用户目标","给输入输出","划操作边界","定验收证据"],"refs":[1,2]},{"flow":["查版本","找本地范例","跑最小用例","解释重要差异"],"refs":[1,2]},{"flow":["定字段语义","共用样本","各自实现","逐例比对"],"refs":[1,4]},{"flow":["找真实负载","限制资源","模拟故障","验证回收"],"refs":[24,25]},{"flow":["模拟竞态","停止旧任务","隔离结果","检查残留"],"refs":[1,4]},{"flow":["理解生命周期","拒绝偷懒修复","验证故障","量实际收益"],"refs":[1,4]},{"flow":["定义接口","隔离改动","交叉验收","统一集成"],"refs":[1,3]},{"flow":["保存现场","提出假设","做区分实验","修最早偏差"],"refs":[3,4]},{"flow":["讲问题","讲约束","展示取舍","展示证据"],"refs":[19,20]},{"flow":["沉淀样本","自动检查","保留例外","复盘收益"],"refs":[1,4]},{"flow":["接收请求","编排任务","执行工具","验证业务"],"refs":[22,23]},{"flow":["定义窄参数","注入身份","查业务规则","回最少字段"],"refs":[22,24]},{"flow":["限制入口","申请配额","等待模型","释放资源"],"refs":[25,26]},{"flow":["写任务与事件","投递队列","幂等消费","回执对账"],"refs":[24,27]},{"flow":["认证用户","过滤候选","核实证据","校验输出"],"refs":[22,23]},{"flow":["观察人工步骤","接通只读接口","回放验证","交接运营"],"refs":[19,20]},{"flow":["复现问题","写验收条件","限定改动","验证结果"],"refs":[1,3]},{"flow":["找入口","追一条请求","补行为测试","小步修改"],"refs":[1,2]},{"flow":["提供地图","开放必要工具","运行检查","反馈错误"],"refs":[1,2,3]},{"flow":["写失败用例","观察红灯","最小修复","跑回归"],"refs":[1,4]},{"flow":["读业务约束","看数据边界","测异常路径","核对依赖"],"refs":[1,5]},{"flow":["拆独立任务","隔离工作区","集成检查","等待事件"],"refs":[1,3]},{"flow":["隔离执行","验证行为","逐步放量","保留退路"],"refs":[1,5]},{"flow":["建立基线","抓慢样本","定位瓶颈","复测代价"],"refs":[3,6]},{"flow":["定义任务集","固定预算","重复试跑","比较验收"],"refs":[4,6]},{"flow":["讲清故障","给出反例","解释修复","留下防线"],"refs":[1,4]},{"flow":["规则明确？","流程固定？","需要探索？","风险能控？"],"refs":[7,8]},{"flow":["模型提议","程序校验","工具执行","回传结果"],"refs":[5,9]},{"flow":["读技能说明","选择能力","连接工具","核查回执"],"refs":[10,11,12]},{"flow":["观察状态","选一步","读取反馈","继续或停止"],"refs":[7,8]},{"flow":["写入状态","保存检查点","核对外部结果","恢复任务"],"refs":[2,13]},{"flow":["核对对象","批准具体动作","再次检查","写入并核账"],"refs":[5,13]},{"flow":["标记来源","提取必要字段","校验授权","审计输出"],"refs":[5,10]},{"flow":["划分子问题","隔离资料","按约定交付","统一验收"],"refs":[7,8,12]},{"flow":["定义任务","重复试跑","查最终状态","分析失败轨迹"],"refs":[4,14]},{"flow":["还原请求","找首个偏差","修对应层","加入回归"],"refs":[3,4,14]},{"flow":["缺最新事实？","缺行为规范？","需要实时值？","比较方案"],"refs":[9,15]},{"flow":["清洗与切段","建索引","按权限检索","引用原文"],"refs":[15,16]},{"flow":["关键词与向量","合并候选","精排证据","核对结论"],"refs":[15,16,17]},{"flow":["抽真实题","标证据与答案","分层评分","复核争议"],"refs":[4,17]},{"flow":["人工定标","自动判分","分组检查","线上抽验"],"refs":[4,14,17]},{"flow":["离线回放","影子运行","小流量灰度","监控回退"],"refs":[4,14]},{"flow":["追踪分段","找关键路径","优化大头","复测质量"],"refs":[6,18]},{"flow":["控制入口","限制并发","有限重试","业务降级"],"refs":[6,13]},{"flow":["盘点数据流","隔离身份","最少传输","核查留存"],"refs":[5,10,15]},{"flow":["提取字段","校验业务","受控查询","可追溯交付"],"refs":[5,9,17]},{"flow":["走进现场","选定问题","动手交付","验证复用"],"refs":[19,20,21]},{"flow":["看最近一单","记录时间","追问例外","确认责任"],"refs":[19,20]},{"flow":["定范围与基线","跑通一单","小组试用","复盘决策"],"refs":[19,20]},{"flow":["量业务基线","算有效覆盖","减全部成本","做敏感性分析"],"refs":[19,21]},{"flow":["复用原入口","对齐身份","封装旧接口","监控与交接"],"refs":[5,19,20]},{"flow":["看使用漏斗","旁观操作","改一个摩擦点","再量留存"],"refs":[19,21]},{"flow":["确认新目标","摆出取舍","明确决策人","记录变更"],"refs":[19,20]},{"flow":["暂停影响","核定范围","定时通报","验证恢复"],"refs":[5,14,20]},{"flow":["识别共同点","分离配置","验证第二家","交还维护权"],"refs":[19,20]},{"flow":["说真实场景","讲个人判断","拿结果举证","问清岗位"],"refs":[19,20]}]};
+const $ = (id) => document.getElementById(id),
+  key = "ai-interview-v1",
+  pad = (i) => String(i).padStart(2, "0");
+const { qs, topics, refs, groups } = DATA;
+let pool = [],
+  q,
+  topic = -1,
+  mock = null,
+  marks = {},
+  interval,
+  stars = new Set(),
+  last = 1;
+const valid = (id) => Number.isInteger(id) && id > 0 && id <= qs.length;
+function restore(d) {
+  if (
+    d.version !== 1 ||
+    !valid(d.last) ||
+    !Array.isArray(d.stars) ||
+    !d.stars.every(valid) ||
+    !d.marks ||
+    !Object.entries(d.marks).every(
+      ([id, v]) => valid(+id) && ["weak", "ok"].includes(v),
+    )
+  )
+    throw Error();
+  last = d.last;
+  marks = d.marks;
+  stars = new Set(d.stars);
+}
+function dump() {
+  return JSON.stringify({ version: 1, last, marks, stars: [...stars] });
+}
+const warn = () =>
+  ($("warn").textContent =
+    "浏览器限制了本地存储。关闭页面前请先导出学习进度。");
+try {
+  let data = localStorage.getItem(key);
+  if (data) restore(JSON.parse(data));
+} catch {
+  warn();
+}
+function save() {
+  try {
+    localStorage.setItem(key, dump());
+  } catch {
+    warn();
+  }
+}
+const fileMode = location.protocol === "file:";
+const pdf = fileMode
+  ? "https://jasperguwp.github.io/ai-interview-guide/AI-interview.pdf"
+  : "AI-interview.pdf";
+$("pdf").href = pdf;
+function summary() {
+  let count = (v) => qs.filter((x) => marks[x.id] === v).length;
+  $("stats").textContent =
+    "掌握 " +
+    count("ok") +
+    " / " +
+    qs.length +
+    "　再练 " +
+    count("weak") +
+    "　收藏 " +
+    stars.size;
+  $("count").textContent = pool.length + " 题";
+  $("fill").style.width =
+    (pool.filter((x) => marks[x.id] === "ok").length /
+      Math.max(1, pool.length)) *
+      100 +
+    "%";
+}
+function list() {
+  summary();
+  $("list").replaceChildren(
+    ...pool.map((x) => {
+      const b = document.createElement("button");
+      b.className = q === x ? "active" : "";
+      b.setAttribute("aria-current", String(x === q));
+      const num = document.createElement("span"),
+        text = document.createElement("div");
+      num.textContent = pad(x.id);
+      text.textContent = x.title;
+      if (stars.has(x.id) || marks[x.id]) {
+        const label = document.createElement("small");
+        label.textContent =
+          (stars.has(x.id) ? " ★" : "") +
+          ({ ok: " 已掌握", weak: " 再练" }[marks[x.id]] || "");
+        text.append(label);
+      }
+      b.append(num, text);
+      b.onclick = () => {
+        document.body.classList.remove("show-list");
+        openQuestion(x);
+        $("title").focus({ preventScroll: true });
+      };
+      return b;
+    }),
+  );
+  let b = $("list").querySelector(".active");
+  if (b) {
+    let box = $("list"),
+      offset = b.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (offset < 0 || offset + b.offsetHeight > box.clientHeight)
+      box.scrollTop += offset - 40;
+  }
+}
+function stop() {
+  clearInterval(interval);
+  interval = null;
+  $("timer").textContent = "开始计时";
+}
+function clearTimer() {
+  stop();
+  $("sec").textContent = 30;
+  $("ring").style.strokeDashoffset = 0;
+}
+function openQuestion(x, scroll = true) {
+  clearTimer();
+  q = x;
+  list();
+  const i = pool.indexOf(x);
+  $("prev").disabled = i < 1;
+  $("next").disabled = i < 0 || i === pool.length - 1;
+  $("random").disabled = pool.length < 2 || !!mock;
+  $("mock").disabled = !mock && !pool.length;
+  $("mock").textContent = mock
+    ? "退出模拟"
+    : "模拟面试 · " + Math.min(5, pool.length) + " 题";
+  $("card").hidden = !q;
+  $("blank").hidden = !!q;
+  $("pos").textContent =
+    (mock ? "模拟面试　" : "") + (i + 1) + " / " + pool.length;
+  if (!x) {
+    $("message").textContent = "没有符合条件的题目";
+    return;
+  }
+  if (scroll) window.scrollTo(0, 0);
+  last = x.id;
+  save();
+  try {
+    history.replaceState(null, "", "#q" + last);
+  } catch {}
+  $("tag").textContent =
+    "Q" +
+    pad(last) +
+    "　 /　 " +
+    topics[x.chapter] +
+    (x.priority ? "　·　优先练习" : "");
+  $("title").textContent = x.title;
+  $("star").textContent = stars.has(last) ? "★ 已收藏" : "☆ 收藏";
+  $("star").setAttribute("aria-pressed", stars.has(last));
+  for (const f of ["answer", "steps", "follow", "reply"]) $(f).hidden = true;
+  for (const f of ["prompt", "reveal", "hint", "more"]) $(f).hidden = false;
+  $("cue").textContent = x.cue;
+  $("detail").textContent = x.answer;
+  $("example").textContent = x.example;
+  $("sample").textContent = x.chapter === 0 ? "发给 AI 的指令" : "举个例子";
+  $("copy").hidden = x.chapter !== 0;
+  $("copy").textContent = "复制指令";
+  $("ask").textContent = "追问　" + x.follow;
+  $("reply").textContent = x.reply;
+  $("page").href = pdf + "#page=" + x.page;
+  $("page").textContent = "图解 PDF · 第 " + x.page + " 页 ↗";
+  const group = groups[Math.floor((last - 1) / 2)];
+  $("steps").innerHTML = group.flow
+    .map((t, i) => "<span>" + (i + 1) + " · " + t + "</span>")
+    .join("");
+  $("refs").innerHTML =
+    "资料 " +
+    group.refs
+      .map(
+        (id) =>
+          '<a target="_blank" rel="noopener" title="' +
+          refs[id - 1][0] +
+          '" href="' +
+          refs[id - 1][2] +
+          '">[' +
+          pad(id) +
+          "]</a>",
+      )
+      .join("");
+}
+function filter(id = last, scroll = false) {
+  let s = $("search").value.trim().toLowerCase(),
+    f = $("filter").value;
+  pool = qs.filter(
+    (x) =>
+      (topic === -1 || x.chapter === topic) &&
+      {
+        all: true,
+        star: stars.has(x.id),
+        new: !marks[x.id],
+        core: x.priority,
+        ok: marks[x.id] === "ok",
+        weak: marks[x.id] === "weak",
+      }[f] &&
+      ("q" + pad(x.id) + " " + Object.values(x).join(" "))
+        .toLowerCase()
+        .includes(s),
+  );
+  openQuestion(pool.find((x) => x.id === id) || pool[0], scroll);
+}
+function tabs() {
+  $("topics").replaceChildren(
+    ...["全部", ...topics].map((name, i) => {
+      let b = document.createElement("button");
+      b.textContent = name;
+      b.className = i - 1 === topic ? "active" : "";
+      b.setAttribute("aria-pressed", i - 1 === topic);
+      b.disabled = !!mock;
+      b.onclick = () => {
+        topic = i - 1;
+        tabs();
+        $("topics").children[i].scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+        });
+        filter(-1, true);
+      };
+      return b;
+    }),
+  );
+  $("filter").disabled = $("search").disabled = !!mock;
+}
+function reset(id = 1) {
+  mock = null;
+  topic = -1;
+  $("search").value = "";
+  $("filter").value = "all";
+  tabs();
+  filter(id, true);
+}
+$("reset").onclick = () => reset();
+$("filter").onchange = () => filter();
+$("search").oninput = () => filter();
+$("next").onclick = () => openQuestion(pool[pool.indexOf(q) + 1]);
+$("prev").onclick = () => openQuestion(pool[pool.indexOf(q) - 1]);
+$("random").onclick = () => {
+  let rest = pool.filter((x) => x !== q);
+  openQuestion(rest[Math.floor(Math.random() * rest.length)]);
+};
+$("menu").onclick = () => {
+  document.body.classList.add("show-list");
+  list();
+  $("list").querySelector(".active")?.focus();
+};
+$("back").onclick = () => {
+  document.body.classList.remove("show-list");
+  $("menu").focus();
+};
+$("hint").onclick = () => {
+  $("steps").hidden = false;
+  $("hint").hidden = true;
+};
+$("reveal").onclick = () => {
+  stop();
+  $("prompt").hidden = $("reveal").hidden = true;
+  $("answer").hidden = $("steps").hidden = $("follow").hidden = false;
+};
+$("more").onclick = () => {
+  $("more").hidden = true;
+  $("reply").hidden = false;
+};
+$("timer").onclick = () => {
+  if (interval) {
+    clearTimer();
+    return;
+  }
+  clearTimer();
+  let end = Date.now() + 30000;
+  $("timer").textContent = "重置计时";
+  interval = setInterval(() => {
+    let t = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    $("sec").textContent = t;
+    $("ring").style.strokeDashoffset = 30 - t;
+    if (!t) {
+      stop();
+      $("timer").textContent = "再来一次";
+    }
+  }, 200);
+};
+$("star").onclick = () => {
+  if (stars.has(last)) stars.delete(last);
+  else stars.add(last);
+  save();
+  if (!mock && $("filter").value === "star") filter();
+  else {
+    list();
+    $("star").textContent = stars.has(last) ? "★ 已收藏" : "☆ 收藏";
+    $("star").setAttribute("aria-pressed", stars.has(last));
+  }
+};
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(q.example);
+    $("copy").textContent = "已复制";
+  } catch {
+    let r = document.createRange();
+    r.selectNodeContents($("example"));
+    getSelection().removeAllRanges();
+    getSelection().addRange(r);
+    $("copy").textContent = "已选中，请复制";
+  }
+};
+$("mock").onclick = () => {
+  if (mock) {
+    mock = null;
+    tabs();
+    filter(last, true);
+    return;
+  }
+  mock = new Map();
+  const options = pool.slice();
+  pool = [];
+  while (options.length && pool.length < 5)
+    pool.push(...options.splice(Math.floor(Math.random() * options.length), 1));
+  tabs();
+  document.body.classList.remove("show-list");
+  openQuestion(pool[0]);
+};
+for (let v of ["weak", "ok"])
+  $(v).onclick = () => {
+    marks[last] = v;
+    save();
+    let i = pool.indexOf(q);
+    if (mock) {
+      mock.set(last, v);
+      if (mock.size === pool.length) {
+        let weak = pool.filter((x) => mock.get(x.id) === "weak");
+        $("card").hidden = true;
+        $("blank").hidden = false;
+        $("message").textContent =
+          "模拟完成 · 掌握 " +
+          (pool.length - weak.length) +
+          " / " +
+          pool.length +
+          (weak.length
+            ? "，建议再练 " + weak.map((x) => "Q" + pad(x.id)).join("、")
+            : "");
+        $("next").disabled = $("prev").disabled = true;
+        list();
+        window.scrollTo(0, 0);
+        return;
+      }
+      openQuestion(
+        pool.slice(i + 1).find((x) => !mock.has(x.id)) ||
+          pool.find((x) => !mock.has(x.id)),
+      );
+    } else filter(pool[(i + 1) % pool.length]?.id, true);
+  };
+$("progress").onclick = () => {
+  $("feedback").textContent = "";
+  $("breakdown").innerHTML = topics
+    .map((t, k) => {
+      let items = qs.filter((x) => x.chapter === k);
+      return (
+        '<div class="line"><strong>' +
+        t +
+        "</strong><span>掌握 " +
+        items.filter((x) => marks[x.id] === "ok").length +
+        " / " +
+        items.length +
+        "　再练 " +
+        items.filter((x) => marks[x.id] === "weak").length +
+        "</span></div>"
+      );
+    })
+    .join("");
+  $("box").showModal();
+};
+$("close").onclick = () => $("box").close();
+$("export").onclick = () => {
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([dump()], { type: "application/json" }),
+  );
+  a.download = "ai-interview-progress.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("import").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  if (!f) return;
+  try {
+    if (f.size > 50000) throw Error();
+    const d = JSON.parse(await f.text());
+    if (confirm("将用导入的记录替换本机学习进度，继续吗？")) {
+      restore(d);
+      save();
+      $("box").close();
+      reset(last);
+    }
+  } catch {
+    $("feedback").textContent = "进度文件无效，原记录已保留。";
+  } finally {
+    $("file").value = "";
+  }
+};
+document.onkeydown = (e) => {
+  if (
+    $("box").open ||
+    !q ||
+    $("card").hidden ||
+    document.body.classList.contains("show-list") ||
+    ["INPUT", "SELECT"].includes(e.target.tagName)
+  )
+    return;
+  if (e.key === "ArrowRight") $("next").click();
+  if (e.key === "ArrowLeft") $("prev").click();
+  if (e.code === "Space" && !["BUTTON", "A"].includes(e.target.tagName)) {
+    e.preventDefault();
+    if ($("answer").hidden) $("reveal").click();
+    else if ($("reply").hidden) $("more").click();
+    else $("next").click();
+  }
+};
+const fromHash = () => Number(location.hash.slice(2));
+window.onhashchange = () => {
+  if (valid(fromHash())) reset(fromHash());
+};
+reset(valid(fromHash()) ? fromHash() : last);
+</script></body></html>
