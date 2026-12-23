@@ -1876,7 +1876,7 @@ let candidate,
 function modeInfo() {
   $("modeInfo").textContent =
     $("mode").value === "llm"
-      ? "需要 WebGPU。第一次会从 jsDelivr、GitHub 和 Hugging Face 加载运行库与模型，约 350–550 MB。模型在浏览器生成追问和点评，分数由统一量表计算。"
+      ? "需要 WebGPU。第一次会从 jsDelivr、GitHub 和 Hugging Face 加载运行库与模型，约 350–550 MB。模型在浏览器生成追问、选出复习重点，分数由统一量表计算。"
       : "即时开始，不下载模型。根据回答中的关键词和遗漏项选择追问，用本地规则给出建议。";
   $("modeInfo").textContent += " 回答只保留在当前页面，关闭面试后清除。";
 }
@@ -2007,22 +2007,43 @@ $("response").onkeydown = (e) => {
     $("submit").click();
   }
 };
+function priorities() {
+  const words = terms(turns.map((t) => t.answer).join(" "));
+  return [candidate.answer, candidate.reply]
+    .join("。")
+    .split(/[。！？]/)
+    .filter((s) => s.length > 9)
+    .map((s) => {
+      const keys = [...terms(s)];
+      return {
+        s,
+        rate: keys.length
+          ? keys.filter((k) => words.has(k)).length / keys.length
+          : 1,
+      };
+    })
+    .sort((a, b) => a.rate - b.rate);
+}
 async function generate(report) {
+  const choices = priorities()
+    .filter((x) => x.rate < 0.65)
+    .slice(0, 4);
+  if (report && !choices.length) return "";
   const dialog = turns.map((t) => ({
     问题: t.question.slice(0, 120),
     回答: t.answer.slice(0, 300),
   }));
   const instruction = report
-    ? "对照参考答案，用第二人称给出一个具体的改进动作。只写一句中文，直接以“建议你”开头。禁止输出代码、JSON、分数和虚构数据。"
+    ? "从提供的复习要点里，选出候选人最需要补充的一项。只输出它的序号，不要解释。"
     : "紧扣候选人最后一次回答的具体做法，提一个不同于前面的问题，要求解释技术取舍、失败情况或验证。只输出一个具体的中文问题，不要作答。";
   const data =
     "面试题：" +
     candidate.title +
-    "\n参考答案：" +
-    candidate.answer +
+    "\n复习要点：" +
+    choices.map((x, i) => i + 1 + "、" + x.s).join("\n") +
     "\n候选人的回答：" +
     dialog.map((t) => t.回答).join("；") +
-    "\n只给一句具体改进建议。";
+    "\n请选择最重要的遗漏项，只回复阿拉伯数字。";
   const result = await model.chat.completions.create({
     messages: [
       {
@@ -2046,21 +2067,17 @@ async function generate(report) {
       },
     ],
     temperature: 0.15,
-    max_tokens: report ? 135 : 110,
+    max_tokens: report ? 30 : 110,
     extra_body: { enable_thinking: false },
   });
   const s = result.choices[0].message.content
     .replace(/<think>[\s\S]*?<\/think>/g, "")
     .trim();
-  if (!s || s.includes("<think>") || !/[\u4e00-\u9fff]/.test(s)) return "";
   if (report) {
-    const clean = s
-      .split(/[`{}\[\]]/)[0]
-      .trim()
-      .split(/[。！？\n]/)[0]
-      .trim();
-    return clean.length >= 6 ? clean.slice(0, 135) + "。" : "";
+    const number = s.match(/^[^0-9]{0,12}([1-4])(?:\D|$)/)?.[1];
+    return choices[Number(number) - 1]?.s || "";
   }
+  if (!s || s.includes("<think>") || !/[\u4e00-\u9fff]/.test(s)) return "";
   const ask = s
     .replace(/^(?:问句|追问|面试官|提问|问题|问)[:：]\s*/, "")
     .match(/^[^？?]{5,125}[？?]/)?.[0];
@@ -2161,21 +2178,8 @@ function report(comment) {
     ? "四项表达线索都已出现。再试着用一个反例挑战自己的方案。"
     : adviceText[worst];
   el("strong", "优先改进　" + tip, $("advice"));
-  const words = terms(turns.map((t) => t.answer).join(" "));
-  const missing = candidate.answer
-    .split(/[。！？]/)
-    .filter((s) => s.length > 9)
-    .map((s) => {
-      const keys = [...terms(s)];
-      return {
-        s,
-        rate: keys.length
-          ? keys.filter((k) => words.has(k)).length / keys.length
-          : 1,
-      };
-    })
-    .sort((a, b) => a.rate - b.rate)[0];
-  if (missing?.rate < 0.35)
+  const missing = priorities()[0];
+  if (!comment && missing?.rate < 0.35)
     el(
       "p",
       "对照检查　这条要点与原回答的用词重合较少。重答时看看是否需要补上。\n" +
@@ -2184,7 +2188,14 @@ function report(comment) {
       $("advice"),
     );
 
-  if (comment) el("p", "Qwen3 点评（请核实）　" + comment, $("advice"));
+  if (comment)
+    el(
+      "p",
+      "Qwen3 选出的复习重点　" +
+        comment +
+        "。请用自己的场景举一个例子，解释如果省掉这一步会怎样。",
+      $("advice"),
+    );
   else if ($("mode").value === "llm")
     el("p", "本轮未获得有效模型点评，已按本地量表复盘。", $("advice"));
   el("p", "重答参考　" + candidate.cue + " " + candidate.answer, $("advice"));

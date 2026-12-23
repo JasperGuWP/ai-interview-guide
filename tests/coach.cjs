@@ -60,7 +60,7 @@ const launch = require("../src/browser.cjs"),
     console.log("复盘", await p.innerText("#advice"));
     assert((await p.textContent("#advice")).includes("Redis"));
     if (process.env.GPU)
-      assert((await p.textContent("#advice")).includes("Qwen3 点评"));
+      assert((await p.textContent("#advice")).includes("Qwen3 选出的复习重点"));
     await shot("newscore");
     await p.click("#markWeak");
     await p.click("#exitRoom");
