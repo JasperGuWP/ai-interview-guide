@@ -6,11 +6,11 @@
 <style>/*styles*/</style></head>
 <body>
 <header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#095e54"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v16q-6 -1 -11 2q-5 -3 -11 -2z" fill="#dbf8dc"/><path stroke="#095e54" stroke-width="2" d="M18 13v15"/></svg>AI 面试宝典</div>
-<nav><a href="AI-interview.pdf" id="pdf" target="_blank">图解 PDF</a><button id="progress">学习进度</button><a href="https://github.com/JasperGuWP/ai-interview-guide" target="_blank">GitHub ↗</a></nav>
+<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2a469b"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v16q-6 -1 -11 2q-5 -3 -11 -2z" fill="#ffe5ce"/><path stroke="#2a469b" stroke-width="2" d="M18 13v15"/></svg>AI 面试宝典</div>
+<nav><button id="openLabs">开源实战</button><a href="AI-interview.pdf" id="pdf" target="_blank">图解 PDF</a><button id="progress">学习进度</button><a href="https://github.com/JasperGuWP/ai-interview-guide" target="_blank">GitHub ↗</a></nav>
 </div></header>
 <div class="wrap scope"><div id="topics"></div>
-<div class="controls"><button id="random">随机抽题</button><button id="mock">模拟面试 · 5 题</button></div></div>
+<div class="controls"><button id="random">随机抽题</button><button id="mock">自测 5 题</button><button id="interview">AI 面试官</button></div></div>
 <div class="wrap workspace">
 <aside id="panel">
 <div class="line"><strong>题目目录 <small id="count"></small></strong><button class="mobile" id="back">返回练习</button></div>
@@ -28,14 +28,14 @@
 <div class="stage">
 <div><p>先试着讲给面试官听</p><span>说出结论，举一个例子，再说明如何验证。</span>
 <div class="controls"><button id="timer">开始计时</button><button id="hint">给我提示</button></div></div>
-<div class="clock"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" stroke="#cce4da"/><circle id="ring" cx="55" cy="55" r="48" stroke="#167462" pathLength="30" stroke-dasharray="30" transform="rotate(-90 55 55)"/></svg><span><strong id="sec">30</strong>秒</span></div></div>
+<div class="clock"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" stroke="#c6ceee"/><circle id="ring" cx="55" cy="55" r="48" stroke="#3955cf" pathLength="30" stroke-dasharray="30" transform="rotate(-90 55 55)"/></svg><span><strong id="sec">30</strong>秒</span></div></div>
 </section>
 <div id="answer" hidden><h2 id="cue"></h2><div id="detail"></div><div class="example"><div class="line"><strong id="sample"></strong><button id="copy">复制指令</button></div><div id="example"></div></div></div>
 <div id="steps" hidden></div>
 <button class="primary ts-button" id="reveal">查看参考答案</button>
 <section id="follow" hidden><h3 id="ask"></h3><button id="more">看追问答案</button><div id="reply" hidden></div>
 <div class="grade"><strong>刚才答得怎么样？</strong><div class="controls"><button id="weak">需要再练</button><button id="ok" class="primary">已掌握</button></div></div></section>
-<footer><a id="page" target="_blank"></a><span id="refs"></span></footer>
+<div id="related"></div><footer><a id="page" target="_blank"></a><span id="refs"></span></footer>
 </article>
 <div class="bottom"><span>← → 切题　空格揭晓</span><span id="stats"></span></div>
 </main></div>
@@ -44,4 +44,29 @@
 <div class="controls"><button id="export">导出进度</button><button id="import">导入进度</button></div>
 <input type="file" id="file" accept=".json" hidden><p id="feedback" role="status"></p></dialog>
 <div class="wrap" id="warn" role="alert"></div>
+<dialog id="library" class="wide"><div class="line"><strong>GitHub 开源实战</strong><button id="closeLabs">关闭</button></div><p>每次读一段代码，做一次实验，再试着回答追问。</p><div id="projects"></div></dialog>
+<dialog id="room" class="wide">
+<div class="line roomHead"><strong>AI 面试官</strong><button id="exitRoom">关闭</button></div>
+<div class="roomBody">
+<section id="setup">
+<h2>这次，围绕一道题聊透。</h2>
+<p id="lead"></p>
+<label for="rounds">练习长度</label><select id="rounds"><option value="3">标准 · 主问题 + 2 次追问</option><option value="2">快速 · 主问题 + 1 次追问</option><option value="5">深挖 · 主问题 + 4 次追问</option></select>
+<label for="mode">追问方式</label>
+<select id="mode"><option value="local">轻量练习 · 本地匹配与规则</option><option value="llm">AI 深问 · 浏览器运行 Qwen3</option></select>
+<p id="modeInfo"></p>
+<button class="primary" id="begin">开始面试</button></section>
+<section id="session" hidden><div class="line"><strong id="round"></strong><small id="engine"></small></div>
+<details id="history"><summary>前面的问答</summary><div id="log"></div></details>
+<h2 id="askLive" aria-live="polite"></h2>
+<textarea id="response" maxlength="1500" rows="6" placeholder="输入你的回答。试着讲清你的选择、理由和验证方法。" aria-label="我的回答"></textarea>
+<div class="line"><small>Ctrl / ⌘ + Enter 提交</small><small id="chars"></small></div>
+<div class="line send"><button id="finish">提前结束并评分</button><button id="submit" class="primary">提交回答</button></div>
+</section>
+<div id="statusAI" role="status"></div><button id="useBasic" hidden>切换轻量练习</button>
+<section id="report" hidden><div class="line"><h2>本次复盘</h2><strong id="score"></strong></div>
+<div id="dimensions"></div><p id="criteria">按回答与题库的相关程度、具体动作、取舍及验证线索估算。练习分不能判定技术正确性或预测录用结果。</p>
+<div id="advice"></div><div id="review"></div>
+<div class="controls"><button id="again" class="primary">再答一次</button><button id="saveReport">下载复盘</button><button id="markWeak">加入再练</button></div></section>
+</div></dialog>
 <script>/*app*/</script></body></html>

@@ -13,7 +13,7 @@ let pool = [],
 const valid = (id) => Number.isInteger(id) && id > 0 && id <= qs.length;
 function restore(d) {
   if (
-    d.version !== 1 ||
+    ![1, 2].includes(d.version) ||
     !valid(d.last) ||
     !Array.isArray(d.stars) ||
     !d.stars.every(valid) ||
@@ -23,12 +23,20 @@ function restore(d) {
     )
   )
     throw Error();
+  if (d.version === 1) {
+    const same = (id) => id < 21 || id > 32;
+    d.stars = d.stars.filter(same);
+    d.marks = Object.fromEntries(
+      Object.entries(d.marks).filter(([id]) => same(+id)),
+    );
+    if (!same(d.last)) d.last = 21;
+  }
   last = d.last;
   marks = d.marks;
   stars = new Set(d.stars);
 }
 function dump() {
-  return JSON.stringify({ version: 1, last, marks, stars: [...stars] });
+  return JSON.stringify({ version: 2, last, marks, stars: [...stars] });
 }
 const warn = () =>
   ($("warn").textContent =
@@ -124,12 +132,20 @@ function openQuestion(x, scroll = true) {
   $("random").disabled = pool.length < 2 || !!mock;
   $("mock").disabled = !mock && !pool.length;
   $("mock").textContent = mock
-    ? "退出模拟"
-    : "模拟面试 · " + Math.min(5, pool.length) + " 题";
+    ? "退出自测"
+    : "自测 " + Math.min(5, pool.length) + " 题";
+  $("interview").disabled = !q;
   $("card").hidden = !q;
+  $("related").replaceChildren();
+  for (const lab of DATA.labs.filter((l) => l.ids.includes(q?.id))) {
+    const b = document.createElement("button");
+    b.textContent = "开源实战 · " + lab.name + " ↗";
+    b.onclick = () => showLabs(lab);
+    $("related").append(b);
+  }
   $("blank").hidden = !!q;
   $("pos").textContent =
-    (mock ? "模拟面试　" : "") + (i + 1) + " / " + pool.length;
+    (mock ? "五题自测　" : "") + (i + 1) + " / " + pool.length;
   if (!x) {
     $("message").textContent = "没有符合条件的题目";
     return;
@@ -399,7 +415,7 @@ $("file").onchange = async () => {
 };
 document.onkeydown = (e) => {
   if (
-    $("box").open ||
+    document.querySelector("dialog[open]") ||
     !q ||
     $("card").hidden ||
     document.body.classList.contains("show-list") ||

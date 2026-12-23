@@ -1,0 +1,141 @@
+[
+  {
+    "name": "Spec Kit",
+    "url": "https://github.com/github/spec-kit/blob/main/README.md",
+    "ids": [
+      1,
+      2,
+      13,
+      34,
+      46,
+      95
+    ],
+    "question": "我让 AI 做搜索，它多做了登录和推荐。哪里出了问题？",
+    "read": "看需求、计划和任务怎样分开。需求先写用户能观察到的变化，计划再列技术方案，任务要能独立验收。",
+    "task": "把“支持搜索”改成“订单号精确查询”。写中途无权限、订单不存在和有效订单三种预期，再让 AI 只产出改动清单。",
+    "follow": "如果用户追加模糊搜索，哪些测试必须变？",
+    "reply": "保留原有精确查询测试，新增排序、归属范围和无匹配样本。用差异清单说明新范围，避免连带推翻旧行为。"
+  },
+  {
+    "name": "Agent Skills",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
+    "ids": [
+      19,
+      36,
+      37,
+      39,
+      58,
+      66
+    ],
+    "question": "怎么证明写了 Skill 以后真的更好？",
+    "read": "看 skill-creator 如何用测试提示和反馈改进技能。描述决定什么时候应触发，正文提供执行办法，两者要分开测。",
+    "task": "写一份审查导入文件的技能。准备两条该触发、两条不该触发的请求。固定模型，分别开关技能，再比较触发、漏错和耗时。",
+    "follow": "如果触发率高了，漏错也多了呢？",
+    "reply": "分开检查路由和执行。先看是否误触发，再查步骤是否漏掉空行与重复编号。将漏错样本留作回归题。"
+  },
+  {
+    "name": "Hello Agents",
+    "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md",
+    "ids": [
+      53,
+      54,
+      59,
+      60,
+      71
+    ],
+    "question": "什么时候应该让 Agent 改计划？",
+    "read": "读第四章的 ReAct 和先规划再执行。关键区别在于新证据出现时，程序允许模型改变哪一步。",
+    "task": "同一张工单做两次推演。第一次订单号唯一，第二次命中两家门店。记录每次工具输入、观察到的状态和下一步。",
+    "follow": "怎么证明多走两步是必要的？",
+    "reply": "删掉这两步重放歧义样本，看是否查错店。若没有错误且成本更低，保留简单版本。否则把需要追问的条件写成测试。"
+  },
+  {
+    "name": "OpenAI Agents SDK",
+    "url": "https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/agents_as_tools.py",
+    "ids": [
+      13,
+      55,
+      67,
+      68,
+      72
+    ],
+    "question": "把另一个 Agent 当工具用，最后谁对用户负责？",
+    "read": "看翻译示例中主 Agent 如何选择不同能力。区分委派局部工作和转交后续对话，明确谁汇总结果。",
+    "task": "把翻译换成“核实政策”和“核实物流”。规定子任务只交证据、时间和来源。让其中一方超时，写出主 Agent 的最终回复。",
+    "follow": "两个子任务互相矛盾怎么办？",
+    "reply": "按字段核对权威来源和生效日。保留冲突证据，停止写操作。不要靠再找一个 Agent 投票决定订单事实。"
+  },
+  {
+    "name": "LangGraph",
+    "url": "https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py",
+    "ids": [
+      44,
+      51,
+      61,
+      62,
+      63,
+      64
+    ],
+    "question": "人工审批后恢复，为什么同一封邮件可能发两次？",
+    "read": "定位 interrupt 的说明和恢复行为。恢复可能重新进入节点。若把外发操作写在中断前，重放时就有风险。",
+    "task": "用模拟发信函数记录调用次数。依次跑到暂停、恢复、重复恢复。把外发移到批准之后，再用持久业务键保护它。",
+    "follow": "外部成功、本地没记账时崩溃呢？",
+    "reply": "恢复后按原请求号查询外部回执。已送达就补记，未知就挂起核对。仅有本地检查点不能证明外部没有执行。"
+  },
+  {
+    "name": "AI Agents for Beginners",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md",
+    "ids": [
+      73,
+      75,
+      76,
+      77,
+      78,
+      85
+    ],
+    "question": "普通 RAG 什么时候值得多查一次？",
+    "read": "看第五课检索、检查、再检索的过程。下一次搜索应针对一项明确缺失的证据，提前约定停止条件。",
+    "task": "查到“七天可退”后加入“定制商品”条件。对比一次检索和二次检索的例外条款命中率、最终结论与总耗时。",
+    "follow": "如果一直查不到例外条款呢？",
+    "reply": "达到预算或连续没有新证据时停止，指出缺少哪项信息，并交给能核实的业务人员。没搜到不等于不存在。"
+  },
+  {
+    "name": "Promptfoo",
+    "url": "https://github.com/promptfoo/promptfoo/blob/main/examples/simple-test/promptfooconfig.yaml",
+    "ids": [
+      16,
+      49,
+      69,
+      70,
+      79,
+      80,
+      81,
+      82
+    ],
+    "question": "提示改了几句话，怎么知道改好还是改坏？",
+    "read": "看配置怎样把输入变量、测试样本与断言放在一起。先判断能用代码验证的行为，再把表达质量交给人工或校准过的裁判。",
+    "task": "准备三道题，覆盖缺资料、越权、政策有例外。旧版和新版分别跑同一组。列出旧对新错、旧错新对和总费用。",
+    "follow": "答案出现预期关键词就算过吗？",
+    "reply": "“允许退款”和“不允许退款”都包含同一串字。单独校验结构化决定、证据编号和权限，保留反向样本。"
+  },
+  {
+    "name": "Generative AI for Beginners",
+    "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/14-the-generative-ai-application-lifecycle/README.md",
+    "ids": [
+      50,
+      83,
+      84,
+      97,
+      98,
+      99,
+      100,
+      103,
+      110
+    ],
+    "question": "演示当天好用，怎样证明一个月后还值得用？",
+    "read": "看第十四课的应用生命周期。模型、资料、用户分布都可能变化，要保存可以复现的基线和一条可回退的路径。",
+    "task": "给试点写一张每周复盘表。列出符合条件总单数、实际使用、含返工的处理时间、严重错误、费用和负责人。",
+    "follow": "采用率上升，处理时间也上升怎么办？",
+    "reply": "按工单难度分层，检查等待、复核和改写各花多久。拆清新增任务与原有任务，再决定缩小场景还是改入口。"
+  }
+]

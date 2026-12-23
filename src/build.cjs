@@ -1,7 +1,9 @@
 const fs = require("node:fs");
 const { groups, qs, refs, topics, chapter, pageFor } = require("./data.cjs");
 const get = (k) => fs.readFileSync("src/" + k, "utf8");
+const labs = require("../data/labs.json");
 const data = {
+  labs,
   qs: qs.map((q) => ({ ...q, chapter: chapter(q.id), page: pageFor(q.id) })),
   topics,
   refs,
@@ -11,9 +13,20 @@ const script =
   "const DATA=" +
   JSON.stringify(data).replaceAll("<", "\\u003c") +
   ";\n" +
-  get("app.js");
+  get("app.js") +
+  "\n;" +
+  get("coach.js");
 const html = get("index.html")
-  .replace("/*styles*/", () => "/*\n" + fs.readFileSync("OFL.txt","utf8") + "\n*/\n" + get("font.css") + get("app.css"))
+  .replace(
+    "/*styles*/",
+    () =>
+      "/*\n" +
+      fs.readFileSync("OFL.txt", "utf8") +
+      "\n*/\n" +
+      get("font.css") +
+      get("app.css") +
+      get("coach.css"),
+  )
   .replace("/*app*/", () => script);
 fs.writeFileSync("docs/index.html", html);
 let md =
@@ -50,4 +63,49 @@ for (const q of qs) {
       .join(" · ") +
     "\n\n";
 }
-fs.writeFileSync("QUESTIONS.md", md.trimEnd()+"\n");
+md += "\n## GitHub 开源实战\n\n";
+for (const l of labs)
+  md +=
+    "### [" +
+    l.name +
+    "](" +
+    l.url +
+    ")\n\n**" +
+    l.question +
+    "**\n\n" +
+    l.read +
+    "\n\n> 动手试试　" +
+    l.task +
+    "\n\n**追问　" +
+    l.follow +
+    "** " +
+    l.reply +
+    "\n\n";
+fs.writeFileSync("QUESTIONS.md", md.trimEnd() + "\n");
+const oldJava = require("../data/java.json");
+const bonus = oldJava
+  .map(
+    (g) =>
+      "## " +
+      g.title +
+      "\n\n" +
+      g.questions
+        .map(
+          (q) =>
+            "### " +
+            q.title +
+            "\n\n**" +
+            q.cue +
+            "** " +
+            q.answer +
+            "\n\n> " +
+            q.example +
+            "\n\n**追问　" +
+            q.follow +
+            "** " +
+            q.reply,
+        )
+        .join("\n\n"),
+  )
+  .join("\n\n");
+fs.writeFileSync("JAVA.md", "# Java 后端进阶 · 补充题\n\n" + bonus + "\n");

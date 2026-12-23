@@ -50,7 +50,7 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
       assert.equal(await count(), qs.filter((q) => chapter(q.id) === k).length);
     }
     await p.locator("#topics button").first().click();
-    await p.fill("#search", "RabbitMQ");
+    await p.fill("#search", "TypeScript");
     assert((await count()) > 0);
     await p.fill("#search", "");
     await p.click("#random");

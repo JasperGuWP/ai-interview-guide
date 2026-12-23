@@ -105,33 +105,33 @@
     "https://openai.com/index/enterprise-ai-in-2027/"
   ],
   [
-    "Spring AI · Tool Calling",
-    "工具注册和参数控制",
-    "https://docs.spring.io/spring-ai/reference/tools/index.html"
-  ],
-  [
-    "Spring AI · Advisors",
-    "调用前后的扩展点与检索增强",
-    "https://docs.spring.io/spring-ai/reference/advisors/index.html"
-  ],
-  [
-    "Spring Framework · @Transactional",
-    "默认代理模式下的自调用",
+    "Spring · @Transactional",
+    "事务代理与自调用",
     "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
   ],
   [
-    "Oracle · Java 21 Virtual Threads",
-    "等待、并发与资源限制",
-    "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"
+    "Python · asyncio tasks",
+    "并发、超时和取消",
+    "https://docs.python.org/3/library/asyncio-task.html"
   ],
   [
-    "Spring AI · Responses and Streaming",
-    "流式响应与结束状态",
-    "https://docs.spring.io/spring-ai/reference/chatclient/responses.html"
+    "TypeScript · Narrowing",
+    "类型收窄和穷尽检查",
+    "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
   ],
   [
-    "RabbitMQ · Reliability Guide",
-    "消息投递、确认与重复消费",
-    "https://www.rabbitmq.com/docs/reliability"
+    "Go · Pipelines and cancellation",
+    "结果通道、终止和回收",
+    "https://go.dev/blog/pipelines"
+  ],
+  [
+    "Rust · References and borrowing",
+    "借用与生命周期",
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+  ],
+  [
+    "Microsoft · C# asynchronous programming",
+    "任务和异步等待",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
   ]
 ]

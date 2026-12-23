@@ -1,23 +1,23 @@
 const assert = require("node:assert/strict");
 const groups = [
   "direct",
-  "java",
+  "languages",
   "coding",
   "agents",
   "production",
   "fde",
 ].flatMap((key) => require("../data/" + key + ".json"));
 const refs = require("../data/sources.json");
-const topics = ["指挥 AI", "Java 后端", "AI 编程", "Agent", "AI 落地", "FDE"];
+const topics = ["指挥 AI", "程序语言", "AI 编程", "Agent", "AI 落地", "FDE"];
 const colors = [
-    "#11645e",
+    "#304bc6",
     "#3654a0",
     "#a04521",
     "#654081",
     "#3654a0",
-    "#11645e",
+    "#304bc6",
   ],
-  light = ["#e8f4ee", "#edf2ff", "#fcf0e7", "#f5eefb", "#edf2ff", "#e8f4ee"];
+  light = ["#edf1ff", "#edf2ff", "#fcf0e7", "#f5eefb", "#edf2ff", "#edf1ff"];
 const qs = groups.flatMap((g) => g.questions);
 assert.equal(groups.length, 56);
 groups.forEach((g) => {

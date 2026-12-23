@@ -1,11 +1,11 @@
 {
   "name": "ai-interview-guide",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "build": "node src/build.cjs",
     "pdf": "node src/print.cjs",
-    "test": "node tests/smoke.cjs",
+    "test": "node tests/smoke.cjs && node tests/coach.cjs",
     "examples": "node tests/examples.cjs"
   },
   "engines": {

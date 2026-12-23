@@ -18,7 +18,7 @@ const qs = questions.map(({ title, cue, answer, example, follow, reply }) => [
   reply,
 ]);
 const pages = groups.map((g) => [g.title, g.flow, g.refs]);
-const pad = (i) => ("0" + i).slice(-2),
+const pad = (i) => String(i).padStart(2, "0"),
   out = "docs/";
 let s = "",
   n = 0;
@@ -80,12 +80,12 @@ function svg(h, body) {
     h +
     '" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tip' +
     n +
-    '" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0 L6 3 L0 6Z" fill="#66837d"/></marker></defs>' +
+    '" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0 L6 3 L0 6Z" fill="#6c78a0"/></marker></defs>' +
     body +
     "</svg>"
   );
 }
-const txt = (x, y, t, c = "#173737", size = 16, w = 600) =>
+const txt = (x, y, t, c = "#1e2952", size = 16, w = 600) =>
     '<text x="' +
     x +
     '" y="' +
@@ -99,7 +99,7 @@ const txt = (x, y, t, c = "#173737", size = 16, w = 600) =>
     '">' +
     t +
     "</text>",
-  box = (x, y, w, h, t, b = "", fill = "#e5f2ed", c = "#123d38") =>
+  box = (x, y, w, h, t, b = "", fill = "#e8edff", c = "#234289") =>
     '<rect x="' +
     x +
     '" y="' +
@@ -116,7 +116,7 @@ const txt = (x, y, t, c = "#173737", size = 16, w = 600) =>
   arr = (d, dash = "") =>
     '<path d="M' +
     d +
-    '" stroke="#66837d" stroke-width="2" fill="none" stroke-dasharray="' +
+    '" stroke="#6c78a0" stroke-width="2" fill="none" stroke-dasharray="' +
     dash +
     '" marker-end="url(#tip' +
     n +
@@ -147,7 +147,7 @@ page(
   '<div class="eyebrow">工程实践　×　客户交付</div><div class="big">AI 面试宝典</div><div class="sub">指挥 AI　 /　 多语言编程　 /　 Agent　 /　 FDE</div>' +
     svg(
       365,
-      '<path d="M84 180 H604 M168 85 H518 Q604 85 604 170 V190 Q604 280 518 280 H168 Q84 280 84 190 V170 Q84 85 168 85" stroke="#79bca6" stroke-width="2" fill="none" stroke-dasharray="6 6"/>' +
+      '<path d="M84 180 H604 M168 85 H518 Q604 85 604 170 V190 Q604 280 518 280 H168 Q84 280 84 190 V170 Q84 85 168 85" stroke="#a2acdf" stroke-width="2" fill="none" stroke-dasharray="6 6"/>' +
         ["写代码", "选动作", "验效果", "交给用户"]
           .map((t, i) => {
             let x = 87 + i * 172;
@@ -155,15 +155,15 @@ page(
               '<circle cx="' +
               x +
               '" cy="180" r="72" fill="' +
-              ["#bde7cd", "#c5d6ff", "#ffc29d", "#e6c5f7"][i] +
+              ["#ffba80", "#c5d6ff", "#ffc29d", "#e6c5f7"][i] +
               '"/>' +
-              txt(x, 168, "0" + (i + 1), "#183737", 16) +
-              txt(x, 202, t, "#183737", 23)
+              txt(x, 168, "0" + (i + 1), "#172342", 16) +
+              txt(x, 202, t, "#172342", 23)
             );
           })
           .join("") +
-        txt(345, 66, "从一个能复现的例子出发", "#c7e6dc", 17, 400) +
-        txt(345, 318, "把用户的反馈带回下一轮改进", "#c7e6dc", 17, 400),
+        txt(345, 66, "从一个能复现的例子出发", "#e5e9ff", 17, 400) +
+        txt(345, 318, "把用户的反馈带回下一轮改进", "#e5e9ff", 17, 400),
     ) +
     '<div class="stats"><div>112<small>主问题</small></div><div>112<small>面试追问</small></div><div>10<small>实战页</small></div></div><p>每题先记一句话，再用一个例子讲清取舍。</p>',
   0,
@@ -195,7 +195,7 @@ page(
               "　" +
               [
                 "指挥 AI · 六门语言",
-                "Java 后端经验迁移",
+                "程序语言 · 六种实现",
                 "AI 编程与团队协作",
                 "Agent 智能体",
                 "AI 应用落地",
@@ -210,7 +210,7 @@ page(
           "<div>" +
           [
             "写任务书，比较不同语言的实现，审查、纠偏并验证。",
-            "用事务、并发和消息队列，解释模型调用与故障恢复。",
+            "从 Java 到 C#，比较事务、异步、并发、类型和资源边界。",
             "接手老项目，管理上下文，验证生成的代码。",
             "设计工具、审批、记忆和退出条件。",
             "检索、评测、延迟和成本，怎么量才可信？",
@@ -237,9 +237,11 @@ page(
     ) +
     row(
       "核对资料",
-      link(21, "P.21 Java 进阶") +
+      link(21, "P.21 语言资料") +
         "　" +
         link(73, "P.73–74 原文") +
+        "　" +
+        link(75, "P.75–78 开源实战") +
         '　<a href="' +
         practice +
         '">网页刷题</a>',
@@ -350,8 +352,8 @@ page(
 );
 draw(21, 32, 1, 1);
 page(
-  "SOURCES　 /　 JAVA",
-  "Java 开发者的进阶路线",
+  "SOURCES　 /　 LANGUAGES",
+  "程序语言 · 六种能力对照",
   "<p>先用自己熟悉的后端知识解释问题，再换一门语言验证行为。下面的链接供核对具体 API 和运行时语义。</p>" +
     refs
       .slice(21)
@@ -376,11 +378,11 @@ page(
     ) +
     section(
       "练习二　在熟悉的架构上增加 AI",
-      "画出原有 Spring Boot 系统里一次只读查询。补上模型、工具和证据，画清租户身份从哪里来、工具在什么地方被拒绝、超时后用户还能做什么。",
+      "用最熟悉的语言画出一次只读查询。补上模型、工具和证据，画清租户身份从哪里来、工具在什么地方被拒绝、超时后用户还能做什么。",
     ) +
     jump([21, 24, 31]),
   1,
-  "Java 专项　 /　 示例基于本地模拟数据，无需模型密钥",
+  "程序语言　 /　 示例基于本地模拟数据，无需模型密钥",
 );
 page(
   "RECALL　 /　 上场前 15 分钟",
@@ -498,7 +500,7 @@ page(
           71,
           "带依据的草稿",
           "一期交给客服",
-          "#164f48",
+          "#263a84",
           "#fff",
         ) +
         arr("343 206 V256 H505") +
@@ -656,8 +658,8 @@ page(
             76,
             t,
             u,
-            ["#d9e9e6", "#d6e1fe", "#164f48", "#f8dcc5"][i],
-            i == 2 ? "white" : "#173737",
+            ["#e0e6fe", "#d6e1fe", "#263a84", "#f8dcc5"][i],
+            i == 2 ? "white" : "#1e2952",
           ),
         )
         .join(""),
@@ -770,7 +772,7 @@ page(
             '" width="' +
             (417 * v) / 200 +
             '" height="38" fill="' +
-            ["#95b4af", "#21665b", "#aa542f"][i] +
+            ["#97a8d2", "#445ec5", "#aa542f"][i] +
             '"/>' +
             txt(644, 46 + i * 74, v / 2 + "%"),
         )
@@ -871,6 +873,37 @@ for (let j = 0; j < 2; j++)
     0,
     "原文以英文为主　 /　 资料编号与题页一致",
   );
+const labs = require("../data/labs.json");
+for (let j = 0; j < 8; j += 2)
+  page(
+    "GITHUB  /  开源实战　" + (j / 2 + 1) + " OF 4",
+    ["让 AI 按规格工作", "决策和委派", "恢复与检索", "评测与交付"][j / 2],
+    labs
+      .slice(j, j + 2)
+      .map(
+        (l) =>
+          '<div class="lab"><a href="' +
+          l.url +
+          '">' +
+          l.name +
+          "　↗ 阅读原文</a><h2>" +
+          l.question +
+          "</h2><p>" +
+          l.read +
+          "</p>" +
+          note("动手试试", l.task) +
+          section("追问　" + l.follow, l.reply) +
+          "<div>关联练习　" +
+          l.ids
+            .slice(0, 4)
+            .map((id) => link(require("./data.cjs").pageFor(id), "Q" + pad(id)))
+            .join("　　 ") +
+          "</div></div>",
+      )
+      .join(""),
+    1,
+    "原文链接指向 GitHub　 /　 问答和实验为本书设计",
+  );
 (async () => {
   const browser = await launch(),
     p = await browser.newPage();
@@ -892,8 +925,8 @@ for (let j = 0; j < 2; j++)
       a.scrollWidth - a.clientWidth,
     ]),
   );
-  if (check.length !== 74)
-    throw new Error("Expected 74 pages, got " + check.length);
+  if (check.length !== 78)
+    throw new Error("Expected 78 pages, got " + check.length);
   let bad = check.filter(([, gap, w]) => gap < 5 || w > 0);
   if (bad.length) {
     console.error("Overflow", bad);

@@ -100,7 +100,7 @@
 
 核对实际代理调用、线程资源和事务上下文。异步执行还需明确异常归属、任务持久化和重试策略。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q7) · PDF 第 7 页 · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Oracle · Java 21 Virtual Threads](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q7) · PDF 第 7 页 · [Spring · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Python · asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
 
 ### Q08　Python 批量处理文档，怎样指挥 AI 避免内存爆掉？
 
@@ -114,7 +114,7 @@
 
 后面若一次性收集全部结果，内存仍会涨。要检查整条处理链，包括队列、日志和最终写入。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q8) · PDF 第 7 页 · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Oracle · Java 21 Virtual Threads](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q8) · PDF 第 7 页 · [Spring · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Python · asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
 
 ### Q09　TypeScript 聊天页面总串消息，怎么带 AI 修？
 
@@ -128,7 +128,7 @@
 
 旧回调可能已经排队，服务端也可能继续生成。界面要能识别过期结果，不能只依赖取消动作。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q9) · PDF 第 8 页 · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q9) · PDF 第 8 页 · [TypeScript · Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) · [Go · Pipelines and cancellation](https://go.dev/blog/pipelines)
 
 ### Q10　Go 写并发查询，怎么让 AI 避免任务泄漏？
 
@@ -142,7 +142,7 @@
 
 数据竞态与任务无法退出是不同故障。重复取消请求，观察活跃任务、连接和内存能否回落。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q10) · PDF 第 8 页 · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q10) · PDF 第 8 页 · [TypeScript · Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) · [Go · Pipelines and cancellation](https://go.dev/blog/pipelines)
 
 ### Q11　Rust 编译不过，AI 到处加 clone，怎么纠偏？
 
@@ -156,7 +156,7 @@
 
 复杂的生命周期可能增加维护成本，持有小切片也可能拖住大块数据。以实际负载和清晰程度取舍。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q11) · PDF 第 9 页 · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q11) · PDF 第 9 页 · [Rust · References and borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html) · [Microsoft · C# asynchronous programming](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
 
 ### Q12　C# 服务里 AI 到处写同步等待，你会怎么审？
 
@@ -170,7 +170,7 @@
 
 需要可靠执行的任务要有任务记录和恢复机制。单纯换线程可能只是把等待转移到别处。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q12) · PDF 第 9 页 · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q12) · PDF 第 9 页 · [Rust · References and borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html) · [Microsoft · C# asynchronous programming](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
 
 ### Q13　让多个 AI 同时开发不同技术栈，如何分工？
 
@@ -284,37 +284,9 @@
 
 [在线练习](https://jasperguwp.github.io/ai-interview-guide/#q20) · PDF 第 13 页 · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
-## Java 后端
+## 程序语言
 
-### Q21　Java 后端转 AI 应用，需要先换 Python 吗？
-
-**先从已有系统中找一个值得接 AI 的环节。**
-
-做模型训练和做业务应用需要的技能不同。我会保留现有 Spring Boot 的身份、订单和监控能力，给模型调用加一层适配器。需要独立训练、特定推理库时再引入 Python 服务，跨语言用清楚的接口和超时约定。
-
-> 例子　客服查单，Java 已能鉴权和查库。先让模型读脱敏结果、生成带依据的草稿，保持原发送流程，能最快测出用户是否省时间。
-
-**追问　你还要补什么能力？**
-
-重点补模型不确定性、上下文选择、检索评测和工具权限。Java 单测能判字段，开放回答还要业务样本和人工标尺。
-
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q21) · PDF 第 15 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/advisors/index.html)
-
-### Q22　Spring AI 的 ChatClient 和 Advisor 怎么理解？
-
-**一个组织模型调用，一个在调用前后做处理。**
-
-可以把 ChatClient 理解为面向模型的调用入口。Advisor 类似过滤器，可在调用前加入授权范围内的证据，或在返回后做记录与检查。控制器管协议，应用服务编排任务，领域服务继续管业务规则。
-
-> 例子　客服问保修期，先由服务识别租户和产品，检索环节补入适用条款。返回后记录来源编号和耗时，避免把整份原文写进日志。
-
-**追问　一层 Advisor 就能管权限吗？**
-
-不能。其他调用路径可能绕过它。检索端和真实工具都必须检查身份，敏感写入再核对批准范围。
-
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q22) · PDF 第 15 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/advisors/index.html)
-
-### Q23　能不能直接把整个 Service 暴露给模型？
+### Q21　Java 的 Service 可以整个暴露给模型吗？
 
 **给模型一扇小窗口。**
 
@@ -326,9 +298,9 @@
 
 拆成只读和提交两个动作。默认只给查询，提交要有明确意图、权限、审批和幂等保护。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q23) · PDF 第 16 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q21) · PDF 第 15 页 · [Spring · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
 
-### Q24　模型调用为什么不适合包在大事务里？
+### Q22　Java 调用模型时，事务应该在哪里结束？
 
 **数据库别一直等模型回话。**
 
@@ -340,119 +312,147 @@
 
 默认代理模式下，自调用没经过代理，被调方法的事务配置不会单独生效。可拆到另一个 Bean 或用 TransactionTemplate 明确边界。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q24) · PDF 第 16 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q22) · PDF 第 15 页 · [Spring · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
 
-### Q25　换 Java 21 虚拟线程，就能扛住大模型高并发吗？
+### Q23　Python 写了 async，为什么接口还是卡？
 
-**等待更便宜，外部额度没变。**
+**函数能暂停，要等它真的让出执行权。**
 
-虚拟线程适合大量等待 I/O 的任务，不能增加模型吞吐、数据库连接或每分钟 token 配额。我会用信号量限制同时调用量，按租户设速率和预算，排队也有超时。CPU 密集计算另外按核心数压测。
+我先看事件循环里有没有同步网络库、文件处理或长计算。异步函数直接调用阻塞方法时，同一循环里的其他任务也可能被拖住。优先换异步客户端。不得不用阻塞 I/O 时，移交有容量限制的线程执行。
 
-> 例子　如果每秒进 20 个模型请求，平均 3 秒结束，稳定时约 60 个在途。供应商只允许 30 路时，持续接收会堆积，要限流、排队或降级。
+> 例子　把每次慢查询固定为 200 毫秒，同时跑一个轻量心跳。若心跳也明显延后，就从事件循环的阻塞点开始查。
 
-**追问　把线程池调到 60 就够吗？**
+**追问　把计算放进线程就一定提速吗？**
 
-线程数和远端并发限制不是同一个量。多实例还要分摊全局配额，超时取消后确认下游是否仍在运行。
+不一定。先区分等待与计算。纯 Python 的重计算还要看运行时和并行能力，对比多进程及原生实现。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q25) · PDF 第 17 页 · [Oracle · Java 21 Virtual Threads](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [Spring AI · Responses and Streaming](https://docs.spring.io/spring-ai/reference/chatclient/responses.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q23) · PDF 第 16 页 · [Python · asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
 
-### Q26　面试让你做打字机效果，SSE 要注意什么？
+### Q24　Python 同时发 1000 次模型请求，怎么处理失败？
 
-**前端看见字，后端还得管连接和取消。**
+**用小批量和明确的失败策略保护下游。**
 
-模型返回的片段可通过 Spring AI 的流式接口交给 WebFlux，再用 SSE 推送。要区分内容、错误和结束事件，检查代理缓冲与超时。客户端离开时传播取消信号，释放资源，核实上游是否支持取消。
+我会用有界队列控制堆积，固定并发消费者，再按额度限速。每条任务都有编号和截止时间。允许部分成功时逐项记录错误。需要整体失败时用任务组协调取消，清理资源后继续传递取消信号。
 
-> 例子　页面断开后不再显示文字，但服务端可能仍在生成并计费。用追踪号核实取消事件、活跃连接和上游消耗。
+> 例子　批量生成摘要时，第 42 条损坏不应丢掉前 41 条。写一个坏样本、一条超时、一条正常输入，检查三种结果是否都能对上编号。
 
-**追问　自动重连会重复生成吗？**
+**追问　超时任务在后台还会收费吗？**
 
-可能。把创建任务与订阅结果分开，用任务号和事件序号续传。无法续传时明确告诉用户，别把半截内容当完整结果。
+本地放弃等待不保证服务端停算。核对远端取消能力和实际用量，避免重复提交。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q26) · PDF 第 17 页 · [Oracle · Java 21 Virtual Threads](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [Spring AI · Responses and Streaming](https://docs.spring.io/spring-ai/reference/chatclient/responses.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q24) · PDF 第 16 页 · [Python · asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
 
-### Q27　RabbitMQ 收到确认，为什么任务还会丢或重复？
+### Q25　TypeScript 类型写全了，为何还会读到错误数据？
 
-**发布确认和消费确认管的是两段路。**
+**类型声明不会自动检查网络返回值。**
 
-发布确认表示代理按相应语义接收了消息，还要处理路由失败。消费确认表示消费者通知代理已处理。如果业务提交后、确认前进程退出，消息可能再次投递。用业务键去重，并在处理结果可靠保存后确认。
+我把模型和接口的返回当作 unknown，先验证必需字段、枚举和数值范围，再交给业务代码。解析失败要明确返回错误，不能因为断言成某个类型就继续执行。
 
-> 例子　先在本地事务里保存草稿和消费记录。若确认包丢失导致再次投递，消费者发现已完成就返回已有结果，避免重复写草稿。
+> 例子　AI 建议直接把结果断言为订单，但 amount 实际是字符串。用空值、负数、错误单位和缺字段样本验证，失败时不提供提交按钮。
 
-**追问　本地写库成功，消息没发出去呢？**
+**追问　字段都合法就能执行吗？**
 
-同一事务写任务和待发送事件表。后台可靠投递，处理不可路由和确认失败，允许重复投递，消费端仍做幂等。
+还要确认订单属于当前用户，金额符合业务约束，状态允许执行。服务端独立复查。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q27) · PDF 第 18 页 · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [RabbitMQ · Reliability Guide](https://www.rabbitmq.com/docs/reliability)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q25) · PDF 第 17 页 · [TypeScript · Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
 
-### Q28　Redis 分布式锁能保证只扣一次费用吗？
+### Q26　TypeScript 如何避免把半截模型输出当最终结果？
 
-**锁减少撞车，账本决定是否已经扣过。**
+**把正在生成、完成和失败分开建模。**
 
-锁可能过期，进程可能暂停，远端成功后本地可能没来得及记账。我用租户、业务意图和操作构成唯一键，登记请求内容和状态。下游支持时沿用相同幂等键，状态未知先对账。
+用可区分联合类型表达状态。生成中只允许预览片段，收到结束信号且通过业务校验后才可提交。处理事件时确认请求编号。每个状态有清楚的界面和可用动作。
 
-> 例子　模型生成完成后扣一次内部额度。让额度变更与唯一扣费流水在同一个数据库事务提交。重投同一扣费事件时，不能再次减余额。
+> 例子　模拟先发三段内容再断网。页面可以保留草稿，但必须提示中断。旧请求的结束事件晚到也不能解锁新请求的提交按钮。
 
-**追问　两个相同问题算一次吗？**
+**追问　新增一种状态，怎么防漏改页面？**
 
-不一定。用户主动重新生成可能是新意图。网络重试沿用原请求号，用户明确发起新任务才产生新号。
+用穷尽检查找遗漏的分支，再对每种状态写交互测试。编译通过也要测异常顺序。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q28) · PDF 第 18 页 · [Spring Framework · @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [RabbitMQ · Reliability Guide](https://www.rabbitmq.com/docs/reliability)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q26) · PDF 第 17 页 · [TypeScript · Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
 
-### Q29　在 Spring Boot 里怎么接一个多租户 RAG？
+### Q27　Go 里只取最快的一个答案，其他协程怎么办？
 
-**把权限过滤放在拿资料之前。**
+**拿到第一份合格结果就通知其他任务退出。**
 
-认证后从服务端取得租户与可读范围。检索层用受控条件限定租户、文档版本和权限，再对候选重排，回源核对权限。把带来源编号的片段放进模型请求，回答后校验引用，没证据就提示补充。
+我从父请求派生可取消的上下文，传给支持取消的客户端。拿到首个合格答案后主动取消。工作协程发送结果时也监听取消信号，避免接收方已经离开仍阻塞在发送上。
 
-> 例子　构造两个租户、相同标题、不同报销额度的制度。交替询问并检查检索结果、模型实际输入、答案和缓存，四处都不能出现另一方资料。
+> 例子　三路查询中最快的返回空值，第二路才有有效答案。测试不能把第一次返回直接当作成功，还要验证第三路确实结束。
 
-**追问　向量库不支持所需过滤呢？**
+**追问　给通道加缓冲就够了吗？**
 
-用隔离索引或经授权的候选集合。不允许在共享索引中把混合结果直接交给模型，再让它自行保密。
+缓冲只能容纳有限的待收结果。取消仍要贯穿网络调用、计算和发送路径。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q29) · PDF 第 19 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/advisors/index.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q27) · PDF 第 18 页 · [Go · Pipelines and cancellation](https://go.dev/blog/pipelines)
 
-### Q30　怎样给模型输出的 Java DTO 做测试？
+### Q28　Go 并发查三家服务，谁来关闭结果通道？
 
-**能反序列化只是第一关。**
+**由能确定所有发送者都退出的一方关闭。**
 
-先定义字段、枚举和允许为空的场景。再用 Bean Validation 和领域规则检查范围及跨字段关系，核对关键值能否在授权数据里找到。对拒答、截断和不合格结果定义明确分支。
+多个工作协程共享结果通道时，我让协调者等待全部发送者完成后统一关闭。下游提前停止时通过上下文取消通知上游。读到通道关闭只表示不会再有数据，业务是否成功需要单独判断。
 
-> 例子　模型给出一个格式正确的订单号，但订单属于其他租户。Jackson 能正常解析，领域服务必须拒绝读取，更不能自动操作。
+> 例子　一个查询很快失败，另外两个仍在发送。让第一个退出的工作协程关闭通道，后续发送可能触发运行时错误。
 
-**追问　CI 里每次都调真实模型吗？**
+**追问　有一路永远不返回呢？**
 
-普通提交用固定响应覆盖异常与边界。单独跑受控真实模型评测，跟踪版本、稳定性和成本，避免偶发失败干扰普通单测。
+先让下游具备超时或取消能力。只在外层停止等待，无法保证里面的阻塞操作真正结束。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q30) · PDF 第 19 页 · [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/tools/index.html) · [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/advisors/index.html)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q28) · PDF 第 18 页 · [Go · Pipelines and cancellation](https://go.dev/blog/pipelines)
 
-### Q31　面试官说你只会调接口，如何回应？
+### Q29　Rust 工具返回一段临时字符串的引用，怎么改？
 
-**现场讲一个接口之外的工程判断。**
+**先确认原始数据能活多久。**
 
-我会拿一个具体失败场景说明自己的贡献。例如模型认为应该补发，我要查实时资格、阻止重复提交、在接口超时后找回真实状态，还得证明客服的总操作时间下降。再打开实际能展示的测试或追踪记录。
+若内容是在函数内部新建的，返回后仍需使用就把拥有所有权的字符串交给调用者。若只从调用者传入的文本截取一段，可返回与输入关联的借用。不能靠写更长的生命周期标注留住已释放的数据。
 
-> 例子　如果只有练习项目，就说明验证过并发重复请求和冲突参数，尚未验证多机故障或生产吞吐。清晰的边界经得住继续追问。
+> 例子　解析订单号时，若只取原始消息的一部分，可以借用。若还要去空格并拼上新前缀，返回拥有内容的新字符串更清楚。
 
-**追问　如何在白板上证明？**
+**追问　为什么不全部复制？**
 
-画两个线程同时读空的时序，再加唯一约束、同键结果复用和远端状态查询。说明哪种故障仍要人工接管。
+少量数据复制可以换来简单接口，大文档批处理则要看分配和峰值内存。先测再决定。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q31) · PDF 第 20 页 · [OpenAI · What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) · [OpenAI Careers · Forward Deployed Engineer](https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q29) · PDF 第 19 页 · [Rust · References and borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
 
-### Q32　怎么把普通 Java 项目讲成 FDE 能力？
+### Q30　Rust 跨并发任务共享模型配置，怎么设计？
 
-**保留真实项目，把用户和决策讲出来。**
+**只读配置共享，任务状态独立。**
 
-先说一线人员每天为什么要操作这个系统，再说你亲自定位的瓶颈、取舍和验收。已有的权限治理、跨系统接入、性能排查和现场交付都能体现价值。最后单独讲增加 AI 的设想和验证计划。
+我会让每次请求只拿一份不可变配置快照。跨线程需要共享所有权时考虑 Arc，前提是内部类型满足线程安全要求。热更新时新请求用新版本，已启动的任务继续用原版本并记录版本号。
 
-> 例子　真实经历可讲“我把三个系统的查询合进一个工单页”。延伸方案再讲“如果加 AI，我会先做附来源的草稿，对照测复核净耗时”。两段分开说。
+> 例子　模拟回答生成一半时切换提示模板。检查同一请求不会前半段按旧规则，后半段按新规则。两个请求应能区分各自配置版本。
 
-**追问　面试前一晚先补哪块？**
+**追问　Arc 会让任意共享数据都安全吗？**
 
-挑一个真实项目，画数据流，写三个失败用例，练一次 90 秒自述，再用第 68 页的追问检查是否讲清了个人判断。
+它解决共享所有权和引用计数。共享可变状态仍需要同步策略，也要避免持锁等待远程服务。
 
-[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q32) · PDF 第 20 页 · [OpenAI · What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) · [OpenAI Careers · Forward Deployed Engineer](https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/)
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q30) · PDF 第 19 页 · [Rust · References and borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+
+### Q31　C# 并发调三个工具，怎样处理其中一个失败？
+
+**先区分必须成功和允许缺失的结果。**
+
+同时启动没有依赖的任务，用 Task.WhenAll 等待完成。若其中有故障，等待组合任务可能抛出异常。需要完整失败清单时检查组合任务的异常或逐项收集状态，不能只记录第一条。
+
+> 例子　订单状态是必需数据，推荐商品是可选数据。模拟推荐超时后，订单详情仍应可用。若订单读取失败则禁止执行后续操作。
+
+**追问　一个任务失败会自动取消其他任务吗？**
+
+不能靠 WhenAll 实现这个策略。要主动发出取消信号，其他任务也必须配合，再处理清理和已完成结果。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q31) · PDF 第 20 页 · [Microsoft · C# asynchronous programming](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
+
+### Q32　C# 请求结束后还要生成报告，直接起后台任务行吗？
+
+**把需要可靠完成的工作交给有记录的队列。**
+
+我会先持久化任务和必要参数，返回任务编号。后台服务按自己的生命周期创建依赖作用域，读取最新状态，生成结果后写回。不要让后台工作依赖已经结束的请求对象和已释放的数据库上下文。
+
+> 例子　导出一份耗时两分钟的报告。用户关闭浏览器，仍然能按编号查询进度。服务重启后重跑未完成部分，已发布报告不会重复发送。
+
+**追问　用户取消 HTTP 请求就该停吗？**
+
+看业务约定。临时查询可以随请求取消，已受理的持久任务应提供明确的取消接口和状态。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q32) · PDF 第 20 页 · [Microsoft · C# asynchronous programming](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)
 
 ## AI 编程
 
@@ -1581,3 +1581,86 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 问“入职 90 天后，您会用哪一件真实交付判断我做得好？”听对方如何定义成功和资源支持。
 
 [在线练习](https://jasperguwp.github.io/ai-interview-guide/#q112) · PDF 第 63 页 · [OpenAI · What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) · [OpenAI Careers · Forward Deployed Engineer](https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/)
+
+
+## GitHub 开源实战
+
+### [Spec Kit](https://github.com/github/spec-kit/blob/main/README.md)
+
+**我让 AI 做搜索，它多做了登录和推荐。哪里出了问题？**
+
+看需求、计划和任务怎样分开。需求先写用户能观察到的变化，计划再列技术方案，任务要能独立验收。
+
+> 动手试试　把“支持搜索”改成“订单号精确查询”。写中途无权限、订单不存在和有效订单三种预期，再让 AI 只产出改动清单。
+
+**追问　如果用户追加模糊搜索，哪些测试必须变？** 保留原有精确查询测试，新增排序、归属范围和无匹配样本。用差异清单说明新范围，避免连带推翻旧行为。
+
+### [Agent Skills](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md)
+
+**怎么证明写了 Skill 以后真的更好？**
+
+看 skill-creator 如何用测试提示和反馈改进技能。描述决定什么时候应触发，正文提供执行办法，两者要分开测。
+
+> 动手试试　写一份审查导入文件的技能。准备两条该触发、两条不该触发的请求。固定模型，分别开关技能，再比较触发、漏错和耗时。
+
+**追问　如果触发率高了，漏错也多了呢？** 分开检查路由和执行。先看是否误触发，再查步骤是否漏掉空行与重复编号。将漏错样本留作回归题。
+
+### [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md)
+
+**什么时候应该让 Agent 改计划？**
+
+读第四章的 ReAct 和先规划再执行。关键区别在于新证据出现时，程序允许模型改变哪一步。
+
+> 动手试试　同一张工单做两次推演。第一次订单号唯一，第二次命中两家门店。记录每次工具输入、观察到的状态和下一步。
+
+**追问　怎么证明多走两步是必要的？** 删掉这两步重放歧义样本，看是否查错店。若没有错误且成本更低，保留简单版本。否则把需要追问的条件写成测试。
+
+### [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/agents_as_tools.py)
+
+**把另一个 Agent 当工具用，最后谁对用户负责？**
+
+看翻译示例中主 Agent 如何选择不同能力。区分委派局部工作和转交后续对话，明确谁汇总结果。
+
+> 动手试试　把翻译换成“核实政策”和“核实物流”。规定子任务只交证据、时间和来源。让其中一方超时，写出主 Agent 的最终回复。
+
+**追问　两个子任务互相矛盾怎么办？** 按字段核对权威来源和生效日。保留冲突证据，停止写操作。不要靠再找一个 Agent 投票决定订单事实。
+
+### [LangGraph](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)
+
+**人工审批后恢复，为什么同一封邮件可能发两次？**
+
+定位 interrupt 的说明和恢复行为。恢复可能重新进入节点。若把外发操作写在中断前，重放时就有风险。
+
+> 动手试试　用模拟发信函数记录调用次数。依次跑到暂停、恢复、重复恢复。把外发移到批准之后，再用持久业务键保护它。
+
+**追问　外部成功、本地没记账时崩溃呢？** 恢复后按原请求号查询外部回执。已送达就补记，未知就挂起核对。仅有本地检查点不能证明外部没有执行。
+
+### [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md)
+
+**普通 RAG 什么时候值得多查一次？**
+
+看第五课检索、检查、再检索的过程。下一次搜索应针对一项明确缺失的证据，提前约定停止条件。
+
+> 动手试试　查到“七天可退”后加入“定制商品”条件。对比一次检索和二次检索的例外条款命中率、最终结论与总耗时。
+
+**追问　如果一直查不到例外条款呢？** 达到预算或连续没有新证据时停止，指出缺少哪项信息，并交给能核实的业务人员。没搜到不等于不存在。
+
+### [Promptfoo](https://github.com/promptfoo/promptfoo/blob/main/examples/simple-test/promptfooconfig.yaml)
+
+**提示改了几句话，怎么知道改好还是改坏？**
+
+看配置怎样把输入变量、测试样本与断言放在一起。先判断能用代码验证的行为，再把表达质量交给人工或校准过的裁判。
+
+> 动手试试　准备三道题，覆盖缺资料、越权、政策有例外。旧版和新版分别跑同一组。列出旧对新错、旧错新对和总费用。
+
+**追问　答案出现预期关键词就算过吗？** “允许退款”和“不允许退款”都包含同一串字。单独校验结构化决定、证据编号和权限，保留反向样本。
+
+### [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners/blob/main/14-the-generative-ai-application-lifecycle/README.md)
+
+**演示当天好用，怎样证明一个月后还值得用？**
+
+看第十四课的应用生命周期。模型、资料、用户分布都可能变化，要保存可以复现的基线和一条可回退的路径。
+
+> 动手试试　给试点写一张每周复盘表。列出符合条件总单数、实际使用、含返工的处理时间、严重错误、费用和负责人。
+
+**追问　采用率上升，处理时间也上升怎么办？** 按工单难度分层，检查等待、复核和改写各花多久。拆清新增任务与原有任务，再决定缩小场景还是改入口。

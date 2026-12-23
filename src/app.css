@@ -2,15 +2,15 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #143837;
-  --green: #096856;
-  --edge: #d7e2de;
-  --soft: #e8f4ee;
-  --muted: #55706b;
+  --ink: #172342;
+  --blue: #304bc6;
+  --edge: #d9deeb;
+  --soft: #edf1ff;
+  --muted: #596680;
 }
 body {
   margin: 0;
-  background: #f4f7f5;
+  background: #f5f6fb;
   color: var(--ink);
   font:
     16px/1.7 Figtree,
@@ -33,7 +33,7 @@ a {
 }
 a {
   text-decoration: none;
-  color: var(--green);
+  color: var(--blue);
   display: inline-flex;
   align-items: center;
   font-weight: 600;
@@ -42,7 +42,7 @@ button,
 input,
 select {
   background: white;
-  border: 1px solid #c9d9d4;
+  border: 1px solid #ced5e8;
   padding: 6px 14px;
 }
 select,
@@ -51,7 +51,7 @@ button {
 }
 button:hover,
 a:hover {
-  background: #e6f2ed;
+  background: #e5eaff;
 }
 button:disabled {
   opacity: 0.45;
@@ -113,7 +113,7 @@ nav a:hover,
 .subnav button:hover,
 #star:hover,
 .mobile:hover {
-  background: #e0ece7;
+  background: #dfe5fb;
 }
 .scope {
   margin: 25px auto 20px;
@@ -126,16 +126,16 @@ nav a:hover,
 #topics button.active,
 #mock,
 .primary {
-  background: var(--green);
+  background: var(--blue);
   color: white;
-  border-color: var(--green);
+  border-color: var(--blue);
 }
 #mock:hover,
 .primary:hover {
-  background: #08483e;
+  background: #233893;
 }
 #mock {
-  background: #163e3a;
+  background: #202c53;
 }
 .workspace {
   display: grid;
@@ -161,7 +161,7 @@ aside input,
 select {
   margin-top: 12px;
   width: 100%;
-  background: #f9fbfa;
+  background: #f8f9fe;
 }
 #list {
   margin: 15px -10px 0;
@@ -182,8 +182,8 @@ select {
   margin: 1px 0;
 }
 #list button.active {
-  background: #e2f2eb;
-  color: var(--green);
+  background: #e9eeff;
+  color: var(--blue);
   font-weight: bold;
 }
 #list span {
@@ -213,11 +213,11 @@ article {
   padding-bottom: 18px;
   font-size: 17px;
   line-height: 1.85;
-  box-shadow: 0 6px 20px #133d3910;
+  box-shadow: 0 6px 20px #141c370b;
 }
 #tag {
   font-size: 15px;
-  color: var(--green);
+  color: var(--blue);
 }
 #star[aria-pressed="true"] {
   color: #915718;
@@ -232,14 +232,14 @@ h1.ts-title {
 }
 h2,
 h3 {
-  color: var(--green);
+  color: var(--blue);
   font-size: 21px;
   line-height: 1.55;
   margin-bottom: 9px;
 }
 .stage {
   padding: 30px;
-  background: #eaf5ef;
+  background: #edf1ff;
   border-radius: 14px;
   margin: 20px 0 26px;
   gap: 18px;
@@ -293,7 +293,7 @@ h3 {
   background: var(--soft);
   padding: 7px 9px;
   font-size: 14px;
-  color: var(--green);
+  color: var(--blue);
   border-radius: 7px;
   flex: auto;
   text-align: center;
@@ -326,7 +326,7 @@ footer a:hover {
 }
 footer span a {
   padding: 0 6px;
-  color: var(--green);
+  color: var(--blue);
 }
 dialog {
   max-width: min(445px, 94%);
@@ -334,7 +334,7 @@ dialog {
   padding: 25px;
 }
 dialog::backdrop {
-  background: #183a3975;
+  background: #10183388;
 }
 dialog p {
   color: var(--muted);
@@ -571,29 +571,29 @@ dialog p {
   }
 }
 header {
-  background: #113d3b;
+  background: #141e3a;
   color: white;
   border: 0;
 }
 header nav a,
 header nav button {
-  color: #e2f2ee;
+  color: #e8ebff;
 }
 header nav a:hover,
 header nav button:hover {
-  color: #123c38;
+  color: #233268;
 }
 .brand svg rect {
-  fill: #b3eacf;
+  fill: #ffb16c;
 }
 .brand svg path:first-of-type {
-  fill: #133f39;
+  fill: #192040;
 }
 .brand svg path:last-of-type {
-  stroke: #b3eacf;
+  stroke: #ffb16c;
 }
 #progress {
-  border: 1px solid #52817a;
+  border: 1px solid #617098;
 }
 #topics .active:after {
   content: "";
@@ -603,23 +603,23 @@ header nav button:hover {
   line-height: 1.65;
 }
 #list button.active {
-  box-shadow: inset 3px 0 #11745d;
+  box-shadow: inset 3px 0 #3d5ce1;
 }
 .stage {
-  background: linear-gradient(108deg, #eaf6ee 65%, #d6ede1);
+  background: linear-gradient(108deg, #f3f5ff 65%, #e0e7ff);
 }
 #steps span {
   font-weight: 600;
 }
 #progressbar {
   height: 4px;
-  background: #dfece5;
+  background: #e6e9f5;
   border-radius: 4px;
   overflow: hidden;
   margin: 8px 0;
 }
 #progressbar div {
-  background: #168167;
+  background: #3655cd;
   height: 100%;
 }
 #list {
@@ -654,10 +654,10 @@ header nav button:hover {
   #topics button {
     padding: 6px 12px;
     border-radius: 18px;
-    background: #e5eeea;
+    background: #e4e9f6;
   }
   #topics button.active {
-    background: var(--green);
+    background: var(--blue);
   }
   #topics button:first-child {
     height: auto;
