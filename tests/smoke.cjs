@@ -22,8 +22,29 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
       }
     }
     const count = () => p.locator("#list button").count();
-    assert.equal(await count(), 112);
+    assert.equal(await count(), 126);
     await shot("home");
+    await p.click("#openPlan");
+    assert.equal(await p.locator("#days button").count(), 14);
+    await shot("study");
+    await p.click("#doneDay");
+    await p.reload();
+    assert.equal(await p.getAttribute("#doneDay", "aria-pressed"), "true");
+    await p.click("#closePlan");
+    await p.click("#openPlan");
+    assert.equal(
+      await p.getAttribute("#days [aria-current=step]", "data-day"),
+      "2",
+    );
+    await p.click("#closePlan");
+    await p.click("#progress");
+    const [download] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#export"),
+    ]);
+    const progress = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+    assert.deepEqual(progress.days, [1]);
+    await p.click("#close");
     await p.click("#hint");
     await p.click("#reveal");
     await p.click("#more");
@@ -42,7 +63,7 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
     await p.selectOption("#filter", "core");
     assert.equal(await count(), 20);
     await p.selectOption("#filter", "all");
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 7; k++) {
       await p
         .locator("#topics button")
         .nth(k + 1)
@@ -74,7 +95,59 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
     await p.click("#list button:nth-child(2)");
     await p.click("#reveal");
     await shot("phone-answer");
-    for (let id = 1; id <= 112; id++) {
+    await p.goto(open + "#bili");
+    await p.waitForSelector("#bili[open]");
+    assert.equal(await p.locator('#clips a[href*="bilibili.com"]').count(), 9);
+    assert(
+      await p
+        .locator("#studyPlan")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await shot("bili");
+    await p.click('#clips [data-day="12"]');
+    assert.equal(
+      await p.getAttribute("#practiceInterview", "data-practice"),
+      "124",
+    );
+    await p.click("#closePlan");
+    await p.goto(open + "#day14");
+    await p.waitForSelector("#studyPlan[open]");
+    await shot("studyphone");
+    for (let i = 1; i <= 14; i++) {
+      await p.click('#days [data-day="' + i + '"]');
+      assert.equal(
+        await p.getAttribute("#practiceInterview", "data-practice"),
+        String(112 + i),
+      );
+      assert(
+        await p
+          .locator("#studyPlan")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      );
+    }
+    await p.click('#days [data-day="8"]');
+    assert(
+      (await p.getAttribute(".readLinks a", "href")).includes(
+        "BV1LK47z4EHU/?p=6",
+      ),
+    );
+    await p.click("#practiceInterview");
+    assert(await p.isVisible("#room"));
+    await p.click("#exitRoom");
+    assert((await p.textContent("#tag")).startsWith("Q120"));
+    await p.click("#related button");
+    await p.click('#lesson [data-practice="53"]');
+    assert((await p.textContent("#tag")).startsWith("Q53"));
+    await p.click("#progress");
+    p.once("dialog", (d) => d.accept());
+    await p.setInputFiles("#file", {
+      name: "progress.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ ...progress, days: [1, 2, 3] })),
+    });
+    await p.waitForSelector("#box", { state: "hidden" });
+    assert.equal(await p.textContent("#studyCount"), "3 / 14");
+    for (let id = 1; id <= 126; id++) {
       await p.goto(open + "#q" + id);
       await p.waitForFunction(
         (i) =>
@@ -96,7 +169,7 @@ const { qs, chapter, pageFor } = require("../src/data.cjs");
     }
     assert.deepEqual(errors, []);
     console.log(
-      "Passed 112 questions: links, layout, progress, filters, timer, simulation",
+      "Passed 126 questions: links, layout, progress, filters, timer, simulation",
     );
   } finally {
     await browser.close();

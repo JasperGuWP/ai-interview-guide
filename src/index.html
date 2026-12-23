@@ -2,13 +2,14 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 面试宝典 · 口述练习</title>
-<meta name="description" content="指挥 AI、多语言编程、Agent、AI 落地与 FDE 的中文面试练习。112 道问题与追问，附离线版和图解 PDF。">
+<meta name="description" content="指挥 AI、多语言编程、Agent、AI 落地与 FDE 的中文面试练习。126 道问题与追问、14 天学习计划，附离线版和图解 PDF。">
 <style>/*styles*/</style></head>
 <body>
 <header><div class="wrap">
 <div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2a469b"/><path d="M7 10q6 -1 11 3q5 -4 11 -3v16q-6 -1 -11 2q-5 -3 -11 -2z" fill="#ffe5ce"/><path stroke="#2a469b" stroke-width="2" d="M18 13v15"/></svg>AI 面试宝典</div>
 <nav><button id="openLabs">开源实战</button><a href="AI-interview.pdf" id="pdf" target="_blank">图解 PDF</a><button id="progress">学习进度</button><a href="https://github.com/JasperGuWP/ai-interview-guide" target="_blank">GitHub ↗</a></nav>
 </div></header>
+<div class="wrap"><button id="openPlan" aria-haspopup="dialog"><strong>14 天学习计划</strong><span id="nextStudy"></span><span id="studyCount"></span><span aria-hidden="true">→</span></button></div>
 <div class="wrap scope"><div id="topics"></div>
 <div class="controls"><button id="random">随机抽题</button><button id="mock">自测 5 题</button><button id="interview">AI 面试官</button></div></div>
 <div class="wrap workspace">
@@ -44,6 +45,13 @@
 <div class="controls"><button id="export">导出进度</button><button id="import">导入进度</button></div>
 <input type="file" id="file" accept=".json" hidden><p id="feedback" role="status"></p></dialog>
 <div class="wrap" id="warn" role="alert"></div>
+<dialog class="wide" id="studyPlan" aria-labelledby="studyTitle">
+<div class="line roomHead"><strong id="studyTitle">14 天学习计划</strong><button id="closePlan">关闭</button></div>
+<div class="roomBody">
+<div id="days" aria-label="切换学习日"></div>
+<details id="bili"><summary>吴恩达课程 · B 站双语选集</summary><div id="clips"></div></details>
+<div id="lesson" aria-live="polite"></div>
+</div></dialog>
 <dialog id="library" class="wide"><div class="line"><strong>GitHub 开源实战</strong><button id="closeLabs">关闭</button></div><p>每次读一段代码，做一次实验，再试着回答追问。</p><div id="projects"></div></dialog>
 <dialog id="room" class="wide">
 <div class="line roomHead"><strong>AI 面试官</strong><button id="exitRoom">关闭</button></div>

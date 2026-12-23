@@ -1582,6 +1582,204 @@ PoC 用代表性样本回答技术能否成立。试点让一小群真实用户�
 
 [在线练习](https://jasperguwp.github.io/ai-interview-guide/#q112) · PDF 第 63 页 · [OpenAI · What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) · [OpenAI Careers · Forward Deployed Engineer](https://openai.com/careers/forward-deployed-engineer-munich-munich-germany/)
 
+## 两周特训
+
+### Q113　第一次让 AI 写售后助手，你会怎样拆提示词？
+
+**先说什么算答错，再让它写。**
+
+我先列出用户想知道的事实、程序已经确认的证据和绝不能做的动作。模型只根据资料写草稿，拿不到依据就说明缺什么。先跑两条相反的样本，看它在哪一步把“可以申请”误说成“已办好”，再针对这处改。
+
+> 例子　给定物流超时 25 小时，要求输出状态、证据、下一步。没有申请回执时，草稿不得出现“已补发”。
+
+**追问　为什么不直接塞十个例子？**
+
+相近例子可能掩盖边界。先用一正一反区分规则，再用没出现在提示里的第三单检验。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q113) · PDF 第 80 页 · [学习计划](STUDY.md) · [提示词工程原课](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) · [B 站 P2 · 提示指引](https://www.bilibili.com/video/BV1Hu4y1Q7B4/) · [B 站 P3 · 迭代](https://www.bilibili.com/video/BV1i14y1k7jr/) · [中文实操](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C1/3.%20%E8%BF%AD%E4%BB%A3%E4%BC%98%E5%8C%96%20Iterative.md)
+
+### Q114　BPE 为什么能把同样长的两段话切成不同数量的 token？
+
+**常一起出现的片段可以用一个编号表示。**
+
+以字节级 BPE 为例，先把文本转成字节，再根据训练时形成的合并规则把相邻片段组合。词表、合并顺序和预切分都会影响结果。估算成本时，我用目标模型对应的分词器或接口用量，不按字符数直接换算。
+
+> 例子　玩具词表只学到了 ab。字符串 abab 能合成两个 ab，而 acac 仍需四个基础符号。
+
+**追问　合并次数越多，系统就越好吗？**
+
+词表会变大，常见文本和新领域文本的收益也不同。用实际工单比较编码长度、速度和任务质量。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q114) · PDF 第 81 页 · [学习计划](STUDY.md) · [minbpe 源码](https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py) · [第 8 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+
+### Q115　模型回答错了，我纠正它一次，它真的学会了吗？
+
+**当前对话能改口，权重有没有变要另查。**
+
+一般推理时，纠正内容会进入上下文，下一轮可以据此回答。系统也可能把反馈写入记录或知识库。训练则需要定义目标、计算梯度，再由优化器更新参数。仅从一次改口，无法判断发生了哪一种。
+
+> 例子　把“补发需审批”写进本次对话，模型能立即改写草稿。新会话是否知道这条规则要检查持久化来源。
+
+**追问　反向传播本身会更新参数吗？**
+
+它计算梯度。优化器根据梯度、学习率和其他状态决定怎么改参数。两步可以分开检查。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q115) · PDF 第 82 页 · [学习计划](STUDY.md) · [micrograd 源码](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py) · [第 1 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+
+### Q116　用大白话解释 Query、Key、Value 各干什么？
+
+**拿什么去找、凭什么匹配、找到了取什么。**
+
+每个位置经过映射得到查询、键和值。查询和各个键算匹配分，缩放并按规则遮住不可见位置，再用 softmax 得到权重。输出是各个值向量的加权和。多头可以在不同表示空间里同时做这种计算。
+
+> 例子　简化到两个标量值 8 和 20，权重分别是 0.25 和 0.75，汇总结果为 17。真实模型处理向量。
+
+**追问　权重最高的片段一定是真的吗？**
+
+权重描述模型怎样混合信息，不能证明来源可靠。判断补发资格还要核对有效政策和真实订单。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q116) · PDF 第 83 页 · [学习计划](STUDY.md) · [B 站 · 论文精读](https://www.bilibili.com/video/BV1pu411o7BE/) · [Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html) · [论文目录](https://github.com/mli/paper-reading/blob/main/README.md)
+
+### Q117　模型为什么逐字显示？调低温度就更真实吗？
+
+**它逐步生成 token，温度影响选择。**
+
+自回归模型根据已有内容预测下一个 token，选中后追加，再继续。界面可以把片段逐步显示，也可以等生成结束才显示。温度降低时，分数高的候选更占优势，但并没有增加新的证据。
+
+> 例子　如果“已补发”本来就被打了高分，降低温度可能让模型更稳定地说错。必须从工具回执确认是否办成。
+
+**追问　前端收到的一段就是一个 token 吗？**
+
+未必。服务端或网络可能合并、拆分片段。统计用量要看模型侧数据，不能直接数推送次数。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q117) · PDF 第 84 页 · [学习计划](STUDY.md) · [nanoGPT 源码](https://github.com/karpathy/nanoGPT/blob/master/model.py) · [第 7 讲入口](https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md)
+
+### Q118　没训练模型，只改提示词，也会过拟合吗？
+
+**会。人反复改提示，也会把测试答案带进去。**
+
+我会把写提示用的样本、挑方案用的验证样本和最后才看的保留样本分开。相似工单和同一订单的多轮记录放一起。若政策经常变化，还要按时间切分，看看新版规则能否处理。
+
+> 例子　把同一笔投诉复制成五种说法，一部分写进提示，另外几条拿来考试，分数可能好看但缺少新信息。
+
+**追问　看过保留组后又改了提示呢？**
+
+那批题转入回归集。再找一批没参与选择的样本做下一轮盲测，并记录版本。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q118) · PDF 第 85 页 · [学习计划](STUDY.md) · [泛化](https://zh.d2l.ai/chapter_linear-regression/generalization.html) · [B 站 P37 · 过拟合](https://www.bilibili.com/video/BV19B4y1W76i/?p=37) · [教材仓库](https://github.com/d2l-ai/d2l-zh/blob/master/README.md) · [机器学习原课](https://www.deeplearning.ai/specializations/machine-learning)
+
+### Q119　长任务换了一个 Agent，交接摘要最容易漏什么？
+
+**最危险的是把未确认的猜测写成事实。**
+
+我把已验证事实、用户授权、待查事项和下一步分开记录。关键字段附来源及时间。新执行者恢复时重读会变化的状态，先确认上次操作是否已发生，再决定要不要继续。
+
+> 例子　摘要写“已同意补发”太含糊。应写“客户提出申请，客服尚未审批，业务系统未见回执”。
+
+**追问　上下文不够，先删什么？**
+
+先删重复日志、失败尝试的细节和能按需取回的大段原文。保留边界、异常样本和定位原文的指针。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q119) · PDF 第 86 页 · [学习计划](STUDY.md) · [上下文工程](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) · [Hello Agents](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
+
+### Q120　一个客服 Agent 该有多少自主权？
+
+**看哪一步有反馈，哪一步做错了难挽回。**
+
+我会让它在只读范围内决定查物流、查政策还是补问。身份校验和资格规则交给程序，超预算或证据冲突就停止。本次试点只出草稿，发送与建单留给人工。每扩大一次能力都要先证明收益。
+
+> 例子　订单未发货就查仓库，显示签收就追问签收情况。两条路径都不能跳过身份核验。
+
+**追问　只允许固定顺序会怎样？**
+
+好处是容易测试和估时。代价是遇到缺信息时可能多查无用接口。比较固定路径与可选路径的成功率、调用次数和风险。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q120) · PDF 第 87 页 · [学习计划](STUDY.md) · [B 站 P6 · 任务分解](https://www.bilibili.com/video/BV1LK47z4EHU/?p=6) · [经典范式](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md) · [原课](https://www.deeplearning.ai/courses/agentic-ai)
+
+### Q121　让模型自己反思一遍，就能减少幻觉吗？
+
+**能发现一些矛盾，但还缺一把外部尺子。**
+
+同一模型可能重复自己的误解。我给审查步骤一条可独立核对的信号，比如订单回执或程序断言。要求它只改有问题的句子，再看纠正了几处、误改了几处，并计算多花的时间。
+
+> 例子　初稿说“已发货”，工具状态仍是待出库。让检查器把这句话标出来，而不是只把语气写得更礼貌。
+
+**追问　什么时候不值得加自检？**
+
+若任务可以直接用代码判定，先跑代码。如果额外一轮没有降低高损失错误，或造成明显延迟，就减少自检范围。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q121) · PDF 第 88 页 · [学习计划](STUDY.md) · [B 站 P13 · 外部反馈](https://www.bilibili.com/video/BV1LK47z4EHU/?p=13) · [反思模式](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md) · [原课](https://www.deeplearning.ai/courses/agentic-ai)
+
+### Q122　Agent 选对工具、传对参数，为什么任务还是失败？
+
+**工具调用正确只是中间结果。**
+
+先看服务是否按当前身份成功执行，再看模型是否解释对返回值。最后核验业务状态是否改变，以及有没有多做事。工具层、执行层和任务层分开计分，才能知道该改描述、接口还是结果处理。
+
+> 例子　查单参数完全正确，但接口超时被包装成空对象，模型据此回复“查无此单”。这里应先修错误映射。
+
+**追问　如何测试不应该调用工具的场景？**
+
+给它一句单纯咨询制度的话，断言不调用写入工具。再给缺少必要参数的请求，验证先补问、没有猜订单号。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q122) · PDF 第 89 页 · [学习计划](STUDY.md) · [B 站 P15 · 创建工具](https://www.bilibili.com/video/BV1LK47z4EHU/?p=15) · [工具评测](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [原课](https://www.deeplearning.ai/courses/agentic-ai)
+
+### Q123　一段资料明明说可以申请，为什么还要继续查？
+
+**主条款成立，不代表例外不适用。**
+
+检索前先确定订单属性、适用地区和政策时间。首轮找到主条款后，检查是否还缺限定条件。缺什么就补查什么。给生成器的证据要能同时支撑主规则和例外。证据冲突时不做自动决定。
+
+> 例子　普通品和定制品都超时 25 小时。前者能进入申请核查，后者按模拟制度必须交人工。相似问题应得到不同动作。
+
+**追问　多拿十段材料总能解决吗？**
+
+可能带入旧版本或重复条款。先按版本和范围过滤，再看覆盖必要条件的比例和每单耗时。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q123) · PDF 第 90 页 · [学习计划](STUDY.md) · [记忆与检索](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md) · [教程目录](https://github.com/datawhalechina/hello-agents/blob/main/README.md)
+
+### Q124　检索和生成都可能有错，怎么判断先修谁？
+
+**把其中一段临时换成已知正确的输入。**
+
+固定模型版本和工单，先让它读人工确认的正确证据。若答案恢复，说明上游值得查。若仍答错，就核对字段、生成指令和判分标准。最后在一批题上重复，避免凭单个例子下结论。
+
+> 例子　十个失败样本换入正确证据后，六个变对。说明这批样本中有六个能从更好的输入获益，不代表线上准确率会涨六成。
+
+**追问　为什么不能只按错误数量排序？**
+
+一次越权可能比几十次表达不顺更严重。先处理不可接受的后果，再比较发生频次、可修复比例和投入。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q124) · PDF 第 91 页 · [学习计划](STUDY.md) · [B 站 P20 · 错误分析](https://www.bilibili.com/video/BV1LK47z4EHU/?p=20) · [B 站 P22 · 组件评估](https://www.bilibili.com/video/BV1LK47z4EHU/?p=22) · [回归练习](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [原课](https://www.deeplearning.ai/courses/agentic-ai)
+
+### Q125　新版本多做对两题，能直接上线吗？
+
+**先看新增正确掩盖了哪些退步。**
+
+我会对齐样本、权限、版本和成本口径，再看旧错新对、旧对新错两类变化。单列越权、误承诺等风险项。样本少就说明不确定性，先让新版本只读旁观，再决定是否小范围开放。
+
+> 例子　十题里四题修好、两题改坏，净增两题。如果改坏的是把未批准说成已发货，就先阻止发布。
+
+**追问　如果每次回答都不完全一样呢？**
+
+固定评价标准，多次运行，保留每轮结果。关心一次可用就报首轮通过率，关心稳定性就另报重复全部通过的比例。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q125) · PDF 第 92 页 · [学习计划](STUDY.md) · [难例与回归](https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md) · [评估基础](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) · [LLM Cookbook](https://github.com/datawhalechina/llm-cookbook/blob/main/README.md)
+
+### Q126　你只有一个练习项目，如何证明自己能做 AI 交付？
+
+**把做过的实验和还没有验证的假设分开。**
+
+我会先说明这是模拟售后流程，展示错误草稿、修改前后的任务指令、权限边界和逐题结果。解释为什么先做只读建议，以及真上线还缺什么。最后给出下一步找一线人员验证的指标和停止条件。
+
+> 例子　假设 100 单里 60 单采用，每单含复核净省 2 分钟，总计释放 120 分钟。它是待验证的工时估计，不能直接当工资节省。
+
+**追问　客户只愿给你一周怎么办？**
+
+先争取脱敏样本、真实流程观察和一名验收人。做一条可演示的只读路径并对照测试。没有真实接口，就明确演示覆盖范围。
+
+[在线练习](https://jasperguwp.github.io/ai-interview-guide/#q126) · PDF 第 93 页 · [学习计划](STUDY.md) · [B 站 P24 · 成本与延迟](https://www.bilibili.com/video/BV1LK47z4EHU/?p=24) · [课程导读](https://www.deeplearning.ai/the-batch/check-out-our-course-on-how-to-build-ai-agents) · [原课](https://www.deeplearning.ai/courses/agentic-ai)
+
 
 ## GitHub 开源实战
 

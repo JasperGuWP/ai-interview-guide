@@ -159,7 +159,8 @@ function scores(x, turns) {
       x.example,
       x.follow,
       x.reply,
-      ...DATA.groups[Math.floor((x.id - 1) / 2)].flow,
+      ...(DATA.plan.find((d) => d.id === x.id)?.steps ||
+        DATA.groups[Math.floor((x.id - 1) / 2)].flow),
     ].join(" "),
   );
   const text = turns

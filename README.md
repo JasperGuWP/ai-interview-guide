@@ -1,12 +1,22 @@
 # AI 面试宝典
 
-**[在线刷题](https://jasperguwp.github.io/ai-interview-guide/)　·　[78 页图解 PDF](https://jasperguwp.github.io/ai-interview-guide/AI-interview.pdf)　·　[逐题阅读](QUESTIONS.md)　·　[下载离线版](https://github.com/JasperGuWP/ai-interview-guide/releases/latest)**
+**[在线刷题](https://jasperguwp.github.io/ai-interview-guide/)　·　[93 页图解 PDF](https://jasperguwp.github.io/ai-interview-guide/AI-interview.pdf)　·　[逐题阅读](QUESTIONS.md)　·　[下载离线版](https://github.com/JasperGuWP/ai-interview-guide/releases/latest)**
 
 面试官让你用一门不熟悉的语言接手一个项目。AI 已经写出了第一版，你怎么知道它做对了？
 
-这套练习从这里开始。112 道主问题，每题配一句速记、一段口述答案、一个例子和一道追问。前 20 题附可复制的 AI 指令。另有 8 个开源实战练习和一位能接着你的回答追问的面试官。内容按工程实践设计，案例为模拟练习，不代表公司真题。
+这套练习从这里开始。126 道主问题，每题配一句速记、一段口述答案、一个例子和一道追问。前 20 题附可复制的 AI 指令。另有 8 个开源实战练习和一位能接着你的回答追问的面试官。内容按工程实践设计，案例为模拟练习，不代表公司真题。
 
 [![网页答题预览，包含可复制的指令、流程提示与面试追问](assets/preview.png)](https://jasperguwp.github.io/ai-interview-guide/#q1)
+
+## 14 天，做一套售后工单助手
+
+**[在线学习计划](https://jasperguwp.github.io/ai-interview-guide/#plan) · [吴恩达 B 站双语选集](https://jasperguwp.github.io/ai-interview-guide/#bili) · [每日任务和原课链接](STUDY.md)**
+
+先拿两笔同样超时的订单做实验。普通商品可以申请核查，定制商品必须转人工。AI 写出了“已经补发”，怎么让它找出哪句话缺证据？
+
+- 第一周用吴恩达和 Isa Fulford 的提示词课写任务书，读 Karpathy 的分词器和模型代码，跟李沐看 Transformer 和泛化。最后把工作交给一个新会话，看它能否复现。
+- 第二周结合吴恩达的 Agentic AI 和 Datawhale 的 Hello Agents、LLM Cookbook，设计只读工具，查出第一个错误，做一轮对照评测，最后用 90 秒讲清试点方案。
+- 每天选读 10 分钟、动手 20 分钟、口述 10 分钟。点「标记完成」保存当天进度，换设备前从「学习进度」导出。自测、轻量面试和计划可离线使用，课程、代码和视频链接需联网。
 
 ## 先练哪几题
 
@@ -18,6 +28,7 @@
 | Agent 决策、MCP、审批与恢复 | 53–72 | [工具调用背后发生了什么](https://jasperguwp.github.io/ai-interview-guide/#q55) |
 | 企业落地、RAG、评测和成本 | 73–92 | [RAG 错题怎么排查](https://jasperguwp.github.io/ai-interview-guide/#q78) |
 | FDE 需求发现、客户试点与交接 | 93–112 | [两周怎么做试点](https://jasperguwp.github.io/ai-interview-guide/#q97) |
+| 两周特训 · 从指挥 AI 到项目答辩 | 113–126 | [给 Agent 划自主范围](https://jasperguwp.github.io/ai-interview-guide/#day8) |
 
 **只有 15 分钟**　读 PDF 第 3 页，拿一个自己的项目回答第 68 页的五个追问。最后打开网页做一轮五题自测。
 
@@ -67,7 +78,7 @@
 
 ## 维护和验证
 
-题库维护在 [data](data) 中。每组含两道题、四步提示和资料索引。网页、Markdown 和 PDF 共用一份题库。资料整理日期为 2026-12-23，版本相关内容请核对每题附带的官方文档。
+题库维护在 [data](data) 中。前 112 题每组含两道题、四步提示和资料索引。[学习计划](data/plan.json) 每天单独维护一道题、四步提示、资料和验收标准。网页、Markdown 和 PDF 共用一份题库。资料整理日期为 2026-12-23，版本相关内容请核对每题附带的官方文档。
 
 ```sh
 npm ci

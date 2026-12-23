@@ -2,6 +2,8 @@ const $ = (id) => document.getElementById(id),
   key = "ai-interview-v1",
   pad = (i) => String(i).padStart(2, "0");
 const { qs, topics, refs, groups } = DATA;
+const initialHash = location.hash;
+let completedDays = new Set();
 let pool = [],
   q,
   topic = -1,
@@ -15,6 +17,11 @@ function restore(d) {
   if (
     ![1, 2].includes(d.version) ||
     !valid(d.last) ||
+    (d.days !== undefined &&
+      (!Array.isArray(d.days) ||
+        !d.days.every(
+          (n) => Number.isInteger(n) && n >= 1 && n <= DATA.plan.length,
+        ))) ||
     !Array.isArray(d.stars) ||
     !d.stars.every(valid) ||
     !d.marks ||
@@ -31,12 +38,19 @@ function restore(d) {
     );
     if (!same(d.last)) d.last = 21;
   }
+  completedDays = new Set(d.days || []);
   last = d.last;
   marks = d.marks;
   stars = new Set(d.stars);
 }
 function dump() {
-  return JSON.stringify({ version: 2, last, marks, stars: [...stars] });
+  return JSON.stringify({
+    version: 2,
+    days: [...completedDays],
+    last,
+    marks,
+    stars: [...stars],
+  });
 }
 const warn = () =>
   ($("warn").textContent =
@@ -60,6 +74,7 @@ const pdf = fileMode
   : "AI-interview.pdf";
 $("pdf").href = pdf;
 function summary() {
+  updatePlanButton();
   let count = (v) => qs.filter((x) => marks[x.id] === v).length;
   $("stats").textContent =
     "掌握 " +
@@ -137,6 +152,14 @@ function openQuestion(x, scroll = true) {
   $("interview").disabled = !q;
   $("card").hidden = !q;
   $("related").replaceChildren();
+  for (const d of DATA.plan.filter(
+    (day) => day.id === x?.id || day.review.includes(x?.id),
+  )) {
+    const b = document.createElement("button");
+    b.textContent = "第 " + d.day + " 天 · " + d.name + " ↗";
+    b.onclick = () => showPlan(d.day);
+    $("related").append(b);
+  }
   for (const lab of DATA.labs.filter((l) => l.ids.includes(q?.id))) {
     const b = document.createElement("button");
     b.textContent = "开源实战 · " + lab.name + " ↗";
@@ -177,24 +200,28 @@ function openQuestion(x, scroll = true) {
   $("reply").textContent = x.reply;
   $("page").href = pdf + "#page=" + x.page;
   $("page").textContent = "图解 PDF · 第 " + x.page + " 页 ↗";
-  const group = groups[Math.floor((last - 1) / 2)];
+  const daily = DATA.plan.find((d) => d.id === last);
+  const group = daily
+    ? { flow: daily.steps }
+    : groups[Math.floor((last - 1) / 2)];
   $("steps").innerHTML = group.flow
     .map((t, i) => "<span>" + (i + 1) + " · " + t + "</span>")
     .join("");
-  $("refs").innerHTML =
-    "资料 " +
-    group.refs
-      .map(
-        (id) =>
-          '<a target="_blank" rel="noopener" title="' +
-          refs[id - 1][0] +
-          '" href="' +
-          refs[id - 1][2] +
-          '">[' +
-          pad(id) +
-          "]</a>",
-      )
-      .join("");
+  $("refs").innerHTML = daily
+    ? resourceLinks(daily)
+    : "资料 " +
+      group.refs
+        .map(
+          (id) =>
+            '<a target="_blank" rel="noopener" title="' +
+            refs[id - 1][0] +
+            '" href="' +
+            refs[id - 1][2] +
+            '">[' +
+            pad(id) +
+            "]</a>",
+        )
+        .join("");
 }
 function filter(id = last, scroll = false) {
   let s = $("search").value.trim().toLowerCase(),
@@ -433,6 +460,10 @@ document.onkeydown = (e) => {
 };
 const fromHash = () => Number(location.hash.slice(2));
 window.onhashchange = () => {
-  if (valid(fromHash())) reset(fromHash());
+  if (routePlan(location.hash)) return;
+  if (valid(fromHash())) {
+    $("studyPlan").close();
+    reset(fromHash());
+  }
 };
 reset(valid(fromHash()) ? fromHash() : last);

@@ -1,0 +1,202 @@
+#openPlan {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  padding: 10px 18px;
+  margin-top: 18px;
+  background: #e9eeff;
+  border: 1px solid #d5defd;
+  color: #223a9d;
+  text-align: left;
+}
+#openPlan:hover {
+  background: #dfe7ff;
+}
+#openPlan strong {
+  font-size: 16px;
+}
+#openPlan strong:before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  background: #3456ce;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: 2px;
+}
+#studyCount {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: bold;
+}
+#nextStudy {
+  color: #32405e;
+}
+#studyPlan {
+  width: min(790px, 94vw);
+}
+#days {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 5px;
+}
+#days button {
+  padding: 3px 0;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+#days [aria-current="step"],
+#doneDay[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+.dayMeta,
+#lesson small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.dayMeta {
+  margin-top: 20px;
+}
+#lesson h2 {
+  font-size: 24px;
+  margin: 4px 0 14px;
+}
+#lesson h3 {
+  font-size: 17px;
+  color: var(--blue);
+  margin: 22px 0 4px;
+}
+#lesson h3 small {
+  margin-left: 6px;
+}
+#lesson p {
+  margin: 6px 0;
+}
+#materials,
+.pass {
+  font-size: 15px;
+  padding: 10px 15px;
+  background: #f2f5fc;
+  border-radius: 9px;
+}
+#materials summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pass {
+  background: #fff4e8;
+  margin-top: 12px;
+}
+.pass strong {
+  color: #904409;
+}
+.studyActions,
+.readLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.readLinks {
+  margin-top: 2px;
+}
+.readLinks a {
+  min-height: 32px;
+}
+#practiceInterview {
+  color: #291707;
+  background: #ffad60;
+  border-color: #e89b50;
+  font-weight: bold;
+}
+.dayFoot {
+  border-top: 1px solid var(--edge);
+  padding-top: 18px;
+  margin: 22px 0 12px;
+}
+#doneDay {
+  margin-right: auto;
+  color: var(--blue);
+  font-weight: bold;
+  border-color: var(--blue);
+}
+@media (max-width: 760px) {
+  #days {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  #lesson h2 {
+    font-size: 21px;
+  }
+  #openPlan {
+    gap: 8px;
+    margin-top: 10px;
+    padding: 7px 10px;
+  }
+  #openPlan strong {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #nextStudy {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .dayFoot button {
+    padding: 5px 9px;
+  }
+  #lesson {
+    font-size: 15px;
+  }
+}
+@media (max-width: 355px) {
+  #nextStudy {
+    display: none;
+  }
+}
+#bili {
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: 14px;
+}
+#bili summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: bold;
+}
+#clips section {
+  padding: 7px 0 10px;
+  border-bottom: 1px solid var(--edge);
+}
+#clips small {
+  color: var(--muted);
+  font-size: 13px;
+}
+#clips section div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  margin: 5px 0;
+}
+#clips a {
+  min-height: 30px;
+}
+#clips button {
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+#clips span {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}

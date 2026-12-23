@@ -1,0 +1,591 @@
+[
+  {
+    "day": 1,
+    "name": "把一句要求写成验收单",
+    "author": "吴恩达与 Isa Fulford",
+    "steps": [
+      "目标",
+      "输入",
+      "边界",
+      "验收"
+    ],
+    "review": [
+      1,
+      2,
+      34
+    ],
+    "links": [
+      {
+        "label": "提示词工程原课",
+        "url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng"
+      },
+      {
+        "label": "B 站 P2 · 提示指引",
+        "url": "https://www.bilibili.com/video/BV1Hu4y1Q7B4/",
+        "up": "AI脉动"
+      },
+      {
+        "label": "B 站 P3 · 迭代",
+        "url": "https://www.bilibili.com/video/BV1i14y1k7jr/",
+        "up": "AI脉动"
+      },
+      {
+        "label": "中文实操",
+        "url": "https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C1/3.%20%E8%BF%AD%E4%BB%A3%E4%BC%98%E5%8C%96%20Iterative.md"
+      }
+    ],
+    "read": "看提示词指引与迭代两节。留意讲师如何通过观察输出再补约束，别照搬示例里的产品文案。",
+    "task": "写 A 版“帮我回复客户”，再写 B 版，给出订单状态、回复格式和禁止承诺的事项。拿 A17、B09 各试一次，只改一处约束并记录差异。",
+    "check": "一张前后对照表。A17 允许核查，B09 不能承诺补发。没有调用模型时把预测和实测分栏。",
+    "question": {
+      "id": 113,
+      "title": "第一次让 AI 写售后助手，你会怎样拆提示词？",
+      "cue": "先说什么算答错，再让它写。",
+      "answer": "我先列出用户想知道的事实、程序已经确认的证据和绝不能做的动作。模型只根据资料写草稿，拿不到依据就说明缺什么。先跑两条相反的样本，看它在哪一步把“可以申请”误说成“已办好”，再针对这处改。",
+      "example": "给定物流超时 25 小时，要求输出状态、证据、下一步。没有申请回执时，草稿不得出现“已补发”。",
+      "follow": "为什么不直接塞十个例子？",
+      "reply": "相近例子可能掩盖边界。先用一正一反区分规则，再用没出现在提示里的第三单检验。"
+    }
+  },
+  {
+    "day": 2,
+    "name": "算清模型到底读了多少",
+    "author": "Karpathy",
+    "steps": [
+      "转成字节",
+      "找频繁对",
+      "合并",
+      "反向解码"
+    ],
+    "review": [
+      37,
+      38,
+      86
+    ],
+    "links": [
+      {
+        "label": "minbpe 源码",
+        "url": "https://github.com/karpathy/minbpe/blob/master/minbpe/basic.py"
+      },
+      {
+        "label": "第 8 讲入口",
+        "url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md"
+      }
+    ],
+    "read": "读 BasicTokenizer 的 train、encode 和 decode。找出训练时怎么选合并对，以及编码时怎么复用已学到的规则。",
+    "task": "手算 abab 在只允许一次合并时会怎样。再让 AI 把一张工单分别写成短字段和冗长 JSON，标出哪些字段能删，哪些必须保留。",
+    "check": "写出 4 个初始字节如何变成 2 个 token。把真实模型的用量标为待测，保留订单号、状态与证据来源。",
+    "question": {
+      "id": 114,
+      "title": "BPE 为什么能把同样长的两段话切成不同数量的 token？",
+      "cue": "常一起出现的片段可以用一个编号表示。",
+      "answer": "以字节级 BPE 为例，先把文本转成字节，再根据训练时形成的合并规则把相邻片段组合。词表、合并顺序和预切分都会影响结果。估算成本时，我用目标模型对应的分词器或接口用量，不按字符数直接换算。",
+      "example": "玩具词表只学到了 ab。字符串 abab 能合成两个 ab，而 acac 仍需四个基础符号。",
+      "follow": "合并次数越多，系统就越好吗？",
+      "reply": "词表会变大，常见文本和新领域文本的收益也不同。用实际工单比较编码长度、速度和任务质量。"
+    }
+  },
+  {
+    "day": 3,
+    "name": "读懂训练和推理的区别",
+    "author": "Karpathy",
+    "steps": [
+      "算输出",
+      "算误差",
+      "反向传播",
+      "更新参数"
+    ],
+    "review": [
+      39,
+      41,
+      73
+    ],
+    "links": [
+      {
+        "label": "micrograd 源码",
+        "url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py"
+      },
+      {
+        "label": "第 1 讲入口",
+        "url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md"
+      }
+    ],
+    "read": "读 micrograd 的乘法和 backward。重点看局部梯度怎样累加，以及谁负责真正修改参数。",
+    "task": "设预测等待时间为 2w，目标为 6，初始 w＝2，损失为 (2w−6)²。手算损失和梯度，用学习率 0.1 更新一次，再检查损失。",
+    "check": "一行计算和一句解释。损失 4，梯度 −8，新 w 为 2.8，新损失约 0.16。解释为什么客服点一次差评不等于模型已经更新。",
+    "question": {
+      "id": 115,
+      "title": "模型回答错了，我纠正它一次，它真的学会了吗？",
+      "cue": "当前对话能改口，权重有没有变要另查。",
+      "answer": "一般推理时，纠正内容会进入上下文，下一轮可以据此回答。系统也可能把反馈写入记录或知识库。训练则需要定义目标、计算梯度，再由优化器更新参数。仅从一次改口，无法判断发生了哪一种。",
+      "example": "把“补发需审批”写进本次对话，模型能立即改写草稿。新会话是否知道这条规则要检查持久化来源。",
+      "follow": "反向传播本身会更新参数吗？",
+      "reply": "它计算梯度。优化器根据梯度、学习率和其他状态决定怎么改参数。两步可以分开检查。"
+    }
+  },
+  {
+    "day": 4,
+    "name": "看懂注意力在查什么",
+    "author": "李沐与《动手学深度学习》作者团队",
+    "steps": [
+      "提出查询",
+      "计算匹配",
+      "归一化",
+      "加权汇总"
+    ],
+    "review": [
+      37,
+      38,
+      74
+    ],
+    "links": [
+      {
+        "label": "B 站 · 论文精读",
+        "url": "https://www.bilibili.com/video/BV1pu411o7BE/"
+      },
+      {
+        "label": "Transformer 块",
+        "url": "https://zh.d2l.ai/chapter_transformers/transformer-block.html"
+      },
+      {
+        "label": "论文目录",
+        "url": "https://github.com/mli/paper-reading/blob/main/README.md"
+      }
+    ],
+    "read": "看李沐的 Transformer 精读，定位注意力公式和架构图。教材只读注意力子层和残差连接部分。",
+    "task": "画三列，左边写“这笔订单能补发吗”，中间放订单、政策和无关广告，右边写每份资料提供的信息。再用两项分数 0 与 ln 3 算权重。",
+    "check": "一张 Q、K、V 图。算出 25% 和 75%，并说明这个检索类比无法代替权限校验。",
+    "question": {
+      "id": 116,
+      "title": "用大白话解释 Query、Key、Value 各干什么？",
+      "cue": "拿什么去找、凭什么匹配、找到了取什么。",
+      "answer": "每个位置经过映射得到查询、键和值。查询和各个键算匹配分，缩放并按规则遮住不可见位置，再用 softmax 得到权重。输出是各个值向量的加权和。多头可以在不同表示空间里同时做这种计算。",
+      "example": "简化到两个标量值 8 和 20，权重分别是 0.25 和 0.75，汇总结果为 17。真实模型处理向量。",
+      "follow": "权重最高的片段一定是真的吗？",
+      "reply": "权重描述模型怎样混合信息，不能证明来源可靠。判断补发资格还要核对有效政策和真实订单。"
+    }
+  },
+  {
+    "day": 5,
+    "name": "追踪 GPT 的下一步",
+    "author": "Karpathy",
+    "steps": [
+      "读上下文",
+      "取末位分数",
+      "筛选候选",
+      "采样追加"
+    ],
+    "review": [
+      56,
+      74,
+      85
+    ],
+    "links": [
+      {
+        "label": "nanoGPT 源码",
+        "url": "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+      },
+      {
+        "label": "第 7 讲入口",
+        "url": "https://github.com/karpathy/nn-zero-to-hero/blob/master/README.md"
+      }
+    ],
+    "read": "在 Zero to Hero 找第 7 讲，再读 nanoGPT 的 generate。标出 logits 取最后位置、温度缩放、top-k 和追加 token 四行。",
+    "task": "用三个候选词做一次纸上实验。令未归一化分数为 3、2、1，设 top-k 为 2。将温度从 1 调到 0.5，比较首位和次位的概率比。",
+    "check": "首位对次位的概率比从 e 变成 e²。最后写一句“即使两个候选都错，采样仍会选一个”。",
+    "question": {
+      "id": 117,
+      "title": "模型为什么逐字显示？调低温度就更真实吗？",
+      "cue": "它逐步生成 token，温度影响选择。",
+      "answer": "自回归模型根据已有内容预测下一个 token，选中后追加，再继续。界面可以把片段逐步显示，也可以等生成结束才显示。温度降低时，分数高的候选更占优势，但并没有增加新的证据。",
+      "example": "如果“已补发”本来就被打了高分，降低温度可能让模型更稳定地说错。必须从工具回执确认是否办成。",
+      "follow": "前端收到的一段就是一个 token 吗？",
+      "reply": "未必。服务端或网络可能合并、拆分片段。统计用量要看模型侧数据，不能直接数推送次数。"
+    }
+  },
+  {
+    "day": 6,
+    "name": "让测试集经得起追问",
+    "author": "李沐等、吴恩达",
+    "steps": [
+      "划分数据",
+      "开发调试",
+      "锁定版本",
+      "盲测"
+    ],
+    "review": [
+      39,
+      49,
+      79
+    ],
+    "links": [
+      {
+        "label": "泛化",
+        "url": "https://zh.d2l.ai/chapter_linear-regression/generalization.html"
+      },
+      {
+        "label": "B 站 P37 · 过拟合",
+        "url": "https://www.bilibili.com/video/BV19B4y1W76i/?p=37",
+        "up": "Ch0s1nz"
+      },
+      {
+        "label": "教材仓库",
+        "url": "https://github.com/d2l-ai/d2l-zh/blob/master/README.md"
+      },
+      {
+        "label": "机器学习原课",
+        "url": "https://www.deeplearning.ai/specializations/machine-learning"
+      }
+    ],
+    "read": "读《动手学深度学习》的泛化部分，对照吴恩达的过拟合讲解。把训练、验证、测试的分工迁移到提示词开发。",
+    "task": "构造 12 张模拟工单。按原始订单分为 6 张开发、3 张选版、3 张保留题。若同一订单有改写，把它们放在同一组。",
+    "check": "交一张分组表。保留组在定版前不看答案。12 张只能演示流程，不能用来保证真实正确率。",
+    "question": {
+      "id": 118,
+      "title": "没训练模型，只改提示词，也会过拟合吗？",
+      "cue": "会。人反复改提示，也会把测试答案带进去。",
+      "answer": "我会把写提示用的样本、挑方案用的验证样本和最后才看的保留样本分开。相似工单和同一订单的多轮记录放一起。若政策经常变化，还要按时间切分，看看新版规则能否处理。",
+      "example": "把同一笔投诉复制成五种说法，一部分写进提示，另外几条拿来考试，分数可能好看但缺少新信息。",
+      "follow": "看过保留组后又改了提示呢？",
+      "reply": "那批题转入回归集。再找一批没参与选择的样本做下一轮盲测，并记录版本。"
+    }
+  },
+  {
+    "day": 7,
+    "name": "第一周验收：压缩交接材料",
+    "author": "Datawhale",
+    "steps": [
+      "保留约束",
+      "收集证据",
+      "压缩历史",
+      "回放任务"
+    ],
+    "review": [
+      5,
+      6,
+      36
+    ],
+    "links": [
+      {
+        "label": "上下文工程",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md"
+      },
+      {
+        "label": "Hello Agents",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/README.md"
+      }
+    ],
+    "read": "读 Hello Agents 第九章 ContextBuilder 和结构化笔记。标注哪些信息每次都要带，哪些能等用到时再查。",
+    "task": "把前六天的产物压成一张交接卡。只留目标、禁止动作、证据位置、未决问题和复现步骤。开一个新会话，或请同伴只读卡片处理 B09。",
+    "check": "保留一张交接卡与一次独立回放。接手者能说清为什么不能承诺补发，并知道下一步查哪里。",
+    "question": {
+      "id": 119,
+      "title": "长任务换了一个 Agent，交接摘要最容易漏什么？",
+      "cue": "最危险的是把未确认的猜测写成事实。",
+      "answer": "我把已验证事实、用户授权、待查事项和下一步分开记录。关键字段附来源及时间。新执行者恢复时重读会变化的状态，先确认上次操作是否已发生，再决定要不要继续。",
+      "example": "摘要写“已同意补发”太含糊。应写“客户提出申请，客服尚未审批，业务系统未见回执”。",
+      "follow": "上下文不够，先删什么？",
+      "reply": "先删重复日志、失败尝试的细节和能按需取回的大段原文。保留边界、异常样本和定位原文的指针。"
+    }
+  },
+  {
+    "day": 8,
+    "name": "给 Agent 划自主范围",
+    "author": "吴恩达、Datawhale",
+    "steps": [
+      "拆任务",
+      "定读写",
+      "分配决策",
+      "设置出口"
+    ],
+    "review": [
+      53,
+      54,
+      59
+    ],
+    "links": [
+      {
+        "label": "B 站 P6 · 任务分解",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=6",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "经典范式",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md"
+      },
+      {
+        "label": "原课",
+        "url": "https://www.deeplearning.ai/courses/agentic-ai"
+      }
+    ],
+    "read": "看 Agentic AI 第 1.6 节任务分解，对照 Hello Agents 第四章的 ReAct 和先规划再执行。",
+    "task": "把工单流程画成六步。标出哪些由代码固定，哪些能由模型选择，哪些要交人处理。让“订单号缺失”的请求走一遍。",
+    "check": "交一张有分支的流程图。缺编号时先追问，证据冲突时交人工，没有一条分支能直接创建补发单。",
+    "question": {
+      "id": 120,
+      "title": "一个客服 Agent 该有多少自主权？",
+      "cue": "看哪一步有反馈，哪一步做错了难挽回。",
+      "answer": "我会让它在只读范围内决定查物流、查政策还是补问。身份校验和资格规则交给程序，超预算或证据冲突就停止。本次试点只出草稿，发送与建单留给人工。每扩大一次能力都要先证明收益。",
+      "example": "订单未发货就查仓库，显示签收就追问签收情况。两条路径都不能跳过身份核验。",
+      "follow": "只允许固定顺序会怎样？",
+      "reply": "好处是容易测试和估时。代价是遇到缺信息时可能多查无用接口。比较固定路径与可选路径的成功率、调用次数和风险。"
+    }
+  },
+  {
+    "day": 9,
+    "name": "设计一次有用的自检",
+    "author": "吴恩达、Datawhale",
+    "steps": [
+      "生成初稿",
+      "找外部证据",
+      "定点修改",
+      "比较差异"
+    ],
+    "review": [
+      14,
+      39,
+      81
+    ],
+    "links": [
+      {
+        "label": "B 站 P13 · 外部反馈",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=13",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "反思模式",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md"
+      },
+      {
+        "label": "原课",
+        "url": "https://www.deeplearning.ai/courses/agentic-ai"
+      }
+    ],
+    "read": "看 Agentic AI 第 2.5 节外部反馈，再对照 Hello Agents 第 4.4 节 Reflection。",
+    "task": "准备一份故意写错的草稿“您已获得补发”。先让 AI 只检查文风，再给它业务回执和政策逐句核对。把两轮改动分成措辞变化与事实修正。",
+    "check": "指出哪句话缺证据，给出修正后的草稿和来源。若没有模型，可手写两种审查结果并标记为推演。",
+    "question": {
+      "id": 121,
+      "title": "让模型自己反思一遍，就能减少幻觉吗？",
+      "cue": "能发现一些矛盾，但还缺一把外部尺子。",
+      "answer": "同一模型可能重复自己的误解。我给审查步骤一条可独立核对的信号，比如订单回执或程序断言。要求它只改有问题的句子，再看纠正了几处、误改了几处，并计算多花的时间。",
+      "example": "初稿说“已发货”，工具状态仍是待出库。让检查器把这句话标出来，而不是只把语气写得更礼貌。",
+      "follow": "什么时候不值得加自检？",
+      "reply": "若任务可以直接用代码判定，先跑代码。如果额外一轮没有降低高损失错误，或造成明显延迟，就减少自检范围。"
+    }
+  },
+  {
+    "day": 10,
+    "name": "给工具设计错误语义",
+    "author": "吴恩达、Datawhale",
+    "steps": [
+      "校验参数",
+      "检查身份",
+      "调用服务",
+      "解释回执"
+    ],
+    "review": [
+      21,
+      55,
+      64
+    ],
+    "links": [
+      {
+        "label": "B 站 P15 · 创建工具",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=15",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "工具评测",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md"
+      },
+      {
+        "label": "原课",
+        "url": "https://www.deeplearning.ai/courses/agentic-ai"
+      }
+    ],
+    "read": "看 Agentic AI 第 3.2 节创建工具，再读 Hello Agents 第 12.2 节中工具调用评估的思路。",
+    "task": "为查询订单写四个返回样本。分别表示成功、无权、没有此单和超时。为每个结果写允许的下一个动作，额外加一条跨租户请求。",
+    "check": "一张五行契约表。越权没有返回订单内容，超时不能被解释成订单不存在，模型也不能自选租户。",
+    "question": {
+      "id": 122,
+      "title": "Agent 选对工具、传对参数，为什么任务还是失败？",
+      "cue": "工具调用正确只是中间结果。",
+      "answer": "先看服务是否按当前身份成功执行，再看模型是否解释对返回值。最后核验业务状态是否改变，以及有没有多做事。工具层、执行层和任务层分开计分，才能知道该改描述、接口还是结果处理。",
+      "example": "查单参数完全正确，但接口超时被包装成空对象，模型据此回复“查无此单”。这里应先修错误映射。",
+      "follow": "如何测试不应该调用工具的场景？",
+      "reply": "给它一句单纯咨询制度的话，断言不调用写入工具。再给缺少必要参数的请求，验证先补问、没有猜订单号。"
+    }
+  },
+  {
+    "day": 11,
+    "name": "检索时保住例外条款",
+    "author": "Datawhale",
+    "steps": [
+      "确定版本",
+      "找主条款",
+      "补齐例外",
+      "核对引用"
+    ],
+    "review": [
+      75,
+      76,
+      78
+    ],
+    "links": [
+      {
+        "label": "记忆与检索",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md"
+      },
+      {
+        "label": "教程目录",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/README.md"
+      }
+    ],
+    "read": "读 Hello Agents 第 8.3 和 8.4 节。重点看从材料入库到检索再到回答的路径。",
+    "task": "将“超时满 24 小时可申请”和“定制品需人工核验”拆成两段。只给主条款跑一遍 B09，再补入例外。比较两次决定及引用。",
+    "check": "留下两份输出。必须能解释漏掉例外发生在入库、检索、重排还是生成。保留订单类型作为适用条件。",
+    "question": {
+      "id": 123,
+      "title": "一段资料明明说可以申请，为什么还要继续查？",
+      "cue": "主条款成立，不代表例外不适用。",
+      "answer": "检索前先确定订单属性、适用地区和政策时间。首轮找到主条款后，检查是否还缺限定条件。缺什么就补查什么。给生成器的证据要能同时支撑主规则和例外。证据冲突时不做自动决定。",
+      "example": "普通品和定制品都超时 25 小时。前者能进入申请核查，后者按模拟制度必须交人工。相似问题应得到不同动作。",
+      "follow": "多拿十段材料总能解决吗？",
+      "reply": "可能带入旧版本或重复条款。先按版本和范围过滤，再看覆盖必要条件的比例和每单耗时。"
+    }
+  },
+  {
+    "day": 12,
+    "name": "找到第一个出错的位置",
+    "author": "吴恩达、Datawhale",
+    "steps": [
+      "重放错题",
+      "替换一层",
+      "重新计分",
+      "排修复顺序"
+    ],
+    "review": [
+      69,
+      71,
+      82
+    ],
+    "links": [
+      {
+        "label": "B 站 P20 · 错误分析",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=20",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "B 站 P22 · 组件评估",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=22",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "回归练习",
+        "url": "https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md"
+      },
+      {
+        "label": "原课",
+        "url": "https://www.deeplearning.ai/courses/agentic-ai"
+      }
+    ],
+    "read": "看 Agentic AI 第 4.2 节错误分析及第 4.4 节组件评估。对照 Datawhale 的难例与回归测试。",
+    "task": "取三条错题。每次只替换一个环节，分别给正确工具结果、正确文档或正确字段。记录错误是否消失，按损失和修复成本排先后。",
+    "check": "交一张错误表，每行有输入、首个偏差、替换证据、修复建议。选出下周只做的一项改进并说理由。",
+    "question": {
+      "id": 124,
+      "title": "检索和生成都可能有错，怎么判断先修谁？",
+      "cue": "把其中一段临时换成已知正确的输入。",
+      "answer": "固定模型版本和工单，先让它读人工确认的正确证据。若答案恢复，说明上游值得查。若仍答错，就核对字段、生成指令和判分标准。最后在一批题上重复，避免凭单个例子下结论。",
+      "example": "十个失败样本换入正确证据后，六个变对。说明这批样本中有六个能从更好的输入获益，不代表线上准确率会涨六成。",
+      "follow": "为什么不能只按错误数量排序？",
+      "reply": "一次越权可能比几十次表达不顺更严重。先处理不可接受的后果，再比较发生频次、可修复比例和投入。"
+    }
+  },
+  {
+    "day": 13,
+    "name": "验证一个改动是否值得",
+    "author": "Datawhale",
+    "steps": [
+      "固定样本",
+      "成对回放",
+      "对比得失",
+      "保留回退"
+    ],
+    "review": [
+      79,
+      80,
+      83
+    ],
+    "links": [
+      {
+        "label": "难例与回归",
+        "url": "https://github.com/datawhalechina/llm-cookbook/blob/main/docs/C2/9.%20%E8%AF%84%E4%BC%B0%EF%BC%88%E4%B8%8A%EF%BC%89%20Evaluation-part1.md"
+      },
+      {
+        "label": "评估基础",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md"
+      },
+      {
+        "label": "LLM Cookbook",
+        "url": "https://github.com/datawhalechina/llm-cookbook/blob/main/README.md"
+      }
+    ],
+    "read": "读 LLM Cookbook 必修二第九章，关注修改指令后如何重新检查旧例。再看 Hello Agents 第 12.1 节评估基础。",
+    "task": "把第 6 天的验证集做成新旧版本对照。只应用昨天选定的一项修复。逐题填两版决定、依据和耗时。锁定版本后再打开保留集。",
+    "check": "一张逐题差异表。分别数修好的题、改坏的题和严重错误。保留组与开发结果分开报告，标明哪些只是模拟。",
+    "question": {
+      "id": 125,
+      "title": "新版本多做对两题，能直接上线吗？",
+      "cue": "先看新增正确掩盖了哪些退步。",
+      "answer": "我会对齐样本、权限、版本和成本口径，再看旧错新对、旧对新错两类变化。单列越权、误承诺等风险项。样本少就说明不确定性，先让新版本只读旁观，再决定是否小范围开放。",
+      "example": "十题里四题修好、两题改坏，净增两题。如果改坏的是把未批准说成已发货，就先阻止发布。",
+      "follow": "如果每次回答都不完全一样呢？",
+      "reply": "固定评价标准，多次运行，保留每轮结果。关心一次可用就报首轮通过率，关心稳定性就另报重复全部通过的比例。"
+    }
+  },
+  {
+    "day": 14,
+    "name": "把两周练习讲成项目",
+    "author": "吴恩达",
+    "steps": [
+      "还原现场",
+      "解释取舍",
+      "拿出证据",
+      "说明局限"
+    ],
+    "review": [
+      93,
+      99,
+      111
+    ],
+    "links": [
+      {
+        "label": "B 站 P24 · 成本与延迟",
+        "url": "https://www.bilibili.com/video/BV1LK47z4EHU/?p=24",
+        "up": "通用人工智障"
+      },
+      {
+        "label": "课程导读",
+        "url": "https://www.deeplearning.ai/the-batch/check-out-our-course-on-how-to-build-ai-agents"
+      },
+      {
+        "label": "原课",
+        "url": "https://www.deeplearning.ai/courses/agentic-ai"
+      }
+    ],
+    "read": "看 Agentic AI 第 4.6 节成本与延迟，并重读课程介绍中关于用评测决定下一步的段落。",
+    "task": "拿任务书、工具契约、错误表和新旧对照做一次 90 秒陈述。然后开启本题的 AI 面试官，连续回答两次追问。把最虚的一句替换为证据。",
+    "check": "交一页试点建议。写清能做什么、不能做什么、谁接手、扩大前还缺哪些验证。模拟数据不得写成真实客户业绩。",
+    "question": {
+      "id": 126,
+      "title": "你只有一个练习项目，如何证明自己能做 AI 交付？",
+      "cue": "把做过的实验和还没有验证的假设分开。",
+      "answer": "我会先说明这是模拟售后流程，展示错误草稿、修改前后的任务指令、权限边界和逐题结果。解释为什么先做只读建议，以及真上线还缺什么。最后给出下一步找一线人员验证的指标和停止条件。",
+      "example": "假设 100 单里 60 单采用，每单含复核净省 2 分钟，总计释放 120 分钟。它是待验证的工时估计，不能直接当工资节省。",
+      "follow": "客户只愿给你一周怎么办？",
+      "reply": "先争取脱敏样本、真实流程观察和一名验收人。做一条可演示的只读路径并对照测试。没有真实接口，就明确演示覆盖范围。"
+    }
+  }
+]

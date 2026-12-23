@@ -1,6 +1,7 @@
 const fs = require("node:fs"),
   launch = require("./browser.cjs");
 const {
+  plan,
   groups,
   refs,
   topics,
@@ -165,7 +166,7 @@ page(
         txt(345, 66, "从一个能复现的例子出发", "#e5e9ff", 17, 400) +
         txt(345, 318, "把用户的反馈带回下一轮改进", "#e5e9ff", 17, 400),
     ) +
-    '<div class="stats"><div>112<small>主问题</small></div><div>112<small>面试追问</small></div><div>10<small>实战页</small></div></div><p>每题先记一句话，再用一个例子讲清取舍。</p>',
+    '<div class="stats"><div>126<small>主问题</small></div><div>126<small>面试追问</small></div><div>14<small>天学习计划</small></div></div><p>每题先记一句话，再用一个例子讲清取舍。</p>',
   0,
   "中文口述版　 /　 点击页眉开始",
   "cover",
@@ -183,7 +184,9 @@ const jump = (ids) =>
 page(
   "START　 /　 练习路线",
   "先练指挥，再练交付",
-  "<p>六门语言共用一套方法。先说清任务，再让 AI 交出可检查的结果。点章节进入正文，点题目打开在线练习。</p>" +
+  "<p>" +
+    link(79, "P.79–93　两周学习计划 ↗") +
+    "　从李沐、吴恩达、Karpathy 和 Datawhale 的材料里选读。每天 40 分钟，完成一件作品，练一道新题。</p>" +
     [4, 15, 24, 34, 44, 54]
       .map(
         (p, k) =>
@@ -247,7 +250,7 @@ page(
         '">网页刷题</a>',
     ),
   0,
-  "112 道模拟题　 /　 题号与网页版一致，案例和算例用于练习",
+  "126 道模拟题　 /　 题号与网页版一致，案例和算例用于练习",
 );
 function qcard(i) {
   let [t, h, a, e, f, r] = qs[i - 1];
@@ -904,6 +907,70 @@ for (let j = 0; j < 8; j += 2)
     1,
     "原文链接指向 GitHub　 /　 问答和实验为本书设计",
   );
+const study = require("./study.cjs");
+page(
+  "STUDY   /   14 DAYS",
+  "两周做一套售后工单助手",
+  "<p>" +
+    study.intro +
+    "</p>" +
+    flow(["选读 10 分钟", "动手 20 分钟", "口述 10 分钟", "记录薄弱点"], 0) +
+    note("共用素材　", study.cases) +
+    '<div class="twoweeks">' +
+    [0, 7]
+      .map(
+        (start) =>
+          "<div><h2>" +
+          (start ? "第二周 · Agent 与交付" : "第一周 · 模型与验证") +
+          "</h2>" +
+          plan
+            .slice(start, start + 7)
+            .map((d) => link(79 + d.day, pad(d.day) + "　" + d.name))
+            .join("") +
+          "</div>",
+      )
+      .join("") +
+    "</div>" +
+    section("怎么验收今天的学习", study.review) +
+    section("选读说明", study.notice) +
+    '<a href="' +
+    practice +
+    '#plan">打开网页计划，记录每日完成情况 ↗</a>',
+  0,
+  "点击天数进入当天练习　 /　 选读与工单实验为本书设计",
+  "weekly",
+);
+for (const d of plan) {
+  const k = d.day <= 7 ? 0 : 1;
+  page(
+    "DAY " + pad(d.day) + "  /  14　　 " + d.author,
+    d.name,
+    flow(d.steps, k) +
+      '<div class="studyread"><b>10 分钟　选读</b><div>' +
+      d.read +
+      '</div><div class="links">' +
+      d.links
+        .map((l) => '<a href="' + l.url + '">' + l.label + " ↗</a>")
+        .join("　") +
+      "</div></div>" +
+      section("20 分钟　动手做", d.task) +
+      note("完成标准　", d.check) +
+      '<div class="practice">10 分钟　合上资料，先用自己的话答一次</div>' +
+      qcard(d.question.id) +
+      '<div class="revisit">关联题　' +
+      d.review
+        .map((i) => link(require("./data.cjs").pageFor(i), "Q" + pad(i)))
+        .join("　　 ") +
+      '　　　 <a href="' +
+      practice +
+      "#day" +
+      d.day +
+      '">打开当天计划 ↗</a></div>',
+    k,
+    link(79, "返回两周计划") + "　　 /　　 点击问题打开模拟面试练习",
+    "daypage",
+  );
+}
 (async () => {
   const browser = await launch(),
     p = await browser.newPage();
@@ -925,8 +992,8 @@ for (let j = 0; j < 8; j += 2)
       a.scrollWidth - a.clientWidth,
     ]),
   );
-  if (check.length !== 78)
-    throw new Error("Expected 78 pages, got " + check.length);
+  if (check.length !== 93)
+    throw new Error("Expected 93 pages, got " + check.length);
   let bad = check.filter(([, gap, w]) => gap < 5 || w > 0);
   if (bad.length) {
     console.error("Overflow", bad);
